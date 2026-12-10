@@ -27,7 +27,8 @@ While chatting:
   a link         paste up to three links in an answer and it reads those pages (public pages only, not video)
   /score         the bet and the proof so far, and what it'll ask about next
   /position      end on how the company could position itself
-  /save <path>   write the evidence gathered so far as a pack (data/ is gitignored)
+  /save <path>   write the evidence gathered so far as a pack somewhere else. It's kept in data/chat-pack.json
+                 after every answer anyway (data/ is gitignored)
   /quit`;
 
 const { values, positionals } = parseArgs({
@@ -79,10 +80,17 @@ const resumed = ideaFile && existsSync(ideaFile);
 let state: ChatState = resumed
   ? (JSON.parse(readFileSync(ideaFile, "utf8")) as ChatState)
   : newChat(values.idea, seed, values.idea ? (values.project ?? "40 for 40") : undefined);
+// Every chat is kept as it goes, so a closed terminal loses nothing. An idea chat keeps its whole state to pick up later.
+// A company chat keeps its evidence as a pack, which is what the pitch brain reads next.
+const chatPack = resolve(import.meta.dirname, "../../../data/chat-pack.json");
 const save = () => {
-  if (!ideaFile) return;
-  mkdirSync(chats, { recursive: true });
-  writeFileSync(ideaFile, `${JSON.stringify(state, null, 2)}\n`);
+  if (ideaFile) {
+    mkdirSync(chats, { recursive: true });
+    writeFileSync(ideaFile, `${JSON.stringify(state, null, 2)}\n`);
+  } else if (!values.fake) {
+    mkdirSync(dirname(chatPack), { recursive: true });
+    writeFileSync(chatPack, `${JSON.stringify(packFrom(state), null, 2)}\n`);
+  }
 };
 const goal = values.goal ?? DEFAULT_GOAL;
 
