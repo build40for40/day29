@@ -59,7 +59,7 @@ From the Superthread page 221, "Day 29 - Measuring Startup Success Metrics", the
 
 **Plan for today**
 
-1. **Morning, the MVP:** scrape the 40 for 40 data into an evidence pack or deck. One person builds in TypeScript, another in Python; one takes external data, the other internal, and the middle ground becomes the product. The machine in the middle has three parts (two advisors plus BDH). It should take other people's scrappy data too.
+1. **Morning, the MVP:** scrape the 40 for 40 data into an evidence pack or deck. One person takes external data, the other internal, and the middle ground becomes the product. The machine in the middle has three parts (two advisors plus BDH). It should take other people's scrappy data too.
 2. **Afternoon, criteria and storyboard:** the idea fits in one sentence, the team is uniquely placed to build it, and it combines all three people's experience. Output is n prioritised big ideas with north star taglines. Possible exercises: the one-line plots of Oscar winners, and a dataset of great ad taglines one of the team already has.
 
 **Ideas on the table**
@@ -78,4 +78,6 @@ From the Superthread page 221, "Day 29 - Measuring Startup Success Metrics", the
 
 ## Decided
 
-Don't record architecture, design or tech choices here until the team has made them.
+- **All TypeScript.** Every part of the day is written in TypeScript, in this pnpm workspace. (The TypeScript and Python split in the planning chat was a joke.)
+
+Don't record other architecture, design or tech choices here until the team has made them.
