@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lennybot": {
+      "type": "http",
+      "url": "https://mcp.lennysdata.com/mcp"
+    }
+  }
+}
