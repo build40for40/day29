@@ -1,6 +1,6 @@
 import { EvidenceItem } from "@day29/evidence";
 import { describe, expect, it } from "vitest";
-import { fromApps, fromBuildDays, fromProblems, fromWhatsAppExport, parseSiteHistory } from "./index.ts";
+import { fromApps, fromBuildDays, fromProblems, fromRepos, fromWhatsAppExport, parseSiteHistory } from "./index.ts";
 
 describe("fromApps", () => {
   it("counts apps and works out the pace", () => {
@@ -90,5 +90,25 @@ describe("parseSiteHistory and fromBuildDays", () => {
     expect(value("shipped-per-build-day")).toBe(50);
     expect(value("apps-per-day")).toBeUndefined();
     expect(value("median-build-time")).toBe(280);
+  });
+});
+
+describe("fromRepos", () => {
+  const day = (n: number, landed: number, viaPr: number, packages: number, bytes: number) => ({ created: `2026-11-${String(n + 1).padStart(2, "0")}`, landed, viaPr, packages, bytes });
+  const fake = [day(1, 30, 10, 1, 200_000), day(2, 40, 10, 1, 300_000), day(3, 20, 18, 4, 250_000), day(4, 30, 27, 6, 9_000_000)];
+
+  it("sets the first half of the build days against the second", () => {
+    const items = fromRepos(fake, "2026-12-10");
+    for (const item of items) expect(() => EvidenceItem.parse({ tags: [], dimensions: [], ...item })).not.toThrow();
+    const byId = Object.fromEntries(items.map((item) => [item.id, item]));
+    expect(byId["internal:repos-measured"]?.value).toBe(4);
+    expect(byId["internal:changes-landed-per-day"]?.value).toBe(25);
+    expect(byId["internal:changes-landed-per-day"]?.text).toContain("35 changes across the first 2 build days");
+    expect(byId["internal:changes-through-review"]?.value).toBe(90);
+    expect(byId["internal:packages-per-repo"]?.value).toBe(5);
+  });
+
+  it("leaves out repos from before Day 1 and says nothing on too few days", () => {
+    expect(fromRepos([{ created: "2026-10-28", landed: 5, viaPr: 0, packages: 1, bytes: 1 }, ...fake.slice(0, 2)], "2026-12-10")).toEqual([]);
   });
 });

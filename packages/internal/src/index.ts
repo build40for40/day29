@@ -220,3 +220,71 @@ export function parseSiteHistory(source: string): { days: BuildDay[]; ideas: Fee
   }
   return { days, ideas };
 }
+
+/** One day's repo, as GitHub shows it. Counts only, so nothing about who did the work. */
+export interface RepoDay {
+  /** The day the repo was created, as YYYY-MM-DD. Each app gets a fresh repo on its build day. */
+  created: string;
+  /** Changes that landed on the main branch that day. */
+  landed: number;
+  /** How many of those went through a pull request. */
+  viaPr: number;
+  /** Packages in the repo: 1 is a single app, more is a workspace of parts. */
+  packages: number;
+  /** Size of the code, in bytes, as GitHub's language count gives it. */
+  bytes: number;
+}
+
+const middle = (values: number[]) => {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length / 2;
+  return sorted.length % 2 ? sorted[Math.floor(mid)]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+};
+
+/**
+ * Whether the team got faster or the builds got bigger, from the day repos: the first half of the build days
+ * set against the second half. Medians, because one day with a folder of generated pages would swamp an average.
+ */
+export function fromRepos(repos: RepoDay[], asOf: string): EvidenceInput[] {
+  const days = repos.filter((repo) => repo.created >= DAY_ONE).sort((a, b) => a.created.localeCompare(b.created));
+  if (days.length < 4) return [];
+  const half = Math.ceil(days.length / 2);
+  const [early, late] = [days.slice(0, half), days.slice(half)];
+  const share = (group: RepoDay[]) => {
+    const landed = group.reduce((sum, repo) => sum + repo.landed, 0);
+    return landed ? Math.round((group.reduce((sum, repo) => sum + repo.viaPr, 0) / landed) * 100) : 0;
+  };
+  const kb = (group: RepoDay[]) => Math.round(middle(group.map((repo) => repo.bytes)) / 1000);
+  const compared = (id: string, title: string, was: number, now: number, unit: string, reading: string): EvidenceInput => ({
+    id: `internal:${id}`,
+    side: "internal",
+    source: "github",
+    kind: "metric",
+    title,
+    value: now,
+    unit,
+    date: asOf,
+    text: `${was} ${unit} across the first ${early.length} build days, ${now} across the last ${late.length}. ${reading}`,
+    tags: ["velocity"],
+    dimensions: ["speed"],
+  });
+  return [
+    {
+      id: "internal:repos-measured",
+      side: "internal",
+      source: "github",
+      kind: "metric",
+      title: "Day repos measured",
+      value: days.length,
+      unit: "repos",
+      date: asOf,
+      text: "One public repo per build day, measured on the day it was created. Work done on later days isn't counted.",
+      tags: ["velocity"],
+      dimensions: ["speed"],
+    },
+    compared("changes-landed-per-day", "Changes landed on a build day (median)", middle(early.map((r) => r.landed)), middle(late.map((r) => r.landed)), "changes", "This is pace: how much reaches the main branch in a day."),
+    compared("changes-through-review", "Share of changes that went through a pull request", share(early), share(late), "%", "This is discipline: a change that goes through a pull request passes the checks before it lands."),
+    compared("packages-per-repo", "Parts in a day's repo (median)", middle(early.map((r) => r.packages)), middle(late.map((r) => r.packages)), "packages", "This is how ambitious the structure is: one app, or several parts that work together."),
+    compared("code-size-per-repo", "Size of a day's code (median)", kb(early), kb(late), "KB", "This is how much gets written in a day."),
+  ];
+}
