@@ -4,6 +4,8 @@ A 40 for 40 app: measuring ad success, beyond graphs and charts. Day 29 of [40 f
 
 ## Use it on your own company
 
+The quick way is the website: https://build40for40.com/day29/ has the chat, the positioning and the big idea button, with a daily cap. The steps below run the same thing on your own machine with your own key and no cap.
+
 Two parts make a loop. The chat is the critic: it interviews you the way Paul Graham and Lenny Rachitsky would, scores what you say on 14 dimensions and cites its sources. The pitch brain is the planner: it turns that evidence into a ranked list of what your company could be, each with a one-line pitch. You need Node 24, pnpm, a Claude API key and, for the pitch brain, [Claude Code](https://claude.com/claude-code).
 
 1. **Get it.** Clone this repo, run `pnpm install`, copy `.env.example` to `.env` and put your key in it.

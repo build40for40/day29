@@ -4,39 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Day 29 of 40 for 40</title>
-    <meta name="description" content="Being built live today, from London, as part of 40 for 40.">
+    <meta name="description" content="A chat that grills you about your company the way Paul Graham and Lenny Rachitsky would, scores the answers and finds your big idea. Built live, from London, as part of 40 for 40.">
     <style>
       :root {
         color-scheme: light dark;
         --paper: #fbf7ef;
+        --card: #fffdf8;
         --ink: #1c1a17;
         --soft: #6b645a;
         --line: #e4dccd;
         --pop: #c8421c;
         --on-pop: #fff;
+        --warn-bg: #fdecd9;
+        --warn-ink: #6a2a0c;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --paper: #171512;
+          --card: #1f1c18;
           --ink: #f4eee2;
           --soft: #a59c8e;
           --line: #332f28;
           --pop: #ff7a52;
           --on-pop: #1c1a17;
+          --warn-bg: #3a2416;
+          --warn-ink: #ffd9c2;
         }
       }
       * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
       body {
         margin: 0;
         min-height: 100svh;
-        display: grid;
-        place-items: center;
-        padding: 24px 16px;
+        padding: 24px 16px 48px;
         background: var(--paper);
         color: var(--ink);
         font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        overflow-wrap: anywhere;
       }
-      main { width: 100%; max-width: 34rem; }
+      .wrap { width: 100%; max-width: 36rem; margin: 0 auto; }
       .day {
         display: inline-block;
         margin: 0 0 20px;
@@ -51,18 +57,220 @@
       .day b { color: var(--pop); font-weight: 600; }
       h1 {
         margin: 0 0 12px;
-        font-size: clamp(2.4rem, 11vw, 4rem);
+        font-size: clamp(2.1rem, 9.5vw, 3.4rem);
         line-height: 1.02;
         letter-spacing: -0.03em;
         text-wrap: balance;
       }
+      h2 { margin: 0 0 10px; font-size: 1.25rem; letter-spacing: -0.01em; }
+      h3 { margin: 18px 0 6px; font-size: 1.05rem; }
+      h4 { margin: 14px 0 4px; font-size: 0.95rem; }
       p { margin: 0 0 16px; text-wrap: pretty; }
+      ul, ol { margin: 0 0 16px; padding-left: 1.3em; }
+      a { color: inherit; }
       .problem { color: var(--soft); }
+      .small { color: var(--soft); font-size: 0.85rem; }
+      .vh {
+        position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
+      a:focus-visible, button:focus-visible, textarea:focus-visible {
+        outline: 3px solid var(--pop);
+        outline-offset: 3px;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: transparent;
+        font-weight: 600;
+      }
+      .btn:hover { border-color: var(--ink); }
+      .btn.primary { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+      .btn.quiet { font-weight: 500; font-size: 0.9rem; color: var(--soft); }
+      .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+      /* Layout */
+      .cols { margin-top: 24px; }
+      .chatcol, .panel { min-width: 0; }
+      @media (min-width: 960px) {
+        .wrap { max-width: 68rem; }
+        header.top { max-width: 40rem; }
+        .cols {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 21rem;
+          gap: 36px;
+          align-items: start;
+        }
+        .panel { grid-column: 2; grid-row: 1; position: sticky; top: 16px; max-height: calc(100svh - 32px); overflow-y: auto; }
+        .chatcol { grid-column: 1; grid-row: 1; }
+      }
+
+      /* Score panel */
+      .panel {
+        margin-bottom: 20px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+      }
+      .panel-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 14px;
+        background: transparent;
+        text-align: left;
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+      .panel-toggle .chev { color: var(--pop); flex: none; transition: transform 0.15s; }
+      .panel.open .panel-toggle .chev { transform: rotate(180deg); }
+      .panel-title { display: none; margin: 0; padding: 14px 14px 0; }
+      .panel-body { display: none; padding: 0 14px 14px; }
+      .panel.open .panel-body { display: block; }
+      @media (min-width: 960px) {
+        .panel-toggle { display: none; }
+        .panel-title { display: block; }
+        .panel-body { display: block; }
+      }
+      .subject { margin: 6px 0 0; }
+      .group-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+        margin: 16px 0 4px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      .group-head h3 { margin: 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pop); }
+      .group-head span { font-size: 0.85rem; color: var(--soft); text-align: right; }
+      .dims { list-style: none; margin: 0; padding: 0; }
+      .dim {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        min-height: 44px;
+        padding: 6px 0;
+        border: 0;
+        background: transparent;
+        text-align: left;
+        font-size: 0.93rem;
+      }
+      .dim .score { display: inline-flex; align-items: center; gap: 6px; flex: none; color: var(--soft); font-size: 0.8rem; }
+      .pips { display: inline-flex; gap: 3px; }
+      .pips i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--soft); }
+      .pips i.on { background: var(--pop); border-color: var(--pop); }
+      .reason { margin: 0 0 8px; padding: 0 0 0 10px; border-left: 2px solid var(--line); color: var(--soft); font-size: 0.85rem; }
+      .warns { margin: 0; padding-left: 1.2em; font-size: 0.88rem; }
+
+      /* Chat */
+      .messages { display: flex; flex-direction: column; gap: 14px; margin: 0 0 16px; }
+      .msg { max-width: 100%; }
+      .msg p:last-child, .msg ul:last-child, .msg ol:last-child { margin-bottom: 0; }
+      .msg.user {
+        align-self: flex-end;
+        max-width: 88%;
+        padding: 10px 14px;
+        border-radius: 14px 14px 4px 14px;
+        background: var(--line);
+        white-space: pre-wrap;
+      }
+      .msg.bot { padding-left: 14px; border-left: 3px solid var(--pop); }
+      .msg .notes { margin: 0 0 6px; }
+      .msg .notes p { margin: 0; }
+      .sources { margin-top: 10px; font-size: 0.82rem; color: var(--soft); }
+      .sources .label { margin: 0 0 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+      .sources ol { margin: 0; padding-left: 1.4em; }
+      .why { margin: 8px 0 0; font-size: 0.82rem; color: var(--soft); font-style: italic; }
+      .thinking { color: var(--soft); }
+      .dots span { display: inline-block; animation: blink 1.2s infinite both; }
+      .dots span:nth-child(2) { animation-delay: 0.2s; }
+      .dots span:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes blink { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+
+      .composer { display: flex; gap: 8px; align-items: flex-end; }
+      .composer textarea {
+        flex: 1;
+        min-width: 0;
+        min-height: 76px;
+        max-height: 40svh;
+        padding: 10px 12px;
+        border: 1px solid var(--soft);
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        resize: vertical;
+      }
+      .composer textarea:disabled { opacity: 0.55; }
+      .under { display: flex; justify-content: space-between; gap: 10px; margin: 6px 0 0; min-height: 1.3em; }
+      .counter.near { color: var(--pop); font-weight: 600; }
+      .notice {
+        margin: 12px 0 0;
+        padding: 10px 14px;
+        border-radius: 10px;
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        font-size: 0.95rem;
+      }
+      .notice .btn { margin-top: 8px; display: block; border-color: currentColor; }
+      .hint { margin: 12px 0 0; padding: 10px 14px; border: 1px dashed var(--pop); border-radius: 10px; font-size: 0.95rem; }
+      .extras { margin-top: 16px; }
+      .extras .row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .extras .btn { flex: 1 1 14rem; }
+      .extras p { margin: 8px 0 0; }
+      .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+      .privacy { margin: 14px 0 0; }
+
+      /* Results */
+      .result { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+      .result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+      .result-head h2 { margin: 0; }
+      .idea {
+        margin: 0 0 18px;
+        padding: 18px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--card);
+      }
+      .idea-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; color: var(--soft); font-size: 0.85rem; }
+      .rank { font-weight: 700; color: var(--pop); letter-spacing: 0.04em; }
+      .total { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; white-space: nowrap; }
+      .tagline {
+        margin: 0 0 12px;
+        font-size: clamp(1.7rem, 8vw, 2.4rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+      }
+      .idea-name { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+      .chip { padding: 2px 10px; border-radius: 999px; background: var(--line); font-size: 0.78rem; }
+      .idea dl { margin: 0; }
+      .idea dt { margin-top: 10px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+      .idea dd { margin: 2px 0 0; font-size: 0.95rem; }
+      .idea dd ul { margin: 0; padding-left: 1.2em; }
+
       nav {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-top: 28px;
+        margin-top: 44px;
       }
       nav a {
         padding: 10px 16px;
@@ -74,23 +282,849 @@
       }
       nav a:first-child { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
       nav a:hover { border-color: var(--ink); }
-      a:focus-visible { outline: 3px solid var(--pop); outline-offset: 3px; }
-      footer { margin-top: 40px; color: var(--soft); font-size: 0.85rem; }
+      footer { margin-top: 32px; color: var(--soft); font-size: 0.85rem; }
       footer a { color: inherit; }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      }
     </style>
   </head>
   <body>
-    <main>
-      <p class="day"><b>●</b> Day 29 of 40 for 40</p>
-      <h1>Day 29</h1>
-      <p>We're building this one live, right now. Nothing to click yet, but give it until 5pm UK time.</p>
-      <p class="problem">The problem: "Measuring ad success".</p>
-      <nav>
+    <div class="wrap">
+      <header class="top">
+        <p class="day"><b>●</b> Day 29 of 40 for 40</p>
+        <h1>Better than graphs and charts</h1>
+        <p>Tell this chat about your company. It grills you the way Paul Graham and Lenny Rachitsky would, scores your answers on 14 things with sources, then tells you how to position it and what your big idea might be.</p>
+        <p class="problem">Built live for an old ad man who asked how you measure success and said charts have no elegance. No gin required.</p>
+      </header>
+
+      <div class="cols">
+        <aside class="panel" id="panel" aria-label="Scoreboard">
+          <button type="button" class="panel-toggle" id="panelToggle" aria-expanded="false" aria-controls="panelBody">
+            <span id="panelSummary">Scoreboard: nothing scored yet</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <h2 class="panel-title">The scoreboard</h2>
+          <div class="panel-body" id="panelBody"></div>
+        </aside>
+
+        <main class="chatcol">
+          <h2 class="vh">The chat</h2>
+          <div class="messages" id="messages" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+          <form class="composer" id="composer">
+            <label class="vh" for="input">Your answer</label>
+            <textarea id="input" rows="3" maxlength="3000" placeholder="Type your answer. Enter sends, Shift+Enter for a new line." disabled></textarea>
+            <button type="submit" class="btn primary" id="send" disabled>Send</button>
+          </form>
+          <div class="under small">
+            <span id="turns"></span>
+            <span class="counter" id="counter" hidden></span>
+          </div>
+
+          <div class="notice" id="notice" role="alert" hidden></div>
+          <p class="hint" id="hint" hidden></p>
+
+          <div class="extras" id="extras" hidden>
+            <div class="row">
+              <button type="button" class="btn primary" id="btnPosition">How should we position this?</button>
+              <button type="button" class="btn primary" id="btnIdeas">Find our big idea</button>
+            </div>
+            <p class="small">Each of these takes up to 90 seconds. Good things, kettles, etc.</p>
+          </div>
+
+          <div class="tools">
+            <button type="button" class="btn quiet" id="restart">Start again</button>
+          </div>
+          <p class="small privacy">This chat is kept only in this browser, and what you type is sent to Claude so it can answer. No accounts, nothing else stored.</p>
+
+          <section class="result" id="positionSection" aria-labelledby="positionTitle" hidden>
+            <div class="result-head">
+              <h2 id="positionTitle">How to position this</h2>
+              <button type="button" class="btn quiet" id="copyPosition" hidden>Copy as Markdown</button>
+            </div>
+            <div id="positionBody" aria-live="polite"></div>
+          </section>
+
+          <section class="result" id="ideasSection" aria-labelledby="ideasTitle" hidden>
+            <div class="result-head">
+              <h2 id="ideasTitle">Your big ideas</h2>
+              <button type="button" class="btn quiet" id="copyIdeas" hidden>Copy as Markdown</button>
+            </div>
+            <div id="ideasBody" aria-live="polite"></div>
+          </section>
+        </main>
+      </div>
+
+      <nav aria-label="40 for 40 links">
         <a href="https://www.twitch.tv/40for40">Watch the build</a>
         <a href="https://github.com/build40for40/day29">Read the code</a>
         <a href="https://build40for40.com">All 40 days</a>
       </nav>
       <footer>Open source under the <a href="https://github.com/build40for40/day29/blob/main/LICENSE">MIT licence</a>. Help yourself.</footer>
-    </main>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var KEY = 'day29-chat';
+        var HARD_MAX = 3000;
+        var MOCK = new URLSearchParams(location.search).get('mock') === '1';
+        var GROUPS = [['bet', 'The bet'], ['proof', 'The proof']];
+
+        function $(id) { return document.getElementById(id); }
+        function el(tag, cls, text) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text !== undefined && text !== null) n.textContent = String(text);
+          return n;
+        }
+        function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+        function arr(x) { return Array.isArray(x) ? x : []; }
+        function str(x) { return typeof x === 'string' ? x : (x === undefined || x === null ? '' : String(x)); }
+
+        var ui = {
+          messages: $('messages'), input: $('input'), send: $('send'), composer: $('composer'),
+          counter: $('counter'), turns: $('turns'), notice: $('notice'), hint: $('hint'),
+          extras: $('extras'), btnPosition: $('btnPosition'), btnIdeas: $('btnIdeas'),
+          restart: $('restart'), panel: $('panel'), panelToggle: $('panelToggle'),
+          panelSummary: $('panelSummary'), panelBody: $('panelBody'),
+          positionSection: $('positionSection'), positionBody: $('positionBody'), copyPosition: $('copyPosition'),
+          ideasSection: $('ideasSection'), ideasBody: $('ideasBody'), copyIdeas: $('copyIdeas')
+        };
+
+        /* ---------- saved state ---------- */
+
+        function fresh() {
+          return {
+            v: 1, state: null, messages: [], board: null, turnsLeft: null, done: false,
+            answers: 0, dims: [], limits: null, position: null, ideas: null, saidSlow: false, draft: ''
+          };
+        }
+        function load() {
+          try {
+            var raw = localStorage.getItem(KEY);
+            if (!raw) return fresh();
+            var s = JSON.parse(raw);
+            if (!s || typeof s !== 'object' || !Array.isArray(s.messages)) return fresh();
+            var base = fresh();
+            Object.keys(base).forEach(function (k) { if (s[k] === undefined) s[k] = base[k]; });
+            s.dims = arr(s.dims);
+            return s;
+          } catch (e) { return fresh(); }
+        }
+        function save() {
+          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* full or blocked: carry on */ }
+        }
+
+        var S = load();
+        var busy = null; // 'start' | 'chat' | 'position' | 'ideas'
+        var openDims = {};
+        var rendered = 0;
+
+        /* ---------- safe text rendering ---------- */
+
+        function safeUrl(u) {
+          try {
+            var p = new URL(u);
+            return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : null;
+          } catch (e) { return null; }
+        }
+        function mkLink(href, text) {
+          var a = el('a', '', text);
+          a.href = href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          return a;
+        }
+        function addText(parent, t) { if (t) parent.appendChild(document.createTextNode(t)); }
+
+        function inline(parent, text) {
+          var re = /\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|__(.+?)__|\*([^*\s](?:[^*\n]*[^*\s])?)\*|(https?:\/\/[^\s<>"]+)/g;
+          var last = 0, m;
+          while ((m = re.exec(text))) {
+            addText(parent, text.slice(last, m.index));
+            if (m[1] !== undefined) {
+              var u = safeUrl(m[2]);
+              if (u) parent.appendChild(mkLink(u, m[1])); else addText(parent, m[1]);
+            } else if (m[3] !== undefined || m[4] !== undefined) {
+              var b = el('strong');
+              inline(b, m[3] !== undefined ? m[3] : m[4]);
+              parent.appendChild(b);
+            } else if (m[5] !== undefined) {
+              var i = el('em');
+              inline(i, m[5]);
+              parent.appendChild(i);
+            } else {
+              var raw = m[6], trail = '';
+              var t = raw.match(/[.,;:!?)\]*_]+$/);
+              if (t) { trail = t[0]; raw = raw.slice(0, raw.length - trail.length); }
+              var u2 = safeUrl(raw);
+              if (u2) parent.appendChild(mkLink(u2, raw)); else addText(parent, raw);
+              addText(parent, trail);
+            }
+            last = re.lastIndex;
+          }
+          addText(parent, text.slice(last));
+        }
+
+        // Tiny Markdown: headings, bold, italics, bullet and numbered lists, paragraphs, links.
+        function markdown(text) {
+          var frag = document.createDocumentFragment();
+          var lines = str(text).replace(/\r\n?/g, '\n').split('\n');
+          var para = [], list = null, listType = '';
+          function flushP() {
+            if (!para.length) return;
+            var p = el('p');
+            inline(p, para.join(' '));
+            frag.appendChild(p);
+            para = [];
+          }
+          function endList() { list = null; listType = ''; }
+          function item(type, content) {
+            flushP();
+            if (!list || listType !== type) { list = el(type); listType = type; frag.appendChild(list); }
+            var li = el('li');
+            inline(li, content);
+            list.appendChild(li);
+          }
+          lines.forEach(function (line) {
+            if (!line.trim()) { flushP(); endList(); return; }
+            if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(line)) { flushP(); endList(); return; }
+            var h = line.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+            if (h) {
+              flushP(); endList();
+              var hd = el(h[1].length <= 2 ? 'h3' : 'h4');
+              inline(hd, h[2]);
+              frag.appendChild(hd);
+              return;
+            }
+            var b = line.match(/^\s*[-*+•]\s+(.*)$/);
+            if (b) { item('ul', b[1]); return; }
+            var n = line.match(/^\s*\d+[.)]\s+(.*)$/);
+            if (n) { item('ol', n[1]); return; }
+            endList();
+            para.push(line.trim());
+          });
+          flushP();
+          return frag;
+        }
+
+        function sources(list) {
+          list = arr(list);
+          if (!list.length) return null;
+          var wrap = el('div', 'sources');
+          wrap.appendChild(el('p', 'label', 'Sources'));
+          var ol = el('ol');
+          list.forEach(function (f) {
+            var li = el('li');
+            var s = str(f);
+            var m = /^([\s\S]*?)(https?:\/\/\S+)\s*$/.exec(s);
+            var u = m ? safeUrl(m[2]) : null;
+            if (u) { addText(li, m[1]); li.appendChild(mkLink(u, m[2])); }
+            else li.textContent = s;
+            ol.appendChild(li);
+          });
+          wrap.appendChild(ol);
+          return wrap;
+        }
+
+        /* ---------- API ---------- */
+
+        function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+        async function api(path, body) {
+          if (MOCK) return mock(path, body);
+          var res;
+          try {
+            res = await fetch(path, body === undefined
+              ? { headers: { Accept: 'application/json' } }
+              : { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+          } catch (e) {
+            throw new Error("Couldn't reach the server. Check your connection and have another go.");
+          }
+          var data = null;
+          try { data = JSON.parse((await res.text()).trim()); } catch (e) { data = null; }
+          if (data && typeof data === 'object' && typeof data.error === 'string' && data.error) throw new Error(data.error);
+          if (!res.ok) {
+            if (res.status === 429) throw new Error("We've hit a limit for now. Give it a bit and try again.");
+            if (res.status === 503) throw new Error("The brain isn't plugged in yet. Try again in a few minutes.");
+            throw new Error('Something went sideways on our end. Have another go.');
+          }
+          if (!data || typeof data !== 'object') throw new Error("Got an answer we couldn't read. Have another go.");
+          return data;
+        }
+
+        /* ---------- rendering ---------- */
+
+        function messageNode(m) {
+          if (m.role === 'user') {
+            var u = el('div', 'msg user');
+            u.appendChild(el('span', 'vh', 'You said: '));
+            addText(u, str(m.text));
+            return u;
+          }
+          var b = el('div', 'msg bot');
+          b.appendChild(el('span', 'vh', 'The interviewer said: '));
+          var notes = arr(m.notes);
+          if (notes.length) {
+            var nw = el('div', 'notes small');
+            notes.forEach(function (n) { nw.appendChild(el('p', '', str(n))); });
+            b.appendChild(nw);
+          }
+          var body = el('div', 'body');
+          body.appendChild(markdown(m.text));
+          b.appendChild(body);
+          var src = sources(m.footnotes);
+          if (src) b.appendChild(src);
+          if (m.why) b.appendChild(el('p', 'why', 'Why this question: ' + str(m.why)));
+          return b;
+        }
+
+        function renderMessages(scroll) {
+          var box = ui.messages;
+          var think = box.querySelector('.thinking');
+          if (think) box.removeChild(think);
+          if (rendered > S.messages.length) { clear(box); rendered = 0; }
+          var lastNode = null;
+          for (; rendered < S.messages.length; rendered++) {
+            lastNode = messageNode(S.messages[rendered]);
+            box.appendChild(lastNode);
+          }
+          if (busy === 'chat' || busy === 'start') {
+            var t = el('div', 'msg bot thinking');
+            var p = el('p', '', busy === 'start' ? 'Warming up' : 'Thinking');
+            var dots = el('span', 'dots');
+            dots.setAttribute('aria-hidden', 'true');
+            for (var i = 0; i < 3; i++) dots.appendChild(el('span', '', '.'));
+            p.appendChild(dots);
+            t.appendChild(p);
+            if (busy === 'chat' && !S.saidSlow) {
+              t.appendChild(el('p', 'small', 'Replies take 10 to 40 seconds. It reads its sources properly, bless it.'));
+            }
+            box.appendChild(t);
+            lastNode = t;
+          }
+          if (scroll && lastNode && lastNode.scrollIntoView) {
+            lastNode.scrollIntoView({ block: 'nearest' });
+          }
+        }
+
+        function groupTotal(g) {
+          var b = S.board && S.board[g];
+          if (!b || typeof b.score !== 'number') return '';
+          var t = b.score + ' / ' + b.max;
+          if (b.notYet) t += ', ' + b.notYet + ' not yet';
+          return t;
+        }
+
+        function renderBoard() {
+          var b = S.board;
+          var bits = [];
+          GROUPS.forEach(function (g) {
+            var s = b && b[g[0]];
+            if (s && typeof s.score === 'number') bits.push(g[1] + ' ' + s.score + '/' + s.max);
+          });
+          ui.panelSummary.textContent = bits.length ? bits.join(' · ') : 'Scoreboard: nothing scored yet';
+
+          var body = ui.panelBody;
+          clear(body);
+          if (b && (b.subject || b.stage)) {
+            var line = [];
+            if (b.subject) line.push(str(b.subject));
+            if (b.stage) line.push('Stage: ' + str(b.stage));
+            body.appendChild(el('p', 'small subject', line.join(' · ')));
+          }
+          if (!S.dims.length) {
+            body.appendChild(el('p', 'small subject', 'The 14 things turn up here once the chat is awake.'));
+          }
+          var scores = (b && b.scores && typeof b.scores === 'object') ? b.scores : {};
+          GROUPS.forEach(function (g) {
+            var dims = S.dims.filter(function (d) { return d && d.group === g[0]; });
+            if (!dims.length) return;
+            var head = el('div', 'group-head');
+            head.appendChild(el('h3', '', g[1]));
+            head.appendChild(el('span', '', groupTotal(g[0]) || 'not yet'));
+            body.appendChild(head);
+            var ul = el('ul', 'dims');
+            dims.forEach(function (d, idx) {
+              var sc = Object.prototype.hasOwnProperty.call(scores, d.id) ? scores[d.id] : null;
+              var has = sc && typeof sc.score === 'number';
+              var li = el('li');
+              var rid = 'reason-' + g[0] + '-' + idx;
+              var btn = el('button', 'dim');
+              btn.type = 'button';
+              btn.setAttribute('aria-controls', rid);
+              btn.appendChild(el('span', 'name', str(d.name)));
+              var score = el('span', 'score');
+              if (has) {
+                var n = Math.max(0, Math.min(3, Math.round(sc.score)));
+                var pips = el('span', 'pips');
+                pips.setAttribute('aria-hidden', 'true');
+                for (var i = 0; i < 4; i++) pips.appendChild(el('i', i <= n ? 'on' : ''));
+                score.appendChild(pips);
+                score.appendChild(el('span', '', n + '/3'));
+              } else {
+                score.appendChild(el('span', '', 'not yet'));
+              }
+              btn.appendChild(score);
+              var reason = el('p', 'reason', has ? (str(sc.why) || 'No reason given.') : "Not scored yet. It'll get asked about.");
+              reason.id = rid;
+              var open = !!openDims[d.id];
+              reason.hidden = !open;
+              btn.setAttribute('aria-expanded', String(open));
+              btn.addEventListener('click', function () {
+                openDims[d.id] = !openDims[d.id];
+                reason.hidden = !openDims[d.id];
+                btn.setAttribute('aria-expanded', String(!!openDims[d.id]));
+              });
+              li.appendChild(btn);
+              li.appendChild(reason);
+              ul.appendChild(li);
+            });
+            body.appendChild(ul);
+          });
+          var warns = b ? arr(b.failureModes) : [];
+          if (warns.length) {
+            var wh = el('div', 'group-head');
+            wh.appendChild(el('h3', '', 'Warning signs'));
+            body.appendChild(wh);
+            var wl = el('ul', 'warns');
+            warns.forEach(function (w) { wl.appendChild(el('li', '', str(w))); });
+            body.appendChild(wl);
+          }
+        }
+
+        function maxChars() {
+          var m = S.limits && Number(S.limits.maxChars);
+          return m > 0 ? Math.min(HARD_MAX, m) : HARD_MAX;
+        }
+
+        function updateCounter() {
+          var max = maxChars(), len = ui.input.value.length;
+          var near = len >= max - 300;
+          ui.counter.hidden = !near;
+          if (near) {
+            ui.counter.textContent = len.toLocaleString('en-GB') + ' / ' + max.toLocaleString('en-GB');
+            ui.counter.className = 'counter' + (len >= max ? ' near' : '');
+          }
+        }
+
+        function renderControls() {
+          var started = S.messages.length > 0;
+          var out = S.turnsLeft === 0;
+          ui.input.maxLength = maxChars();
+          ui.input.disabled = !started || out;
+          ui.send.disabled = !started || out || !!busy;
+          ui.send.textContent = busy === 'chat' ? 'Sending' : 'Send';
+
+          ui.turns.textContent = (typeof S.turnsLeft === 'number' && S.turnsLeft > 0 && S.turnsLeft <= 3)
+            ? (S.turnsLeft === 1 ? 'Last turn in this chat' : S.turnsLeft + ' turns left in this chat') : '';
+
+          var showExtras = !!S.state && (S.answers >= 4 || out || S.done);
+          ui.extras.hidden = !showExtras;
+          ui.btnPosition.disabled = !!busy;
+          ui.btnIdeas.disabled = !!busy;
+          ui.btnPosition.textContent = busy === 'position' ? 'Working on the positioning' : 'How should we position this?';
+          ui.btnIdeas.textContent = busy === 'ideas' ? 'Hunting for the big idea' : 'Find our big idea';
+
+          var hint = '';
+          if (out) hint = "That's every turn in this chat used up. The two buttons below are the ending: get your positioning, or find your big idea.";
+          else if (S.done) hint = "That's the interview done. The two buttons below are the ending. Keep chatting if you fancy, though.";
+          ui.hint.hidden = !hint;
+          ui.hint.textContent = hint;
+
+          ui.restart.disabled = !!busy;
+          updateCounter();
+        }
+
+        function waitingLine(text) {
+          var p = el('p', 'small', text);
+          return p;
+        }
+
+        function renderPosition() {
+          var has = !!(S.position && S.position.text);
+          var waiting = busy === 'position';
+          ui.positionSection.hidden = !has && !waiting;
+          ui.copyPosition.hidden = !has || waiting;
+          clear(ui.positionBody);
+          if (waiting) {
+            ui.positionBody.appendChild(waitingLine('Working out your positioning. This takes up to 90 seconds, so stretch your legs.'));
+            return;
+          }
+          if (!has) return;
+          ui.positionBody.appendChild(markdown(S.position.text));
+          var src = sources(S.position.footnotes);
+          if (src) ui.positionBody.appendChild(src);
+        }
+
+        function ddText(dl, label, value) {
+          if (!value) return;
+          dl.appendChild(el('dt', '', label));
+          dl.appendChild(el('dd', '', str(value)));
+        }
+        function ddList(dl, label, items) {
+          items = arr(items);
+          if (!items.length) return;
+          dl.appendChild(el('dt', '', label));
+          var dd = el('dd');
+          var ul = el('ul');
+          items.forEach(function (x) { ul.appendChild(el('li', '', str(x))); });
+          dd.appendChild(ul);
+          dl.appendChild(dd);
+        }
+
+        function renderIdeas() {
+          var data = S.ideas;
+          var has = !!(data && (arr(data.ideas).length || arr(data.nextAsks).length));
+          var waiting = busy === 'ideas';
+          ui.ideasSection.hidden = !has && !waiting;
+          ui.copyIdeas.hidden = !has || waiting;
+          clear(ui.ideasBody);
+          if (waiting) {
+            ui.ideasBody.appendChild(waitingLine('Hunting for your big idea. This takes up to 90 seconds. Big ideas are heavy.'));
+            return;
+          }
+          if (!has) return;
+          var ideas = arr(data.ideas).slice().sort(function (a, b) { return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
+          ideas.forEach(function (idea) {
+            var card = el('article', 'idea');
+            var top = el('div', 'idea-top');
+            top.appendChild(el('span', 'rank', 'No. ' + str(idea.rank)));
+            if (typeof idea.total === 'number') top.appendChild(el('span', 'total', idea.total + ' / 25'));
+            card.appendChild(top);
+            if (idea.tagline) card.appendChild(el('p', 'tagline', str(idea.tagline)));
+            card.appendChild(el('h3', 'idea-name', str(idea.name)));
+            if (idea.oneLiner) card.appendChild(el('p', '', str(idea.oneLiner)));
+            var chips = el('div', 'chips');
+            if (idea.tier) chips.appendChild(el('span', 'chip', 'Tier: ' + str(idea.tier)));
+            if (idea.confidence) chips.appendChild(el('span', 'chip', 'Confidence: ' + str(idea.confidence)));
+            if (chips.firstChild) card.appendChild(chips);
+            var dl = el('dl');
+            ddText(dl, 'North Star', idea.northStar);
+            ddList(dl, 'Why you', idea.whyYou);
+            ddList(dl, 'Evidence', idea.evidence);
+            ddText(dl, 'Riskiest assumption', idea.riskiestAssumption);
+            ddText(dl, 'First test', idea.firstTest);
+            card.appendChild(dl);
+            ui.ideasBody.appendChild(card);
+          });
+          var asks = arr(data.nextAsks);
+          if (asks.length) {
+            ui.ideasBody.appendChild(el('h3', '', 'Next asks'));
+            var ul = el('ul');
+            asks.forEach(function (a) { ul.appendChild(el('li', '', str(a))); });
+            ui.ideasBody.appendChild(ul);
+          }
+        }
+
+        function renderAll(scroll) {
+          renderMessages(scroll);
+          renderBoard();
+          renderControls();
+          renderPosition();
+          renderIdeas();
+        }
+
+        function notice(text, retry) {
+          clear(ui.notice);
+          if (!text) { ui.notice.hidden = true; return; }
+          ui.notice.appendChild(el('span', '', text));
+          if (retry) {
+            var b = el('button', 'btn', 'Try again');
+            b.type = 'button';
+            b.addEventListener('click', retry);
+            ui.notice.appendChild(b);
+          }
+          ui.notice.hidden = false;
+        }
+
+        /* ---------- actions ---------- */
+
+        async function start() {
+          if (busy) return;
+          notice('');
+          busy = 'start';
+          renderAll();
+          var failed = null;
+          try {
+            var r = await api('api/start');
+            S.dims = arr(r.dimensions);
+            S.limits = (r.limits && typeof r.limits === 'object') ? r.limits : null;
+            if (!S.messages.length) {
+              S.messages.push({ role: 'bot', text: str(r.opening) || 'Right then. What does your company do?', footnotes: [], why: '', notes: [] });
+            }
+            save();
+          } catch (e) {
+            failed = e;
+          }
+          busy = null;
+          renderAll();
+          if (failed) notice(failed.message, start);
+        }
+
+        async function send() {
+          var text = ui.input.value.trim();
+          if (!text || busy || S.turnsLeft === 0 || !S.messages.length) return;
+          if (text.length > maxChars()) { notice("That's a bit long. Trim it to " + maxChars().toLocaleString('en-GB') + ' characters and send again.'); return; }
+          notice('');
+          S.draft = text;
+          save();
+          var msg = { role: 'user', text: text };
+          S.messages.push(msg);
+          ui.input.value = '';
+          busy = 'chat';
+          renderAll(true);
+          var failed = null;
+          try {
+            var r = await api('api/chat', { state: S.state, message: text });
+            S.state = r.state === undefined ? S.state : r.state;
+            S.messages.push({ role: 'bot', text: str(r.reply), footnotes: arr(r.footnotes), why: str(r.why), notes: arr(r.notes) });
+            if (r.board && typeof r.board === 'object') S.board = r.board;
+            if (typeof r.turnsLeft === 'number') S.turnsLeft = r.turnsLeft;
+            S.done = !!r.done;
+            S.answers += 1;
+            S.saidSlow = true;
+            S.draft = '';
+          } catch (e) {
+            failed = e;
+            var i = S.messages.indexOf(msg);
+            if (i > -1) S.messages.splice(i, 1);
+            if (!ui.input.value) ui.input.value = text;
+            S.draft = ui.input.value;
+          }
+          busy = null;
+          save();
+          renderAll(true);
+          if (failed) notice(failed.message);
+          if (!ui.input.disabled) ui.input.focus();
+        }
+
+        async function extra(kind) {
+          if (busy || !S.state) return;
+          notice('');
+          busy = kind;
+          renderAll();
+          var section = kind === 'position' ? ui.positionSection : ui.ideasSection;
+          if (section.scrollIntoView) section.scrollIntoView({ block: 'nearest' });
+          var failed = null;
+          try {
+            var r = await api('api/' + kind, { state: S.state });
+            if (kind === 'position') S.position = { text: str(r.text), footnotes: arr(r.footnotes) };
+            else S.ideas = { ideas: arr(r.ideas), nextAsks: arr(r.nextAsks) };
+          } catch (e) {
+            failed = e;
+          }
+          busy = null;
+          save();
+          renderAll();
+          if (failed) {
+            notice(failed.message);
+            if (ui.notice.scrollIntoView) ui.notice.scrollIntoView({ block: 'nearest' });
+          } else if (section.scrollIntoView) {
+            section.scrollIntoView({ block: 'start' });
+          }
+        }
+
+        function positionMarkdown() {
+          var out = '# How to position this\n\n' + str(S.position.text).trim() + '\n';
+          var f = arr(S.position.footnotes);
+          if (f.length) {
+            out += '\n## Sources\n\n' + f.map(function (s, i) { return (i + 1) + '. ' + str(s); }).join('\n') + '\n';
+          }
+          return out;
+        }
+
+        function ideasMarkdown() {
+          var out = '# Big ideas\n';
+          var ideas = arr(S.ideas.ideas).slice().sort(function (a, b) { return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
+          function bullets(label, items) {
+            items = arr(items);
+            if (!items.length) return '';
+            return '\n**' + label + '**\n\n' + items.map(function (x) { return '- ' + str(x); }).join('\n') + '\n';
+          }
+          ideas.forEach(function (i) {
+            out += '\n## ' + str(i.rank) + '. ' + str(i.name) + (typeof i.total === 'number' ? ' (' + i.total + '/25)' : '') + '\n';
+            if (i.tagline) out += '\n> ' + str(i.tagline) + '\n';
+            if (i.oneLiner) out += '\n' + str(i.oneLiner) + '\n';
+            if (i.northStar) out += '\n**North Star:** ' + str(i.northStar) + '\n';
+            var meta = [];
+            if (i.tier) meta.push('**Tier:** ' + str(i.tier));
+            if (i.confidence) meta.push('**Confidence:** ' + str(i.confidence));
+            if (meta.length) out += '\n' + meta.join(' · ') + '\n';
+            out += bullets('Why you', i.whyYou);
+            out += bullets('Evidence', i.evidence);
+            if (i.riskiestAssumption) out += '\n**Riskiest assumption:** ' + str(i.riskiestAssumption) + '\n';
+            if (i.firstTest) out += '\n**First test:** ' + str(i.firstTest) + '\n';
+          });
+          var asks = arr(S.ideas.nextAsks);
+          if (asks.length) out += '\n## Next asks\n\n' + asks.map(function (a) { return '- ' + str(a); }).join('\n') + '\n';
+          return out;
+        }
+
+        async function copy(btn, text) {
+          var ok = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(text);
+              ok = true;
+            }
+          } catch (e) { ok = false; }
+          if (!ok) {
+            var ta = el('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+          }
+          btn.textContent = ok ? 'Copied' : "Couldn't copy, sorry";
+          setTimeout(function () { btn.textContent = 'Copy as Markdown'; }, 2000);
+        }
+
+        /* ---------- events ---------- */
+
+        ui.composer.addEventListener('submit', function (e) { e.preventDefault(); send(); });
+        ui.input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(); }
+        });
+        ui.input.addEventListener('input', function () {
+          updateCounter();
+          S.draft = ui.input.value;
+        });
+        ui.input.addEventListener('blur', function () { if (!busy) save(); });
+        ui.btnPosition.addEventListener('click', function () { extra('position'); });
+        ui.btnIdeas.addEventListener('click', function () { extra('ideas'); });
+        ui.copyPosition.addEventListener('click', function () { if (S.position) copy(ui.copyPosition, positionMarkdown()); });
+        ui.copyIdeas.addEventListener('click', function () { if (S.ideas) copy(ui.copyIdeas, ideasMarkdown()); });
+        ui.panelToggle.addEventListener('click', function () {
+          var open = !ui.panel.classList.contains('open');
+          ui.panel.classList.toggle('open', open);
+          ui.panelToggle.setAttribute('aria-expanded', String(open));
+        });
+        ui.restart.addEventListener('click', function () {
+          if (busy) return;
+          if (!window.confirm('Start again? This bins the whole chat, the scores and any ideas. No getting them back.')) return;
+          try { localStorage.removeItem(KEY); } catch (e) { /* nothing to do */ }
+          S = fresh();
+          openDims = {};
+          ui.input.value = '';
+          notice('');
+          start();
+        });
+
+        /* ---------- mock mode (?mock=1) ---------- */
+
+        var MOCK_DIMS = [
+          { id: 'problem', name: 'A problem people actually have', group: 'bet' },
+          { id: 'insight', name: 'A secret others have missed', group: 'bet' },
+          { id: 'market', name: 'Room to get huge', group: 'bet' },
+          { id: 'founders', name: 'Why you lot', group: 'bet' },
+          { id: 'timing', name: 'Why now', group: 'bet' },
+          { id: 'wedge', name: 'A narrow way in', group: 'bet' },
+          { id: 'ambition', name: 'Scary ambition', group: 'bet' },
+          { id: 'users', name: 'People who love it', group: 'proof' },
+          { id: 'retention', name: 'They come back', group: 'proof' },
+          { id: 'growth', name: 'Growth week on week', group: 'proof' },
+          { id: 'revenue', name: 'Somebody paid', group: 'proof' },
+          { id: 'speed', name: 'Shipping pace', group: 'proof' },
+          { id: 'distribution', name: 'A way to reach people', group: 'proof' },
+          { id: 'moat', name: 'Hard to copy', group: 'proof' }
+        ];
+
+        function mockBoard(n) {
+          var scores = {};
+          var known = Math.min(MOCK_DIMS.length, n * 3);
+          var tot = { bet: { score: 0, max: 21, notYet: 0 }, proof: { score: 0, max: 21, notYet: 0 } };
+          MOCK_DIMS.forEach(function (d, i) {
+            var pick = (i % 7) < Math.ceil(known / 2);
+            if (pick) {
+              var s = (i * 2 + n) % 4;
+              scores[d.id] = { score: s, why: 'Fake reason number ' + (i + 1) + ': Teapot Labs said something about "' + d.name.toLowerCase() + '" and it was worth a ' + s + '.' };
+              tot[d.group].score += s;
+            } else {
+              tot[d.group].notYet += 1;
+            }
+          });
+          return {
+            subject: 'Teapot Labs (fake)', stage: n < 3 ? 'explore' : n < 5 ? 'focus' : 'commit',
+            bet: tot.bet, proof: tot.proof, scores: scores,
+            failureModes: n >= 3 ? ['Fake warning: a solution wandering about looking for a problem.', 'Fake warning: the only user so far is the founder’s mum.'] : []
+          };
+        }
+
+        async function mock(path, body) {
+          await wait(path === 'api/start' ? 300 : 1400);
+          if (path === 'api/start') {
+            return {
+              opening: 'MOCK MODE. Hello, Teapot Labs. Nothing here is real and no robots are being consulted.\n\nSo: what are you making, and who is desperate for it?',
+              dimensions: MOCK_DIMS,
+              limits: { turnsPerChat: 8, maxChars: 3000 }
+            };
+          }
+          var st = body && body.state;
+          if (path === 'api/chat') {
+            if (/teapot error/i.test(body.message)) throw new Error('Fake error: the teapot is on strike. Your message is safe, try again.');
+            var n = ((st && st.n) || 0) + 1;
+            var left = Math.max(0, 8 - n);
+            return {
+              state: { mock: true, n: n },
+              reply: 'Fake reply ' + n + ' for **Teapot Labs**. You said ' + body.message.length + ' characters of things, some of them *interesting* [1].\n\nNext question: who paid you last week, and would they be gutted if the teapots vanished [2]?',
+              footnotes: [
+                'A fake essay about doing things that do not scale https://example.com/essays/unscalable-teapots',
+                'A fake newsletter on retention https://example.com/newsletter/teapot-retention'
+              ],
+              why: 'Fake rule fired: the answer had no customers in it, so it asks about customers.',
+              done: n >= 6,
+              notes: /https?:\/\//.test(body.message) ? ['Read https://example.com (3,373 characters)'] : [],
+              board: mockBoard(n),
+              turnsLeft: left
+            };
+          }
+          if (path === 'api/position') {
+            return {
+              text: '## Three ways to pitch Teapot Labs\n\nThis is **fake** positioning for a *fake* company.\n\n1. **The brave one:** Tea, but as infrastructure.\n2. **The safe one:** The kettle company for people who hate kettles.\n3. **The odd one:** Biscuits were the product all along.\n\n### What is missing\n\n- A paying customer who is not related to you\n- Any number at all\n\nRead more at [a fake page](https://example.com/positioning).',
+              footnotes: ['A fake piece on positioning https://example.com/essays/positioning-teapots']
+            };
+          }
+          if (path === 'api/ideas') {
+            return {
+              ideas: [
+                {
+                  rank: 1, name: 'Teapot OS', oneLiner: 'The operating system for every hot drink on earth.',
+                  northStar: 'Every cuppa, perfectly timed, forever.', tagline: 'Put the kettle on. For everyone.',
+                  tier: '$100B', confidence: 'medium',
+                  whyYou: ['You have brewed 40 teapots in 40 days (fake).', 'One of you once fixed a kettle.'],
+                  evidence: ['Fake stat: 9 in 10 teas go cold.', 'Fake quote: "I would pay for this" said a mug.'],
+                  riskiestAssumption: 'That people want software in their tea.', firstTest: 'Put ten smart teapots in one office for a week.', total: 21
+                },
+                {
+                  rank: 2, name: 'Biscuit Graph', oneLiner: 'A map of which biscuit goes with which mood.',
+                  northStar: 'No one dunks alone.', tagline: 'Dunk responsibly.',
+                  tier: '$25B', confidence: 'low',
+                  whyYou: ['Strong opinions on custard creams.'],
+                  evidence: ['Fake survey of three people in a kitchen.'],
+                  riskiestAssumption: 'That biscuits are a market.', firstTest: 'Sell one tin to a stranger.', total: 14
+                }
+              ],
+              nextAsks: ['Find one real customer for Teapot Labs.', 'Count something. Anything.', 'Ask the mug what it would actually pay.']
+            };
+          }
+          throw new Error('Fake error: no such teapot.');
+        }
+
+        /* ---------- go ---------- */
+
+        if (S.draft && !ui.input.value) ui.input.value = S.draft;
+        renderAll();
+        if (!S.messages.length || !S.dims.length) start();
+      })();
+    </script>
   </body>
 </html>

@@ -51,9 +51,44 @@ export async function readLink(url: string, fetchFn: typeof fetch = fetch): Prom
   }
 }
 
+/**
+ * A link a public website may read for a stranger: https, an ordinary hostname, the default port, nobody's password in it.
+ * Keeps a hosted chat from being pointed at local or private addresses.
+ */
+export function publicLink(url: string): boolean {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return false;
+  }
+  const host = parsed.hostname.toLowerCase();
+  if (parsed.protocol !== "https:" || parsed.port || parsed.username || parsed.password) return false;
+  if (!host.includes(".") || host.startsWith("[") || /^[\d.]+$/.test(host)) return false;
+  return !/(^|\.)(localhost|local|internal|test|invalid|home|lan|corp|arpa)$/.test(host);
+}
+
+export interface LinkLimits {
+  /** How many links to read from one message. */
+  maxLinks?: number;
+  /** How much of each page to keep. */
+  maxChars?: number;
+  /** Return false to leave a link unread. A hosted chat passes publicLink. */
+  allow?: (url: string) => boolean;
+}
+
 /** The founder's message with the text of any links in it attached, plus a line per link for the terminal. */
-export async function withLinks(message: string, fetchFn: typeof fetch = fetch): Promise<{ text: string; notes: string[] }> {
-  const reads = await Promise.all(findLinks(message).map((url) => readLink(url, fetchFn)));
+export async function withLinks(message: string, fetchFn: typeof fetch = fetch, limits: LinkLimits = {}): Promise<{ text: string; notes: string[] }> {
+  const { maxLinks = MAX_LINKS, maxChars = MAX_PAGE_CHARS, allow = () => true } = limits;
+  const reads = await Promise.all(
+    findLinks(message)
+      .slice(0, maxLinks)
+      .map(async (url): Promise<LinkRead> => {
+        if (!allow(url)) return { url, problem: "it isn't a public https page" };
+        const read = await readLink(url, fetchFn);
+        return read.text && read.text.length > maxChars ? { url, text: read.text.slice(0, maxChars), cut: true } : read;
+      }),
+  );
   if (!reads.length) return { text: message, notes: [] };
   const blocks = reads.map((read) =>
     read.text
