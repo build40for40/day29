@@ -2,7 +2,7 @@ import { parseFramework } from "@day29/evidence";
 import startupSuccess from "@day29/evidence/frameworks/startup-success.json" with { type: "json" };
 import { describe, expect, it } from "vitest";
 import { newChat } from "./chat.ts";
-import { ideasInput, ideasPrompt } from "./ideas.ts";
+import { ideasInput, ideasPrompt, rankPrompt } from "./ideas.ts";
 
 const framework = parseFramework(startupSuccess);
 
@@ -30,5 +30,16 @@ describe("ideas", () => {
     expect(input).not.toContain("lots of page text");
     expect(input).not.toContain('{"x":1}');
     expect(input).not.toContain("Who is it for?");
+  });
+
+  it("scores against the team's own criteria when it's given them", () => {
+    expect(ideasPrompt({ skill: "S", card: "C", lines: "L", criteria: "THE BAR" }, 5)).toContain("THE BAR");
+    expect(ideasPrompt({ skill: "S", card: "C", lines: "L" }, 5)).not.toContain("<criteria>");
+  });
+
+  it("ranks the founder's own ideas without adding new ones", () => {
+    const prompt = rankPrompt({ skill: "THE METHOD", card: "C", lines: "L" });
+    expect(prompt).toContain("THE METHOD");
+    expect(prompt).toContain("Do not invent new ones");
   });
 });
