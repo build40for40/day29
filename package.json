@@ -7,6 +7,14 @@
   "packageManager": "pnpm@12.6.0",
   "scripts": {
     "dev": "pnpm --filter landing dev",
-    "deploy": "pnpm --filter landing run deploy"
+    "deploy": "pnpm --filter landing run deploy",
+    "story": "pnpm --filter storyteller story",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

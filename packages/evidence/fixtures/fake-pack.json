@@ -1,0 +1,45 @@
+{
+  "subject": "Teapot Labs (fake)",
+  "generatedAt": "2026-12-10T09:00:00.000Z",
+  "items": [
+    {
+      "id": "external:benchmark-revenue-per-employee",
+      "side": "external",
+      "source": "benchmark",
+      "kind": "benchmark",
+      "title": "Revenue per employee, made-up seed-stage median",
+      "value": 100000,
+      "unit": "GBP",
+      "tags": ["fake", "efficiency"]
+    },
+    {
+      "id": "internal:apps-shipped",
+      "side": "internal",
+      "source": "github",
+      "kind": "metric",
+      "title": "Apps shipped",
+      "value": 12,
+      "unit": "apps",
+      "date": "2026-12-10",
+      "tags": ["fake", "velocity"]
+    },
+    {
+      "id": "internal:first-paying-user",
+      "side": "internal",
+      "source": "stripe",
+      "kind": "milestone",
+      "title": "First paying user",
+      "date": "2026-11-20",
+      "tags": ["fake", "traction"]
+    },
+    {
+      "id": "internal:quote-from-a-user",
+      "side": "internal",
+      "source": "whatsapp",
+      "kind": "quote",
+      "title": "A user on the teapot",
+      "text": "I didn't know I needed a smart teapot until it texted me.",
+      "tags": ["fake", "love"]
+    }
+  ]
+}

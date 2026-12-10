@@ -13,13 +13,23 @@ Shared 40 for 40 context, services and rules live in `../AGENTS.md`.
 A pnpm workspace, so the day can add artifacts without restructuring.
 
 - `apps/landing`: the landing page. Plain HTML in `public/day29/`, served as static assets by a Cloudflare Worker named `day29`. The folder is named after the URL path so the files match it.
-- `apps/`, `workers/` and `packages/`: where the day's other apps, Workers and shared code go.
+- `packages/evidence`: the contract. A zod schema for an evidence item (a fact, number, quote or benchmark with its source) and an evidence pack, plus `buildPack` to merge collectors. Fake fixtures live in `fixtures/`.
+- `packages/internal`: collectors for our own 40 for 40 data (apps shipped and pace, WhatsApp message counts per day). Pure functions from raw input to evidence items.
+- `packages/external`: collectors for the outside world (benchmarks, S-1s, MCP data sources). Every benchmark needs a public `link`.
+- `apps/storyteller`: reads an evidence pack and asks Claude for a Markdown pitch that cites each item's id. `src/index.ts` has no Node imports, so a Worker or WhatsApp agent can reuse it.
+- `data/`: raw inputs and outputs, gitignored apart from its README. Real WhatsApp exports and generated packs go here and never get committed.
+- `docs/criteria.md`: the afternoon's bar for big ideas, and the ranking table.
+- `workers/`: empty until the form factor is decided.
+
+Everything is TypeScript, run straight from source by Node (no build step), with one root `tsconfig.base.json`.
 
 `pnpm-workspace.yaml` lists the packages, the only lockfile is the root `pnpm-lock.yaml`, and the pnpm version is pinned in the root `package.json`. Run `pnpm install` from the root and `pnpm --filter <package> add <dep>` to add a dependency. Never npm or yarn, and never a `package-lock.json`. A new dependency with an install script needs an entry under `allowBuilds` in `pnpm-workspace.yaml`.
 
 ## Commands
 
 - `pnpm dev`: the landing page at http://localhost:8787/day29/.
+- `pnpm story <pack.json> [--out pitch.md]`: tell the story of an evidence pack. Add `--fake` to skip Claude. Needs `ANTHROPIC_API_KEY` in `.env` at the root (see `.env.example`), and `DAY29_MODEL` overrides the model.
+- `pnpm typecheck` and `pnpm test`: every package. CI runs both.
 - `pnpm run deploy`: deploy the landing page as the `40for40` wrangler profile. CI does this on every push to `main`.
 - Run wrangler as `pnpm --filter landing wrangler <args>`, never `npx wrangler`.
 
@@ -79,5 +89,8 @@ From the Superthread page 221, "Day 29 - Measuring Startup Success Metrics", the
 ## Decided
 
 - **All TypeScript.** Every part of the day is written in TypeScript, in this pnpm workspace. (The TypeScript and Python split in the planning chat was a joke.)
+
+- **Evidence packs are the contract.** Collectors write evidence items, the storyteller reads a pack, and nothing else couples them.
+- **Fake before live.** Tests and `--fake` never call Claude, and fixtures are obviously fictional.
 
 Don't record other architecture, design or tech choices here until the team has made them.

@@ -7,6 +7,8 @@ A 40 for 40 app: measuring ad success, beyond graphs and charts. Day 29 of [40 f
 ```sh
 pnpm install
 pnpm dev        # the landing page, at http://localhost:8787/day29/
+pnpm test       # every package
+pnpm story packages/evidence/fixtures/fake-pack.json --fake   # a pitch from fake evidence
 ```
 
 ## Deploy

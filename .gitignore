@@ -18,3 +18,9 @@ dist/
 
 # macOS
 .DS_Store
+
+# raw inputs: WhatsApp exports, dumps and anything real. Never commit these
+data/*
+!data/README.md
+WhatsApp Chat*
+*.zip

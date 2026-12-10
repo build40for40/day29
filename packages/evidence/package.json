@@ -1,0 +1,19 @@
+{
+  "name": "@day29/evidence",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The evidence item and pack schema every part of Day 29 shares.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
