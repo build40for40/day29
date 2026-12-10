@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { parsePack } from "@day29/evidence";
+import { assess, parseFramework, parsePack } from "@day29/evidence";
+import startupSuccess from "@day29/evidence/frameworks/startup-success.json" with { type: "json" };
 import { fakeClaude } from "./fake-claude.ts";
 import { createClient, modelFrom, tellStory } from "./index.ts";
 
@@ -34,7 +35,9 @@ if (!values.fake && !apiKey) {
 }
 
 const client = values.fake ? createClient("fake", fakeClaude().fetch) : createClient(apiKey);
-const pitch = await tellStory(client, modelFrom(process.env), pack);
+const assessment = assess(parseFramework(startupSuccess), pack);
+console.error(`Readiness ${Math.round(assessment.readiness * 100)}%, stage: ${assessment.stage}`);
+const pitch = await tellStory(client, modelFrom(process.env), pack, assessment);
 
 if (values.out) {
   writeFileSync(resolve(cwd, values.out), `${pitch}\n`);

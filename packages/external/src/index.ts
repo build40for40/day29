@@ -1,4 +1,4 @@
-import type { EvidenceItem } from "@day29/evidence";
+import type { EvidenceInput } from "@day29/evidence";
 
 /**
  * Collectors for the outside world: benchmarks (revenue per employee, margins), S-1 filings,
@@ -22,7 +22,7 @@ export interface Benchmark {
 }
 
 /** Turns a list of sourced benchmarks into evidence items. */
-export function fromBenchmarks(benchmarks: Benchmark[]): EvidenceItem[] {
+export function fromBenchmarks(benchmarks: Benchmark[]): EvidenceInput[] {
   return benchmarks.map((b) => ({
     id: `external:benchmark-${b.slug}`,
     side: "external",

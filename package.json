@@ -10,7 +10,8 @@
     "deploy": "pnpm --filter landing run deploy",
     "story": "pnpm --filter storyteller story",
     "typecheck": "pnpm -r --parallel typecheck",
-    "test": "pnpm -r test"
+    "test": "pnpm -r test",
+    "assess": "pnpm --filter @day29/evidence assess"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
