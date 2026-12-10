@@ -8,6 +8,26 @@ import type { EvidenceItem, EvidencePack } from "./index.ts";
  * The loop: data comes in, `assess` scores it against the framework, and the gaps decide what to ask for next.
  * The more data a company gives, the more confident the read, and the stage moves from explore to focus to commit.
  */
+/** Where a company is. A dimension is only scored once the company has reached its `scorableFrom` stage. */
+export const CompanyStage = z.enum(["idea", "pre-fit", "early-traction", "scaling"]);
+export type CompanyStage = z.infer<typeof CompanyStage>;
+export const STAGE_ORDER: CompanyStage[] = ["idea", "pre-fit", "early-traction", "scaling"];
+
+/** Something the framework rests on: a Paul Graham essay, or a Lenny post or podcast interview. The bot cites these and nothing else. */
+export const Source = z.object({
+  /** Short id used in citations, e.g. `pg-growth` or `L-retention`. */
+  id: z.string().min(1),
+  by: z.enum(["pg", "lenny"]),
+  kind: z.enum(["essay", "post", "podcast"]),
+  title: z.string().min(1),
+  /** The guest or co-author, for interviews. */
+  person: z.string().optional(),
+  /** A year, or an ISO date. Benchmarks are read against the market of their time. */
+  date: z.string().optional(),
+  url: z.url().optional(),
+});
+export type Source = z.infer<typeof Source>;
+
 export const Dimension = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
@@ -29,6 +49,19 @@ export const Dimension = z.object({
   ask: z.string().min(1),
   /** How a person or Claude scores the quality of the evidence, 1 to 5. Coverage is scored by code; quality isn't. */
   scoring: z.string().optional(),
+  /** The bet can be judged from an idea. The proof only fills in once there's a product. */
+  group: z.enum(["bet", "proof"]).optional(),
+  /** The earliest company stage at which this can be scored. */
+  scorableFrom: CompanyStage.default("idea"),
+  /** What a 0, 1, 2 and 3 look like, in that order. */
+  scale: z.array(z.string().min(1)).length(4).optional(),
+  /** Whose method leads on this dimension. */
+  leads: z.enum(["pg", "lenny", "both"]).optional(),
+  /** Benchmarks, each with its date, and where the two methods disagree. */
+  benchmarks: z.array(z.string()).default([]),
+  disagreement: z.string().optional(),
+  /** Ids of the sources this dimension rests on. */
+  sources: z.array(z.string()).default([]),
 });
 export type Dimension = z.infer<typeof Dimension>;
 
@@ -39,6 +72,10 @@ export const Framework = z.object({
   owner: z.string().optional(),
   status: z.enum(["draft", "settled"]).default("draft"),
   dimensions: z.array(Dimension).min(1),
+  /** Warning signs to check before scoring, each with the source ids behind it. */
+  failureModes: z.array(z.object({ sign: z.string().min(1), sources: z.array(z.string()).default([]) })).default([]),
+  /** Everything the framework cites. */
+  sources: z.array(Source).default([]),
 });
 export type Framework = z.infer<typeof Framework>;
 
@@ -72,6 +109,10 @@ export interface Assessment {
 export function parseFramework(input: unknown): Framework {
   const result = Framework.safeParse(input);
   if (!result.success) throw new Error(`Not a valid framework:\n${z.prettifyError(result.error)}`);
+  const known = new Set(result.data.sources.map((source) => source.id));
+  const cited = [...result.data.dimensions, ...result.data.failureModes].flatMap((entry) => entry.sources);
+  const unknown = [...new Set(cited.filter((id) => !known.has(id)))];
+  if (unknown.length) throw new Error(`The framework cites sources that aren't in its index: ${unknown.join(", ")}`);
   return result.data;
 }
 

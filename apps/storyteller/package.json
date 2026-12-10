@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
-    "@day29/evidence": "workspace:*"
+    "@day29/evidence": "workspace:*",
+    "zod": "^4.6.7"
   }
 }
