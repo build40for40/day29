@@ -12,7 +12,8 @@
     "chat": "pnpm --filter storyteller chat",
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "pnpm -r test",
-    "assess": "pnpm --filter @day29/evidence assess"
+    "assess": "pnpm --filter @day29/evidence assess",
+    "collect": "pnpm --filter @day29/internal collect"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

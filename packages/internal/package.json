@@ -9,6 +9,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "collect": "node src/cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

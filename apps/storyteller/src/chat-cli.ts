@@ -8,6 +8,7 @@ import publicCases from "../../../.claude/skills/pitch-brain/references/public-c
 import { board, type ChatState, type Cited, compareIdeas, DEFAULT_GOAL, newChat, OPENING, openDimensions, packFrom, position, type Precedent, takeTurn } from "./chat.ts";
 import { FAKE_TURNS, fakeClaude } from "./fake-claude.ts";
 import { createClient, modelFrom } from "./index.ts";
+import { withLinks } from "./links.ts";
 
 const usage = `Usage: pnpm chat [pack.json] [--fake]
 
@@ -22,6 +23,7 @@ Give it an evidence pack to start from what's already known.
 
 While chatting:
   /file <path>   read a file in as your answer (a CSV, notes, an export)
+  a link         paste up to three links in an answer and it reads those pages (public pages only, not video)
   /score         the bet and the proof so far, and what it'll ask about next
   /position      end on how the company could position itself
   /save <path>   write the evidence gathered so far as a pack (data/ is gitignored)
@@ -151,7 +153,10 @@ for await (const raw of rl) {
       score();
       show(await position(client, model, framework, state, precedents, goal));
     } else {
-      const text = command === "/file" ? `Here's ${arg}:\n\n${readFileSync(resolve(cwd, arg), "utf8")}` : line;
+      const typed = command === "/file" ? `Here's ${arg}:\n\n${readFileSync(resolve(cwd, arg), "utf8")}` : line;
+      // Any link in the answer gets read, so "it's on our site" works as an answer.
+      const { text, notes } = await withLinks(typed);
+      for (const note of notes) console.log(`(${note})`);
       const result = await takeTurn(client, model, framework, state, text, precedents, goal);
       state = result.state;
       save();
