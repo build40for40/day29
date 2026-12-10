@@ -1,6 +1,6 @@
 import { EvidenceItem } from "@day29/evidence";
 import { describe, expect, it } from "vitest";
-import { fromApps, fromWhatsAppExport } from "./index.ts";
+import { fromApps, fromBuildDays, fromProblems, fromWhatsAppExport, parseSiteHistory } from "./index.ts";
 
 describe("fromApps", () => {
   it("counts apps and works out the pace", () => {
@@ -28,5 +28,67 @@ describe("fromWhatsAppExport", () => {
     const json = JSON.stringify(items);
     expect(json).not.toMatch(/Teapot|Kettle|deal room/);
     for (const item of items) EvidenceItem.parse(item);
+  });
+});
+
+describe("fromProblems", () => {
+  const ideas = [
+    { id: "a", owner: "Teapot Fan", sponsors: [{ name: "Teapot Fan", amount: 40, group: "g1" }, { name: "Kettle Person", amount: 10, group: "g2" }], paid: [{ at: "2026-11-02T10:00:00Z", amount: 40 }, { at: "2026-11-10T10:00:00Z", amount: 10 }] },
+    { id: "b", owner: "Mug Owner", sponsors: [{ name: "Kettle Person", amount: 20, group: "g2" }], paid: [{ at: "2026-11-11T10:00:00Z", amount: 20 }] },
+    { id: "c", owner: "Mug Owner" },
+    { id: "a", owner: "Teapot Fan", sponsors: [{ name: "Teapot Fan", amount: 40, group: "g1" }, { name: "Kettle Person", amount: 10, group: "g2" }], paid: [{ at: "2026-11-02T10:00:00Z", amount: 40 }, { at: "2026-11-10T10:00:00Z", amount: 10 }] },
+  ];
+
+  it("counts problems, money and repeat payers, and keeps no names", () => {
+    const items = fromProblems(ideas, "2026-11-12");
+    const value = (id: string) => items.find((item) => item.id === `internal:${id}`)?.value;
+    expect(value("problems-submitted")).toBe(3);
+    expect(value("problems-paid-for")).toBe(2);
+    expect(value("raised")).toBe(70);
+    expect(value("people-who-paid")).toBe(2);
+    expect(value("repeat-payers")).toBe(1);
+    expect(value("paid-by-someone-else")).toBe(2);
+    expect(value("median-payment")).toBe(20);
+    expect(value("raised-week-1")).toBe(40);
+    expect(value("raised-week-2")).toBe(30);
+    expect(JSON.stringify(items)).not.toMatch(/Teapot|Kettle|Mug|g1|g2/);
+    for (const item of items) EvidenceItem.parse(item);
+  });
+});
+
+describe("parseSiteHistory and fromBuildDays", () => {
+  const source = `export const history: Record<number, ShippedIdea> = {
+  1: {
+    id: "fake-1",
+    owner: "Teapot Fan",
+    sponsors: [{ name: "Teapot Fan", amount: 104 }],
+    buildTime: "4:40:00",
+    appUrl: "https://example.com/teapot/",
+  },
+  2: {
+    id: "fake-2",
+    owner: "Mug Owner",
+    sponsors: [],
+    buildTime: "6:40:00",
+    appUrl: "https://example.com/mug/",
+    wrecked: true,
+  },
+};`;
+
+  it("reads the days and turns them into speed evidence", () => {
+    const { days, ideas } = parseSiteHistory(source);
+    expect(days).toEqual([
+      { day: 1, name: "teapot", link: "https://example.com/teapot/", buildTime: "4:40:00" },
+      { day: 2, name: "mug", link: "https://example.com/mug/", wrecked: true, buildTime: "6:40:00" },
+    ]);
+    expect(ideas[0]?.sponsors).toEqual([{ name: "Teapot Fan", amount: 104 }]);
+    const items = fromBuildDays(days, "2026-11-03");
+    const value = (id: string) => items.find((item) => item.id === `internal:${id}`)?.value;
+    expect(value("apps-shipped")).toBe(1);
+    expect(value("days-shipwrecked")).toBe(1);
+    expect(value("build-days")).toBe(2);
+    expect(value("shipped-per-build-day")).toBe(50);
+    expect(value("apps-per-day")).toBeUndefined();
+    expect(value("median-build-time")).toBe(280);
   });
 });
