@@ -194,6 +194,10 @@
       .msg .notes p { margin: 0; }
       .sources { margin-top: 10px; font-size: 0.82rem; color: var(--soft); }
       .sources .label { margin: 0 0 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+      .rank-form { margin-top: 12px; display: grid; gap: 8px; }
+      .rank-form label { font-size: 0.9rem; color: var(--soft); }
+      .rank-form textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+      .rank-form .btn { justify-self: start; }
       .sources ol { margin: 0; padding-left: 0; list-style: none; }
       .why { margin: 8px 0 0; font-size: 0.82rem; color: var(--soft); font-style: italic; }
       .thinking { color: var(--soft); }
@@ -330,7 +334,13 @@
             <div class="row">
               <button type="button" class="btn primary" id="btnPosition">How should we position this?</button>
               <button type="button" class="btn primary" id="btnIdeas">Find our big idea</button>
+              <button type="button" class="btn primary" id="btnRank">Rank my idea</button>
             </div>
+            <form id="rankForm" class="rank-form" hidden>
+              <label for="rankInput">Got an idea already? Put it here, one per line, up to five. It gets scored on the same five things as ours, and nobody will be gentle.</label>
+              <textarea id="rankInput" rows="3" maxlength="1500" placeholder="A passport for AI agents, so every app knows who sent them."></textarea>
+              <button type="submit" class="btn primary" id="rankGo">Rank it</button>
+            </form>
             <p class="small">Each of these takes up to 90 seconds. Good things, kettles, etc.</p>
           </div>
 
@@ -347,6 +357,14 @@
             <div id="positionBody" aria-live="polite"></div>
           </section>
 
+          <section class="result" id="rankSection" aria-labelledby="rankTitle" hidden>
+            <div class="result-head">
+              <h2 id="rankTitle">Your ideas, ranked</h2>
+              <button type="button" class="btn quiet" id="copyRank" hidden>Copy as Markdown</button>
+            </div>
+            <div id="rankBody" aria-live="polite"></div>
+          </section>
+
           <section class="result" id="ideasSection" aria-labelledby="ideasTitle" hidden>
             <div class="result-head">
               <h2 id="ideasTitle">Your big ideas</h2>
@@ -357,11 +375,6 @@
         </main>
       </div>
 
-      <nav aria-label="40 for 40 links">
-        <a href="https://www.twitch.tv/40for40">Watch the build</a>
-        <a href="https://github.com/build40for40/day29">Read the code</a>
-        <a href="https://build40for40.com">All 40 days</a>
-      </nav>
       <footer>Open source under the <a href="https://github.com/build40for40/day29/blob/main/LICENSE">MIT licence</a>. Help yourself.</footer>
     </div>
 
@@ -392,7 +405,9 @@
           restart: $('restart'), panel: $('panel'), panelToggle: $('panelToggle'),
           panelSummary: $('panelSummary'), panelBody: $('panelBody'),
           positionSection: $('positionSection'), positionBody: $('positionBody'), copyPosition: $('copyPosition'),
-          ideasSection: $('ideasSection'), ideasBody: $('ideasBody'), copyIdeas: $('copyIdeas')
+          ideasSection: $('ideasSection'), ideasBody: $('ideasBody'), copyIdeas: $('copyIdeas'),
+          btnRank: $('btnRank'), rankForm: $('rankForm'), rankInput: $('rankInput'), rankGo: $('rankGo'),
+          rankSection: $('rankSection'), rankBody: $('rankBody'), copyRank: $('copyRank')
         };
 
         /* ---------- saved state ---------- */
@@ -400,7 +415,7 @@
         function fresh() {
           return {
             v: 1, state: null, messages: [], board: null, turnsLeft: null, done: false,
-            answers: 0, dims: [], limits: null, position: null, ideas: null, saidSlow: false, draft: ''
+            answers: 0, dims: [], limits: null, position: null, ideas: null, rank: null, saidSlow: false, draft: ''
           };
         }
         function load() {
@@ -727,12 +742,15 @@
           ui.extras.hidden = !showExtras;
           ui.btnPosition.disabled = !!busy;
           ui.btnIdeas.disabled = !!busy;
+          ui.btnRank.disabled = !!busy;
+          ui.rankGo.disabled = !!busy;
+          ui.rankGo.textContent = busy === 'rank' ? 'Ranking' : 'Rank it';
           ui.btnPosition.textContent = busy === 'position' ? 'Working on the positioning' : 'How should we position this?';
           ui.btnIdeas.textContent = busy === 'ideas' ? 'Hunting for the big idea' : 'Find our big idea';
 
           var hint = '';
-          if (out) hint = "That's every turn in this chat used up. The two buttons below are the ending: get your positioning, or find your big idea.";
-          else if (S.done) hint = "That's the interview done. The two buttons below are the ending. Keep chatting if you fancy, though.";
+          if (out) hint = "That's every turn in this chat used up. The buttons below are the ending: get your positioning, find your big idea, or have your own idea ranked.";
+          else if (S.done) hint = "That's the interview done. The buttons below are the ending. Keep chatting if you fancy, though.";
           ui.hint.hidden = !hint;
           ui.hint.textContent = hint;
 
@@ -778,14 +796,18 @@
         }
 
         function renderIdeas() {
-          var data = S.ideas;
+          renderIdeaList(S.ideas, 'ideas', ui.ideasSection, ui.ideasBody, ui.copyIdeas, 'Hunting for your big idea. This takes up to 90 seconds. Big ideas are heavy.');
+          renderIdeaList(S.rank, 'rank', ui.rankSection, ui.rankBody, ui.copyRank, 'Ranking your ideas. This takes up to 90 seconds. Brace yourself.');
+        }
+
+        function renderIdeaList(data, kind, section, body, copyBtn, waitText) {
           var has = !!(data && (arr(data.ideas).length || arr(data.nextAsks).length));
-          var waiting = busy === 'ideas';
-          ui.ideasSection.hidden = !has && !waiting;
-          ui.copyIdeas.hidden = !has || waiting;
-          clear(ui.ideasBody);
+          var waiting = busy === kind;
+          section.hidden = !has && !waiting;
+          copyBtn.hidden = !has || waiting;
+          clear(body);
           if (waiting) {
-            ui.ideasBody.appendChild(waitingLine('Hunting for your big idea. This takes up to 90 seconds. Big ideas are heavy.'));
+            body.appendChild(waitingLine(waitText));
             return;
           }
           if (!has) return;
@@ -809,15 +831,16 @@
             ddList(dl, 'Evidence', idea.evidence);
             ddText(dl, 'Riskiest assumption', idea.riskiestAssumption);
             ddText(dl, 'First test', idea.firstTest);
+            ddText(dl, 'The verdict', idea.verdict);
             card.appendChild(dl);
-            ui.ideasBody.appendChild(card);
+            body.appendChild(card);
           });
           var asks = arr(data.nextAsks);
           if (asks.length) {
-            ui.ideasBody.appendChild(el('h3', '', 'Next asks'));
+            body.appendChild(el('h3', '', 'Next asks'));
             var ul = el('ul');
             asks.forEach(function (a) { ul.appendChild(el('li', '', str(a))); });
-            ui.ideasBody.appendChild(ul);
+            body.appendChild(ul);
           }
         }
 
@@ -908,12 +931,13 @@
           notice('');
           busy = kind;
           renderAll();
-          var section = kind === 'position' ? ui.positionSection : ui.ideasSection;
+          var section = kind === 'position' ? ui.positionSection : kind === 'rank' ? ui.rankSection : ui.ideasSection;
           if (section.scrollIntoView) section.scrollIntoView({ block: 'nearest' });
           var failed = null;
           try {
-            var r = await api('api/' + kind, { state: S.state });
+            var r = await api('api/' + kind, kind === 'rank' ? { state: S.state, ideas: ui.rankInput.value } : { state: S.state });
             if (kind === 'position') S.position = { text: str(r.text), footnotes: arr(r.footnotes) };
+            else if (kind === 'rank') S.rank = { ideas: arr(r.ideas), nextAsks: arr(r.nextAsks) };
             else S.ideas = { ideas: arr(r.ideas), nextAsks: arr(r.nextAsks) };
           } catch (e) {
             failed = e;
@@ -938,9 +962,10 @@
           return out;
         }
 
-        function ideasMarkdown() {
-          var out = '# Big ideas\n';
-          var ideas = arr(S.ideas.ideas).slice().sort(function (a, b) { return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
+        function ideasMarkdown(data, title) {
+          data = data || S.ideas;
+          var out = '# ' + (title || 'Big ideas') + '\n';
+          var ideas = arr(data.ideas).slice().sort(function (a, b) { return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
           function bullets(label, items) {
             items = arr(items);
             if (!items.length) return '';
@@ -960,7 +985,7 @@
             if (i.riskiestAssumption) out += '\n**Riskiest assumption:** ' + str(i.riskiestAssumption) + '\n';
             if (i.firstTest) out += '\n**First test:** ' + str(i.firstTest) + '\n';
           });
-          var asks = arr(S.ideas.nextAsks);
+          var asks = arr(data.nextAsks);
           if (asks.length) out += '\n## Next asks\n\n' + asks.map(function (a) { return '- ' + str(a); }).join('\n') + '\n';
           return out;
         }
@@ -1003,6 +1028,9 @@
         ui.btnIdeas.addEventListener('click', function () { extra('ideas'); });
         ui.copyPosition.addEventListener('click', function () { if (S.position) copy(ui.copyPosition, positionMarkdown()); });
         ui.copyIdeas.addEventListener('click', function () { if (S.ideas) copy(ui.copyIdeas, ideasMarkdown()); });
+        ui.copyRank.addEventListener('click', function () { if (S.rank) copy(ui.copyRank, ideasMarkdown(S.rank, 'My ideas, ranked')); });
+        ui.btnRank.addEventListener('click', function () { ui.rankForm.hidden = !ui.rankForm.hidden; if (!ui.rankForm.hidden) ui.rankInput.focus(); });
+        ui.rankForm.addEventListener('submit', function (e) { e.preventDefault(); if (!ui.rankInput.value.trim()) { notice('Type the idea you want ranked first.'); return; } extra('rank'); });
         ui.panelToggle.addEventListener('click', function () {
           var open = !ui.panel.classList.contains('open');
           ui.panel.classList.toggle('open', open);
@@ -1093,7 +1121,7 @@
               footnotes: ['A fake piece on positioning https://example.com/essays/positioning-teapots']
             };
           }
-          if (path === 'api/ideas') {
+          if (path === 'api/ideas' || path === 'api/rank') {
             return {
               ideas: [
                 {

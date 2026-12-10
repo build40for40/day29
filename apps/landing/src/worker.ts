@@ -11,7 +11,8 @@ import lines from "../../../.claude/skills/pitch-brain/references/one-liners.md"
 import publicCases from "../../../.claude/skills/pitch-brain/references/public-cases.json";
 import skill from "../../../.claude/skills/pitch-brain/SKILL.md";
 import { board, type ChatState, newChat, OPENING, position, type Precedent, takeTurn } from "../../storyteller/src/chat.ts";
-import { findIdeas } from "../../storyteller/src/ideas.ts";
+import criteria from "../../../docs/criteria.md";
+import { findIdeas, rankIdeas } from "../../storyteller/src/ideas.ts";
 import { createClient, modelFrom } from "../../storyteller/src/index.ts";
 import { findLinks, publicLink, withLinks } from "../../storyteller/src/links.ts";
 
@@ -29,13 +30,15 @@ const MAX_BODY_BYTES = 600_000;
 /** One link per answer on the website, and less of each page than the terminal keeps. */
 const WEB_LINKS = { maxLinks: 1, maxChars: 8_000, allow: publicLink };
 const IDEA_COUNT = 5;
+const MAX_IDEA_CHARS = 1_500;
 
-type Kind = "chat" | "position" | "ideas" | "link";
+type Kind = "chat" | "position" | "ideas" | "rank" | "link";
 /** Per day: what one visitor can use, and what everyone together can use. */
 const LIMITS: Record<Kind, { each: number; all: number; sorry: string }> = {
   chat: { each: 60, all: 1_500, sorry: "That's all the answers we can take from you today. Come back tomorrow, or run it yourself from the repo." },
   position: { each: 6, all: 200, sorry: "That's all the positionings we can write for you today. Come back tomorrow." },
   ideas: { each: 4, all: 120, sorry: "That's all the idea runs we can do for you today. Come back tomorrow." },
+  rank: { each: 6, all: 200, sorry: "That's all the rankings we can do for you today. Come back tomorrow." },
   link: { each: 8, all: 300, sorry: "" },
 };
 
@@ -127,12 +130,12 @@ async function api(request: Request, env: Env): Promise<Response> {
       limits: { turnsPerChat: TURNS_PER_CHAT, maxChars: MAX_CHARS },
     });
   }
-  if (request.method !== "POST" || !["chat", "position", "ideas"].includes(route)) return sorry("There's nothing here.", 404);
+  if (request.method !== "POST" || !["chat", "position", "ideas", "rank"].includes(route)) return sorry("There's nothing here.", 404);
   if (!env.ANTHROPIC_API_KEY) return sorry("The chat isn't switched on yet. Someone on the team needs to add the key.", 503);
 
   const raw = await request.text();
   if (raw.length > MAX_BODY_BYTES) return sorry("That chat has got too long to carry on. Start a new one and paste in the short version.", 413);
-  let body: { state?: unknown; message?: unknown };
+  let body: { state?: unknown; message?: unknown; ideas?: unknown };
   try {
     body = JSON.parse(raw);
   } catch {
@@ -174,6 +177,9 @@ async function api(request: Request, env: Env): Promise<Response> {
   }
 
   if (!state.history.length) return sorry("Answer a few questions first, so there's something to work from.", 400);
+  const theirIdeas = typeof body.ideas === "string" ? body.ideas.trim() : "";
+  if (route === "rank" && !theirIdeas) return sorry("Type the idea you want ranked first.", 400);
+  if (route === "rank" && theirIdeas.length > MAX_IDEA_CHARS) return sorry(`Keep the ideas under ${MAX_IDEA_CHARS.toLocaleString("en-GB")} characters. A line each is plenty.`, 400);
   if (!(await limiter.take(route as Kind, visitor))) return sorry(LIMITS[route as Kind].sorry, 429);
   if (route === "position") {
     return slowly(async () => {
@@ -181,7 +187,9 @@ async function api(request: Request, env: Env): Promise<Response> {
       return { text: cited.text, footnotes: cited.footnotes };
     });
   }
-  return slowly(() => findIdeas(client, model, framework, state, { skill, card, lines }, IDEA_COUNT));
+  const method = { skill, card, lines, criteria };
+  if (route === "rank") return slowly(() => rankIdeas(client, model, framework, state, method, theirIdeas));
+  return slowly(() => findIdeas(client, model, framework, state, method, IDEA_COUNT));
 }
 
 export default {
