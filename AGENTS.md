@@ -37,7 +37,44 @@ All Harry sends me are graphs and charts. Where’s the elegance in that? The ex
 
 ## What we're building
 
-TBC, once the team has defined the 5 W's.
+We're the customer today. The team takes the ad man's question ("how do you measure success, and what format would you want the data in?") and turns it on itself: 29 days of building apps live is a pile of evidence, so build a tool that turns it into the case for the next great startup, aimed at an accelerator application like Y Combinator or the Anthology Fund (Menlo Ventures and Anthropic).
+
+## From the brief and plan
+
+From the Superthread page 221, "Day 29 - Measuring Startup Success Metrics", the team's planning chat on the morning of 10 December.
+
+**The five Ws**
+
+- **Who:** Team 40 for 40 first. Then any founder with scrappy data who wants to tell their story, and the very startup-y crowd that follows the stream.
+- **What:** an evidence pack. Data goes in (the 40 for 40 data, including WhatsApp messages, plus outside benchmarks), a bot tells the company's story from it, and a pitch comes out, possibly as a playbook of steps. In the afternoon, a shortlist of big ideas that clear the bar, each with a one-line tagline.
+- **Why:** after 40 apps the team knows things most founders learn the slow way, and "we built 40 apps in 40 days" makes people lean in. Many founders don't know which benchmarks to aim for. The YC class that came in yesterday showed simple ideas winning on founder-market fit, and that you have to stand out.
+- **Where:** form factor TBC. Candidates are a data visualisation, an agent, or a WhatsApp agent (which may not get done).
+- **When:** the morning builds the MVP, the afternoon sets criteria and storyboards. Applying is for the new year, 2027.
+
+**Benchmarks and data**
+
+- Candidate metrics: revenue per employee, profit margins, and *The Profit Pattern* as a reference, public companies included.
+- Velocity data (from x to z, the k-factor from sharing in parents' groups) could back any application.
+- Sources: build on a data source that already has an MCP, or something simpler like S-1s. A deal room API exists but only one person may have the key. Fundraising details are easy to find anyway.
+
+**Plan for today**
+
+1. **Morning, the MVP:** scrape the 40 for 40 data into an evidence pack or deck. One person builds in TypeScript, another in Python; one takes external data, the other internal, and the middle ground becomes the product. The machine in the middle has three parts (two advisors plus BDH). It should take other people's scrappy data too.
+2. **Afternoon, criteria and storyboard:** the idea fits in one sentence, the team is uniquely placed to build it, and it combines all three people's experience. Output is n prioritised big ideas with north star taglines. Possible exercises: the one-line plots of Oscar winners, and a dataset of great ad taglines one of the team already has.
+
+**Ideas on the table**
+
+- **Voice for kids:** labs focus on 13+ and kids' data is very hard to get, but a credible way to get it (an archive of kids' shows, maybe with a public-sector archive taking a small stake) might be enough. Early years could inform what the language of agents should be. Worry: is it unique enough, with ElevenLabs moving into WisprFlow-style products? Counter: the team has kids' backgrounds, early signal, and could build the brain in hours.
+- **Identity for agents:** the same identity problem hit the team again and again across 40 apps ("punched in the face 10 times" versus knowing it intellectually). Others are working on it, so the question is what's unique, and whether they'd be bought.
+- **Kit Cot:** an anti-TikTok brain-training game feed, maybe useful for dementia patients.
+- **A pyramid scheme for agents:** a 30% cut of the deals of those underneath. Only works while identity isn't tied to agents.
+- **Standing out:** a ridiculous video (dressing up as grannies), a storyboarded pitch, or a joke website for the application.
+
+**Cautions**
+
+- Some benchmarks come from historical data that wouldn't be fundable today. The culture of the time sets the benchmark, so tune the criteria.
+- Potential to be a very large outcome is part of the judging.
+- Check other accelerators' applications, one may fit better than YC. Applying more than once is fine, and good.
 
 ## Decided
 
