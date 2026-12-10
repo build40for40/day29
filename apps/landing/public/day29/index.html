@@ -388,7 +388,7 @@
 
           <form class="composer" id="composer">
             <label class="vh" for="input">Your answer</label>
-            <textarea id="input" rows="3" maxlength="3000" placeholder="Type your answer. Enter sends, Shift+Enter for a new line." disabled></textarea>
+            <textarea id="input" rows="3" maxlength="12000" placeholder="Type your answer. Enter sends, Shift+Enter for a new line." disabled></textarea>
             <button type="submit" class="btn primary" id="send" disabled>Send</button>
           </form>
           <div class="under small">
@@ -446,7 +446,7 @@
         'use strict';
 
         var KEY = 'day29-chat';
-        var HARD_MAX = 3000;
+        var HARD_MAX = 12000;
         var MOCK = new URLSearchParams(location.search).get('mock') === '1';
         var GROUPS = [['bet', 'The bet'], ['proof', 'The proof']];
 
@@ -1373,7 +1373,7 @@
             return {
               opening: 'MOCK MODE. Hello, Teapot Labs. Nothing here is real and no robots are being consulted.\n\nSo: what are you making, and who is desperate for it?',
               dimensions: MOCK_DIMS,
-              limits: { turnsPerChat: 8, maxChars: 3000 }
+              limits: { turnsPerChat: 8, maxChars: 12000 }
             };
           }
           var st = body && body.state;
@@ -1469,6 +1469,8 @@
         if (S.draft && !ui.input.value) ui.input.value = S.draft;
         renderAll();
         if (!S.messages.length || !S.dims.length) start();
+        // A chat saved before a limit changed keeps the old one, so ask again quietly.
+        else if (!MOCK) api('api/start').then(function (r) { if (r && r.limits && typeof r.limits === 'object') { S.limits = r.limits; save(); renderControls(); } }).catch(function () {});
       })();
     </script>
   </body>

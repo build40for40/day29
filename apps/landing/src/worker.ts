@@ -24,9 +24,9 @@ interface Env {
 }
 
 const API = "/day29/api/";
-const MAX_CHARS = 3_000;
+const MAX_CHARS = 12_000;
 const TURNS_PER_CHAT = 30;
-const MAX_BODY_BYTES = 600_000;
+const MAX_BODY_BYTES = 1_500_000;
 /** One link per answer on the website, and less of each page than the terminal keeps. */
 const WEB_LINKS = { maxLinks: 1, maxChars: 8_000, allow: publicLink };
 const IDEA_COUNT = 5;
