@@ -74,7 +74,7 @@
         position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
         overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
       }
-      a:focus-visible, button:focus-visible, textarea:focus-visible {
+      a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-visible {
         outline: 3px solid var(--pop);
         outline-offset: 3px;
       }
@@ -233,26 +233,56 @@
       }
       .notice .btn { margin-top: 8px; display: block; border-color: currentColor; }
       .hint { margin: 12px 0 0; padding: 10px 14px; border: 1px dashed var(--pop); border-radius: 10px; font-size: 0.95rem; }
-      .extras { margin-top: 16px; }
-      .extras .row { display: flex; flex-wrap: wrap; gap: 10px; }
-      .extras .btn { flex: 1 1 14rem; }
-      .extras p { margin: 8px 0 0; }
       .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
       .privacy { margin: 14px 0 0; }
 
-      /* Results */
-      .result { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
-      .result-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-      .result-head h2 { margin: 0; }
+      /* Your pitch */
+      .pitch { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+      .pitch > h2 { font-size: 1.5rem; margin-bottom: 4px; }
+      .step { margin-top: 26px; }
+      .step > h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 1.1rem; }
+      .num {
+        flex: none; display: inline-flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border-radius: 50%;
+        background: var(--pop); color: var(--on-pop); font-size: 0.9rem; font-weight: 700;
+      }
+      .stand p { margin: 0 0 6px; }
+      .ways { display: flex; flex-wrap: wrap; gap: 10px; }
+      .ways .btn { flex: 1 1 9rem; }
+      .btn[aria-pressed="true"] { background: var(--pop); border-color: var(--pop); color: var(--on-pop); }
+      .btn.mini { display: block; margin-top: 6px; padding: 6px 12px; font-size: 0.85rem; font-weight: 500; }
+      .btn.wide { width: 100%; }
+      .idea-list { margin-top: 14px; }
+      .idea-list > p, .app > p.small { margin: 0 0 12px; }
+      .going { margin: 10px 0 0; }
+      .pitch details > summary { padding: 10px 0; cursor: pointer; color: var(--soft); font-size: 0.9rem; font-weight: 600; }
+      .lab { margin: 18px 0 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pop); }
+      .app { margin-top: 14px; }
+      .app .tagline { margin-top: 6px; }
+      .app p { margin-bottom: 8px; }
+      .app ul { margin-bottom: 8px; }
+      .app li { margin-bottom: 8px; }
+      .qa { margin: 0 0 16px; }
+      .qa .q { margin: 0 0 2px; font-size: 0.85rem; font-weight: 600; color: var(--soft); }
+      .qa p { margin: 0 0 6px; }
+      .needs { padding: 8px 12px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-ink); font-size: 0.9rem; }
+      .needs .btn { border-color: currentColor; }
+      .ask { margin: 0 0 10px; }
+      .ask p { margin: 0; }
+      .other { margin: 0 0 14px; padding-left: 10px; border-left: 2px solid var(--line); font-size: 0.93rem; }
+      .other p { margin: 0 0 2px; }
+      .app-foot { margin-top: 14px; }
       .idea {
-        margin: 0 0 18px;
-        padding: 18px 16px;
+        margin: 0 0 12px;
+        padding: 14px 14px 6px;
         border: 1px solid var(--line);
         border-radius: 14px;
         background: var(--card);
       }
+      .idea.chosen { border-color: var(--pop); box-shadow: inset 0 0 0 1px var(--pop); }
+      .idea .tagline { margin-bottom: 8px; font-size: clamp(1.3rem, 6vw, 1.7rem); }
+      .idea > p { margin-bottom: 10px; font-size: 0.95rem; }
       .idea-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; color: var(--soft); font-size: 0.85rem; }
-      .rank { font-weight: 700; color: var(--pop); letter-spacing: 0.04em; }
       .total { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; white-space: nowrap; }
       .tagline {
         margin: 0 0 12px;
@@ -263,9 +293,8 @@
         text-wrap: balance;
       }
       .idea-name { margin: 0 0 4px; font-size: 1.05rem; font-weight: 700; }
-      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
       .chip { padding: 2px 10px; border-radius: 999px; background: var(--line); font-size: 0.78rem; }
-      .idea dl { margin: 0; }
+      .idea dl { margin: 0 0 10px; }
       .idea dt { margin-top: 10px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
       .idea dd { margin: 2px 0 0; font-size: 0.95rem; }
       .idea dd ul { margin: 0; padding-left: 1.2em; }
@@ -299,7 +328,7 @@
       <header class="top">
         <p class="day"><b>●</b> Day 29 of 40 for 40</p>
         <h1>Better than graphs and charts</h1>
-        <p>Tell this chat about your company. It grills you the way Paul Graham and Lenny Rachitsky would, scores your answers on 14 things with sources, then tells you how to position it and what your big idea might be.</p>
+        <p>Tell this chat about your company. It grills you the way Paul Graham and Lenny Rachitsky would, scores your answers on 14 things with sources, then drafts your Y Combinator application and tells you what your big idea might be.</p>
         <p class="problem">Built live for an old ad man who asked how you measure success and said charts have no elegance. No gin required.</p>
       </header>
 
@@ -330,48 +359,42 @@
           <div class="notice" id="notice" role="alert" hidden></div>
           <p class="hint" id="hint" hidden></p>
 
-          <div class="extras" id="extras" hidden>
-            <div class="row">
-              <button type="button" class="btn primary" id="btnPosition">How should we position this?</button>
-              <button type="button" class="btn primary" id="btnIdeas">Find our big idea</button>
-              <button type="button" class="btn primary" id="btnRank">Rank my idea</button>
+          <section class="pitch" id="pitch" aria-labelledby="pitchTitle" hidden>
+            <h2 id="pitchTitle">Your pitch</h2>
+            <p class="small">Three steps. Your scores show where you stand, that helps you pick an idea, and the idea you pick is what the application gets written about.</p>
+
+            <div class="step">
+              <h3><span class="num">1</span> Where you stand</h3>
+              <div class="stand" id="standBody"></div>
             </div>
-            <form id="rankForm" class="rank-form" hidden>
-              <label for="rankInput">Got an idea already? Put it here, one per line, up to five. It gets scored on the same five things as ours, and nobody will be gentle.</label>
-              <textarea id="rankInput" rows="3" maxlength="1500" placeholder="A passport for AI agents, so every app knows who sent them."></textarea>
-              <button type="submit" class="btn primary" id="rankGo">Rank it</button>
-            </form>
-            <p class="small">Each of these takes up to 90 seconds. Good things, kettles, etc.</p>
-          </div>
+
+            <div class="step">
+              <h3><span class="num">2</span> Pick the idea</h3>
+              <div class="ways">
+                <button type="button" class="btn primary" id="btnIdeas">Find ideas for me</button>
+                <button type="button" class="btn" id="btnOwn" aria-expanded="false" aria-controls="rankForm">I've got my own</button>
+              </div>
+              <form id="rankForm" class="rank-form" hidden>
+                <label for="rankInput">Put your idea here, one per line, up to five. It gets scored on the same five things as ours, and nobody will be gentle.</label>
+                <textarea id="rankInput" rows="3" maxlength="1500" placeholder="A passport for AI agents, so every app knows who sent them."></textarea>
+                <button type="submit" class="btn primary" id="rankGo">Score it</button>
+              </form>
+              <div class="idea-list" id="ideaList" aria-live="polite"></div>
+              <button type="button" class="btn quiet" id="btnSkip">Skip this: pitch the company as it is</button>
+              <p class="small going" id="going" aria-live="polite"></p>
+            </div>
+
+            <div class="step">
+              <h3><span class="num">3</span> Your application</h3>
+              <button type="button" class="btn primary wide" id="btnWrite">Write my application</button>
+              <div class="app" id="appBody" aria-live="polite"></div>
+            </div>
+          </section>
 
           <div class="tools">
             <button type="button" class="btn quiet" id="restart">Start again</button>
           </div>
           <p class="small privacy">This chat is kept only in this browser, and what you type is sent to Claude so it can answer. No accounts, nothing else stored.</p>
-
-          <section class="result" id="positionSection" aria-labelledby="positionTitle" hidden>
-            <div class="result-head">
-              <h2 id="positionTitle">How to position this</h2>
-              <button type="button" class="btn quiet" id="copyPosition" hidden>Copy as Markdown</button>
-            </div>
-            <div id="positionBody" aria-live="polite"></div>
-          </section>
-
-          <section class="result" id="rankSection" aria-labelledby="rankTitle" hidden>
-            <div class="result-head">
-              <h2 id="rankTitle">Your ideas, ranked</h2>
-              <button type="button" class="btn quiet" id="copyRank" hidden>Copy as Markdown</button>
-            </div>
-            <div id="rankBody" aria-live="polite"></div>
-          </section>
-
-          <section class="result" id="ideasSection" aria-labelledby="ideasTitle" hidden>
-            <div class="result-head">
-              <h2 id="ideasTitle">Your big ideas</h2>
-              <button type="button" class="btn quiet" id="copyIdeas" hidden>Copy as Markdown</button>
-            </div>
-            <div id="ideasBody" aria-live="polite"></div>
-          </section>
         </main>
       </div>
 
@@ -401,13 +424,12 @@
         var ui = {
           messages: $('messages'), input: $('input'), send: $('send'), composer: $('composer'),
           counter: $('counter'), turns: $('turns'), notice: $('notice'), hint: $('hint'),
-          extras: $('extras'), btnPosition: $('btnPosition'), btnIdeas: $('btnIdeas'),
+          pitch: $('pitch'), standBody: $('standBody'), btnIdeas: $('btnIdeas'), btnOwn: $('btnOwn'),
+          rankForm: $('rankForm'), rankInput: $('rankInput'), rankGo: $('rankGo'),
+          ideaList: $('ideaList'), btnSkip: $('btnSkip'), going: $('going'),
+          btnWrite: $('btnWrite'), appBody: $('appBody'),
           restart: $('restart'), panel: $('panel'), panelToggle: $('panelToggle'),
-          panelSummary: $('panelSummary'), panelBody: $('panelBody'),
-          positionSection: $('positionSection'), positionBody: $('positionBody'), copyPosition: $('copyPosition'),
-          ideasSection: $('ideasSection'), ideasBody: $('ideasBody'), copyIdeas: $('copyIdeas'),
-          btnRank: $('btnRank'), rankForm: $('rankForm'), rankInput: $('rankInput'), rankGo: $('rankGo'),
-          rankSection: $('rankSection'), rankBody: $('rankBody'), copyRank: $('copyRank')
+          panelSummary: $('panelSummary'), panelBody: $('panelBody')
         };
 
         /* ---------- saved state ---------- */
@@ -415,7 +437,7 @@
         function fresh() {
           return {
             v: 1, state: null, messages: [], board: null, turnsLeft: null, done: false,
-            answers: 0, dims: [], limits: null, position: null, ideas: null, rank: null, saidSlow: false, draft: ''
+            answers: 0, dims: [], limits: null, ideas: null, rank: null, chosen: null, pitch: null, saidSlow: false, draft: ''
           };
         }
         function load() {
@@ -427,6 +449,10 @@
             var base = fresh();
             Object.keys(base).forEach(function (k) { if (s[k] === undefined) s[k] = base[k]; });
             s.dims = arr(s.dims);
+            delete s.position; // from before "Your pitch": not used any more
+            s.chosen = cleanChoice(s.chosen);
+            s.pitch = (s.pitch && typeof s.pitch === 'object' && s.pitch.data && typeof s.pitch.data === 'object')
+              ? { forKey: str(s.pitch.forKey), forName: str(s.pitch.forName), data: cleanPitch(s.pitch.data) } : null;
             return s;
           } catch (e) { return fresh(); }
         }
@@ -434,9 +460,38 @@
           try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* full or blocked: carry on */ }
         }
 
+        function obj(x) { return !!x && typeof x === 'object'; }
+        function cleanChoice(c) {
+          if (!obj(c) || !str(c.name)) return null;
+          return {
+            name: str(c.name), oneLiner: str(c.oneLiner), northStar: str(c.northStar), tagline: str(c.tagline),
+            tier: str(c.tier), total: typeof c.total === 'number' ? c.total : null,
+            source: c.source === 'yours' ? 'yours' : 'suggested'
+          };
+        }
+        function cleanPitch(r) {
+          return {
+            line: str(r.line),
+            application: arr(r.application).filter(obj).map(function (a) {
+              return { question: str(a.question), answer: str(a.answer), missing: str(a.missing).trim() };
+            }).filter(function (a) { return a.question || a.answer; }),
+            theyllAsk: arr(r.theyllAsk).filter(obj).map(function (d) { return { doubt: str(d.doubt), answer: str(d.answer) }; }),
+            goAndGet: arr(r.goAndGet).map(str).filter(Boolean),
+            otherWays: arr(r.otherWays).filter(obj).map(function (w) {
+              return { name: str(w.name), line: str(w.line), restsOn: str(w.restsOn), weakenedBy: str(w.weakenedBy) };
+            }),
+            reasoning: str(r.reasoning), footnotes: arr(r.footnotes).map(str).filter(Boolean)
+          };
+        }
+
         var S = load();
-        var busy = null; // 'start' | 'chat' | 'position' | 'ideas'
+        var busy = null; // 'start' | 'chat' | 'ideas' | 'rank' | 'pitch'
         var openDims = {};
+        var openIdeas = {};
+        var ownOpen = false;
+        var reasoningOpen = false;
+        var sigList = null;
+        var sigApp = null;
         var rendered = 0;
 
         /* ---------- safe text rendering ---------- */
@@ -738,45 +793,16 @@
           ui.turns.textContent = (typeof S.turnsLeft === 'number' && S.turnsLeft > 0 && S.turnsLeft <= 3)
             ? (S.turnsLeft === 1 ? 'Last turn in this chat' : S.turnsLeft + ' turns left in this chat') : '';
 
-          var showExtras = !!S.state && (S.answers >= 4 || out || S.done);
-          ui.extras.hidden = !showExtras;
-          ui.btnPosition.disabled = !!busy;
-          ui.btnIdeas.disabled = !!busy;
-          ui.btnRank.disabled = !!busy;
-          ui.rankGo.disabled = !!busy;
-          ui.rankGo.textContent = busy === 'rank' ? 'Ranking' : 'Rank it';
-          ui.btnPosition.textContent = busy === 'position' ? 'Working on the positioning' : 'How should we position this?';
-          ui.btnIdeas.textContent = busy === 'ideas' ? 'Hunting for the big idea' : 'Find our big idea';
+          ui.pitch.hidden = !(S.state && (S.answers >= 4 || out || S.done));
 
           var hint = '';
-          if (out) hint = "That's every turn in this chat used up. The buttons below are the ending: get your positioning, find your big idea, or have your own idea ranked.";
-          else if (S.done) hint = "That's the interview done. The buttons below are the ending. Keep chatting if you fancy, though.";
+          if (out) hint = "That's every turn in this chat used up. Your pitch, just below, is the ending: see where you stand, pick an idea and get your application written.";
+          else if (S.done) hint = "That's the interview done. Your pitch, just below, is the ending. Keep chatting if you fancy, though.";
           ui.hint.hidden = !hint;
           ui.hint.textContent = hint;
 
           ui.restart.disabled = !!busy;
           updateCounter();
-        }
-
-        function waitingLine(text) {
-          var p = el('p', 'small', text);
-          return p;
-        }
-
-        function renderPosition() {
-          var has = !!(S.position && S.position.text);
-          var waiting = busy === 'position';
-          ui.positionSection.hidden = !has && !waiting;
-          ui.copyPosition.hidden = !has || waiting;
-          clear(ui.positionBody);
-          if (waiting) {
-            ui.positionBody.appendChild(waitingLine('Working out your positioning. This takes up to 90 seconds, so stretch your legs.'));
-            return;
-          }
-          if (!has) return;
-          ui.positionBody.appendChild(markdown(S.position.text));
-          var src = sources(S.position.footnotes);
-          if (src) ui.positionBody.appendChild(src);
         }
 
         function ddText(dl, label, value) {
@@ -795,61 +821,259 @@
           dl.appendChild(dd);
         }
 
-        function renderIdeas() {
-          renderIdeaList(S.ideas, 'ideas', ui.ideasSection, ui.ideasBody, ui.copyIdeas, 'Hunting for your big idea. This takes up to 90 seconds. Big ideas are heavy.');
-          renderIdeaList(S.rank, 'rank', ui.rankSection, ui.rankBody, ui.copyRank, 'Ranking your ideas. This takes up to 90 seconds. Brace yourself.');
+        /* ----- Your pitch ----- */
+
+        function keyOf(source, name) { return source + '|' + str(name); }
+        function chosenKey() { return S.chosen ? keyOf(S.chosen.source, S.chosen.name) : ''; }
+        function allIdeas() {
+          var out = [];
+          [['suggested', S.ideas], ['yours', S.rank]].forEach(function (p) {
+            arr(p[1] && p[1].ideas).forEach(function (i) { if (obj(i)) out.push({ source: p[0], idea: i }); });
+          });
+          out.sort(function (a, b) { return (Number(b.idea.total) || 0) - (Number(a.idea.total) || 0); });
+          return out;
+        }
+        function labelled(label, text) {
+          var p = el('p');
+          p.appendChild(el('strong', '', label + ': '));
+          addText(p, text);
+          return p;
         }
 
-        function renderIdeaList(data, kind, section, body, copyBtn, waitText) {
-          var has = !!(data && (arr(data.ideas).length || arr(data.nextAsks).length));
-          var waiting = busy === kind;
-          section.hidden = !has && !waiting;
-          copyBtn.hidden = !has || waiting;
-          clear(body);
-          if (waiting) {
-            body.appendChild(waitingLine(waitText));
-            return;
-          }
-          if (!has) return;
-          var ideas = arr(data.ideas).slice().sort(function (a, b) { return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
-          ideas.forEach(function (idea) {
-            var card = el('article', 'idea');
-            var top = el('div', 'idea-top');
-            top.appendChild(el('span', 'rank', 'No. ' + str(idea.rank)));
-            if (typeof idea.total === 'number') top.appendChild(el('span', 'total', idea.total + ' / 25'));
-            card.appendChild(top);
-            if (idea.tagline) card.appendChild(el('p', 'tagline', str(idea.tagline)));
-            card.appendChild(el('h3', 'idea-name', str(idea.name)));
-            if (idea.oneLiner) card.appendChild(el('p', '', str(idea.oneLiner)));
-            var chips = el('div', 'chips');
-            if (idea.tier) chips.appendChild(el('span', 'chip', 'Tier: ' + str(idea.tier)));
-            if (idea.confidence) chips.appendChild(el('span', 'chip', 'Confidence: ' + str(idea.confidence)));
-            if (chips.firstChild) card.appendChild(chips);
-            var dl = el('dl');
-            ddText(dl, 'North Star', idea.northStar);
-            ddList(dl, 'Why you', idea.whyYou);
-            ddList(dl, 'Evidence', idea.evidence);
-            ddText(dl, 'Riskiest assumption', idea.riskiestAssumption);
-            ddText(dl, 'First test', idea.firstTest);
-            ddText(dl, 'The verdict', idea.verdict);
-            card.appendChild(dl);
-            body.appendChild(card);
+        // Step 1: straight from the scoreboard, no API call.
+        function renderStand() {
+          var box = ui.standBody;
+          clear(box);
+          var scores = (S.board && obj(S.board.scores)) ? S.board.scores : {};
+          var strong = [], thin = [];
+          S.dims.forEach(function (d, i) {
+            if (!d) return;
+            var sc = Object.prototype.hasOwnProperty.call(scores, d.id) ? scores[d.id] : null;
+            var n = (sc && typeof sc.score === 'number') ? Math.max(0, Math.min(3, Math.round(sc.score))) : -1;
+            (n >= 2 ? strong : thin).push({ name: str(d.name), n: n, i: i });
           });
-          var asks = arr(data.nextAsks);
-          if (asks.length) {
-            body.appendChild(el('h3', '', 'Next asks'));
-            var ul = el('ul');
-            asks.forEach(function (a) { ul.appendChild(el('li', '', str(a))); });
-            body.appendChild(ul);
+          strong.sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+          thin.sort(function (a, b) { return a.n - b.n || a.i - b.i; });
+          function names(list) { return list.slice(0, 3).map(function (x) { return x.name; }).join(', '); }
+          box.appendChild(labelled('Strongest', strong.length ? names(strong) : "nothing's scored 2 or more yet. Keep talking."));
+          box.appendChild(labelled('Thinnest', thin.length ? names(thin) : 'nothing. Show off.'));
+          var totals = [];
+          GROUPS.forEach(function (g) {
+            var t = groupTotal(g[0]);
+            if (t) totals.push(g[1] + ' ' + t);
+          });
+          if (totals.length) box.appendChild(el('p', 'small', totals.join(' · ')));
+        }
+
+        function ideaCard(r) {
+          var idea = r.idea, key = keyOf(r.source, idea.name);
+          var card = el('article', 'idea');
+          card.setAttribute('data-key', key);
+          var top = el('div', 'idea-top');
+          top.appendChild(el('span', 'total', (typeof idea.total === 'number' ? idea.total : '?') + ' / 25'));
+          top.appendChild(el('span', 'chip', r.source));
+          card.appendChild(top);
+          if (idea.tagline) card.appendChild(el('p', 'tagline', str(idea.tagline)));
+          card.appendChild(el('h4', 'idea-name', str(idea.name)));
+          if (idea.oneLiner) card.appendChild(el('p', '', str(idea.oneLiner)));
+          var pick = el('button', 'btn', 'Choose');
+          pick.type = 'button';
+          pick.setAttribute('data-busy', '');
+          pick.setAttribute('data-pick', '');
+          pick.setAttribute('aria-pressed', 'false');
+          pick.addEventListener('click', function () {
+            if (busy) return;
+            S.chosen = chosenKey() === key ? null : cleanChoice({
+              name: idea.name, oneLiner: idea.oneLiner, northStar: idea.northStar, tagline: idea.tagline,
+              tier: idea.tier, total: idea.total, source: r.source
+            });
+            save();
+            renderPitch();
+          });
+          card.appendChild(pick);
+          var more = el('details');
+          more.appendChild(el('summary', '', 'The rest'));
+          var dl = el('dl');
+          ddText(dl, 'North Star', idea.northStar);
+          ddText(dl, 'Tier', idea.tier);
+          ddText(dl, 'Confidence', idea.confidence);
+          ddList(dl, 'Why you', idea.whyYou);
+          ddList(dl, 'Evidence', idea.evidence);
+          ddText(dl, 'Riskiest assumption', idea.riskiestAssumption);
+          ddText(dl, 'First test', idea.firstTest);
+          if (r.source === 'yours') ddText(dl, 'The verdict', idea.verdict);
+          more.appendChild(dl);
+          more.open = !!openIdeas[key];
+          more.addEventListener('toggle', function () { openIdeas[key] = more.open; });
+          card.appendChild(more);
+          return card;
+        }
+
+        // Step 2: one list for both sources. Rebuilt only when the ideas change, so
+        // screen readers aren't read the whole lot again after every chat reply.
+        function renderPicker() {
+          ui.btnIdeas.textContent = busy === 'ideas' ? 'Hunting for ideas' : 'Find ideas for me';
+          ui.btnOwn.setAttribute('aria-expanded', String(ownOpen));
+          ui.rankForm.hidden = !ownOpen;
+          ui.rankGo.textContent = busy === 'rank' ? 'Scoring' : 'Score it';
+
+          var sig = JSON.stringify([S.ideas, S.rank, busy === 'ideas', busy === 'rank']);
+          if (sig !== sigList) {
+            sigList = sig;
+            var list = ui.ideaList;
+            clear(list);
+            if (busy === 'ideas') list.appendChild(el('p', 'small', 'Hunting for your big idea. This takes up to 90 seconds. Big ideas are heavy.'));
+            if (busy === 'rank') list.appendChild(el('p', 'small', 'Scoring your idea. This takes up to 90 seconds. Brace yourself.'));
+            var rows = allIdeas();
+            if (!rows.length && !list.firstChild) {
+              list.appendChild(el('p', 'small', 'No ideas yet. Get some found, bring your own, or skip to step 3.'));
+            }
+            rows.forEach(function (r) { list.appendChild(ideaCard(r)); });
           }
+          var ck = chosenKey();
+          Array.prototype.forEach.call(ui.ideaList.querySelectorAll('.idea'), function (card) {
+            var on = !!ck && card.getAttribute('data-key') === ck;
+            card.classList.toggle('chosen', on);
+            var b = card.querySelector('[data-pick]');
+            if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Chosen' : 'Choose'; }
+          });
+          ui.going.textContent = 'Going with: ' + (S.chosen ? S.chosen.name : 'the company as it is') + '.';
+        }
+
+        function answerInChat(item) {
+          var t = 'About "' + item + '": ';
+          var cur = ui.input.value;
+          ui.input.value = cur.trim() ? cur.replace(/\s+$/, '') + '\n' + t : t;
+          S.draft = ui.input.value;
+          save();
+          updateCounter();
+          if (ui.composer.scrollIntoView) ui.composer.scrollIntoView({ block: 'center' });
+          ui.input.focus();
+          try { ui.input.setSelectionRange(ui.input.value.length, ui.input.value.length); } catch (e) { /* fine */ }
+        }
+
+        function chatButton(about) {
+          var b = el('button', 'btn mini', 'Answer this in the chat');
+          b.type = 'button';
+          b.addEventListener('click', function () { answerInChat(about); });
+          return b;
+        }
+        function block(box, label) { box.appendChild(el('h4', 'lab', label)); }
+        // Step 3: the application, short part first, the working in one <details>.
+        function renderApp() {
+          ui.btnWrite.textContent = busy === 'pitch' ? 'Writing your application'
+            : 'Write my application' + (S.chosen ? ' for ' + S.chosen.name : '');
+          var canAnswer = S.turnsLeft !== 0;
+          var sig = JSON.stringify([S.pitch, chosenKey(), busy === 'pitch', canAnswer]);
+          if (sig === sigApp) return;
+          sigApp = sig;
+          var box = ui.appBody;
+          clear(box);
+          if (busy === 'pitch') box.appendChild(el('p', 'small', 'Writing your application. This takes up to 90 seconds, so put the kettle on.'));
+          var P = S.pitch && S.pitch.data;
+          if (!P) return;
+
+          if (P.line) box.appendChild(el('p', 'tagline', P.line));
+          if (P.application.length) {
+            block(box, 'Your YC application, drafted');
+            var done = P.application.filter(function (a) { return !a.missing; }).length;
+            box.appendChild(el('p', 'small', done + ' of ' + P.application.length + ' answered from what you told us'));
+            P.application.forEach(function (a) {
+              var w = el('div', 'qa');
+              w.appendChild(el('h5', 'q', a.question));
+              if (a.answer) w.appendChild(el('p', '', a.answer));
+              if (a.missing) {
+                var need = el('p', 'needs');
+                need.appendChild(el('strong', '', 'Still needs: '));
+                addText(need, a.missing);
+                if (canAnswer) need.appendChild(chatButton(a.question));
+                w.appendChild(need);
+              }
+              box.appendChild(w);
+            });
+          }
+          if (P.theyllAsk.length) {
+            block(box, "They'll ask");
+            P.theyllAsk.forEach(function (d) {
+              var w = el('div', 'ask');
+              var q = el('p');
+              q.appendChild(el('strong', '', d.doubt));
+              w.appendChild(q);
+              if (d.answer) w.appendChild(el('p', '', d.answer));
+              box.appendChild(w);
+            });
+          }
+          if (P.goAndGet.length) {
+            block(box, 'Go and get');
+            var ul = el('ul');
+            P.goAndGet.forEach(function (item) {
+              var li = el('li', '', item);
+              if (canAnswer) li.appendChild(chatButton(item));
+              ul.appendChild(li);
+            });
+            box.appendChild(ul);
+          }
+
+          var foot = el('div', 'app-foot');
+          var cp = el('button', 'btn', 'Copy');
+          cp.type = 'button';
+          cp.addEventListener('click', function () { copy(cp, pitchMarkdown(P)); });
+          foot.appendChild(cp);
+          box.appendChild(foot);
+
+          if (P.otherWays.length || P.reasoning || P.footnotes.length) {
+            var more = el('details');
+            more.appendChild(el('summary', '', 'Show the reasoning, other ways to say it and sources'));
+            if (P.otherWays.length) {
+              more.appendChild(el('h4', 'lab', 'Other ways to say it'));
+              P.otherWays.forEach(function (w) {
+                var o = el('div', 'other');
+                var n = el('p');
+                n.appendChild(el('strong', '', w.name));
+                o.appendChild(n);
+                if (w.line) o.appendChild(el('p', '', w.line));
+                if (w.restsOn) o.appendChild(labelled('Rests on', w.restsOn));
+                if (w.weakenedBy) o.appendChild(labelled('Weakened by', w.weakenedBy));
+                more.appendChild(o);
+              });
+            }
+            if (P.reasoning) {
+              more.appendChild(el('h4', 'lab', 'The reasoning'));
+              more.appendChild(markdown(P.reasoning));
+            }
+            var src = sources(P.footnotes);
+            if (src) more.appendChild(src);
+            more.open = reasoningOpen;
+            more.addEventListener('toggle', function () { reasoningOpen = more.open; });
+            box.appendChild(more);
+          }
+
+          if (busy !== 'pitch' && S.pitch.forKey !== chosenKey()) {
+            var note = el('p', 'hint');
+            addText(note, 'The application above was written for ' + (S.pitch.forName ? '"' + S.pitch.forName + '"' : 'the company as it is') + '. ');
+            var rw = el('button', 'btn mini', 'Rewrite it for ' + (S.chosen ? S.chosen.name : 'the company as it is'));
+            rw.type = 'button';
+            rw.setAttribute('data-busy', '');
+            rw.addEventListener('click', function () { extra('pitch'); });
+            note.appendChild(rw);
+            box.appendChild(note);
+          }
+        }
+
+        function renderPitch() {
+          renderStand();
+          renderPicker();
+          renderApp();
+          Array.prototype.forEach.call(ui.pitch.querySelectorAll('#btnIdeas, #btnOwn, #rankGo, #btnSkip, #btnWrite, [data-busy]'), function (b) {
+            b.disabled = !!busy;
+          });
         }
 
         function renderAll(scroll) {
           renderMessages(scroll);
           renderBoard();
           renderControls();
-          renderPosition();
-          renderIdeas();
+          renderPitch();
         }
 
         function notice(text, retry) {
@@ -926,19 +1150,40 @@
           if (!ui.input.disabled) ui.input.focus();
         }
 
+        // kind: 'ideas' | 'rank' | 'pitch'
         async function extra(kind) {
           if (busy || !S.state) return;
           notice('');
+          var target = kind === 'pitch' ? ui.appBody : ui.ideaList;
+          var want = S.chosen, wantKey = chosenKey();
           busy = kind;
           renderAll();
-          var section = kind === 'position' ? ui.positionSection : kind === 'rank' ? ui.rankSection : ui.ideasSection;
-          if (section.scrollIntoView) section.scrollIntoView({ block: 'nearest' });
+          if (target.scrollIntoView) target.scrollIntoView({ block: 'nearest' });
           var failed = null;
           try {
-            var r = await api('api/' + kind, kind === 'rank' ? { state: S.state, ideas: ui.rankInput.value } : { state: S.state });
-            if (kind === 'position') S.position = { text: str(r.text), footnotes: arr(r.footnotes) };
-            else if (kind === 'rank') S.rank = { ideas: arr(r.ideas), nextAsks: arr(r.nextAsks) };
-            else S.ideas = { ideas: arr(r.ideas), nextAsks: arr(r.nextAsks) };
+            var body = { state: S.state };
+            if (kind === 'rank') body.ideas = ui.rankInput.value;
+            if (kind === 'pitch') {
+              body.idea = want;
+              body.others = allIdeas().filter(function (x) { return keyOf(x.source, x.idea.name) !== wantKey; }).slice(0, 5)
+                .map(function (x) { return { name: str(x.idea.name), oneLiner: str(x.idea.oneLiner) }; });
+            }
+            var r = await api('api/' + kind, body);
+            if (kind === 'pitch') {
+              S.pitch = { forKey: wantKey, forName: want ? want.name : '', data: cleanPitch(r) };
+            } else {
+              var got = { ideas: arr(r.ideas), nextAsks: arr(r.nextAsks) };
+              var source = kind === 'rank' ? 'yours' : 'suggested';
+              if (kind === 'rank') S.rank = got; else S.ideas = got;
+              // The chosen idea came from this source: keep it only if it's still in the new lot.
+              if (S.chosen && S.chosen.source === source) {
+                var same = got.ideas.filter(function (i) { return obj(i) && str(i.name) === S.chosen.name; })[0];
+                S.chosen = same ? cleanChoice({
+                  name: same.name, oneLiner: same.oneLiner, northStar: same.northStar, tagline: same.tagline,
+                  tier: same.tier, total: same.total, source: source
+                }) : null;
+              }
+            }
           } catch (e) {
             failed = e;
           }
@@ -948,45 +1193,23 @@
           if (failed) {
             notice(failed.message);
             if (ui.notice.scrollIntoView) ui.notice.scrollIntoView({ block: 'nearest' });
-          } else if (section.scrollIntoView) {
-            section.scrollIntoView({ block: 'start' });
+          } else if (target.scrollIntoView) {
+            target.scrollIntoView({ block: 'start' });
           }
         }
 
-        function positionMarkdown() {
-          var out = '# How to position this\n\n' + str(S.position.text).trim() + '\n';
-          var f = arr(S.position.footnotes);
-          if (f.length) {
-            out += '\n## Sources\n\n' + f.map(function (s, i) { return '- ' + str(s); }).join('\n') + '\n';
-          }
-          return out;
-        }
-
-        function ideasMarkdown(data, title) {
-          data = data || S.ideas;
-          var out = '# ' + (title || 'Big ideas') + '\n';
-          var ideas = arr(data.ideas).slice().sort(function (a, b) { return (Number(a.rank) || 0) - (Number(b.rank) || 0); });
-          function bullets(label, items) {
-            items = arr(items);
-            if (!items.length) return '';
-            return '\n**' + label + '**\n\n' + items.map(function (x) { return '- ' + str(x); }).join('\n') + '\n';
-          }
-          ideas.forEach(function (i) {
-            out += '\n## ' + str(i.rank) + '. ' + str(i.name) + (typeof i.total === 'number' ? ' (' + i.total + '/25)' : '') + '\n';
-            if (i.tagline) out += '\n> ' + str(i.tagline) + '\n';
-            if (i.oneLiner) out += '\n' + str(i.oneLiner) + '\n';
-            if (i.northStar) out += '\n**North Star:** ' + str(i.northStar) + '\n';
-            var meta = [];
-            if (i.tier) meta.push('**Tier:** ' + str(i.tier));
-            if (i.confidence) meta.push('**Confidence:** ' + str(i.confidence));
-            if (meta.length) out += '\n' + meta.join(' · ') + '\n';
-            out += bullets('Why you', i.whyYou);
-            out += bullets('Evidence', i.evidence);
-            if (i.riskiestAssumption) out += '\n**Riskiest assumption:** ' + str(i.riskiestAssumption) + '\n';
-            if (i.firstTest) out += '\n**First test:** ' + str(i.firstTest) + '\n';
+        function pitchMarkdown(P) {
+          function list(items) { return items.map(function (x) { return '- ' + x; }).join('\n') + '\n'; }
+          var out = '# ' + (P.line || 'Our application') + '\n';
+          P.application.forEach(function (a) {
+            out += '\n## ' + a.question + '\n\n' + (a.answer || '(nothing yet)') + '\n';
+            if (a.missing) out += '\n*Still needs: ' + a.missing + '*\n';
           });
-          var asks = arr(data.nextAsks);
-          if (asks.length) out += '\n## Next asks\n\n' + asks.map(function (a) { return '- ' + str(a); }).join('\n') + '\n';
+          if (P.theyllAsk.length) {
+            out += "\n## They'll ask\n";
+            P.theyllAsk.forEach(function (d) { out += '\n**' + d.doubt + '**\n\n' + d.answer + '\n'; });
+          }
+          if (P.goAndGet.length) out += '\n## Go and get\n\n' + list(P.goAndGet);
           return out;
         }
 
@@ -1010,7 +1233,7 @@
             document.body.removeChild(ta);
           }
           btn.textContent = ok ? 'Copied' : "Couldn't copy, sorry";
-          setTimeout(function () { btn.textContent = 'Copy as Markdown'; }, 2000);
+          setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
         }
 
         /* ---------- events ---------- */
@@ -1024,13 +1247,24 @@
           S.draft = ui.input.value;
         });
         ui.input.addEventListener('blur', function () { if (!busy) save(); });
-        ui.btnPosition.addEventListener('click', function () { extra('position'); });
         ui.btnIdeas.addEventListener('click', function () { extra('ideas'); });
-        ui.copyPosition.addEventListener('click', function () { if (S.position) copy(ui.copyPosition, positionMarkdown()); });
-        ui.copyIdeas.addEventListener('click', function () { if (S.ideas) copy(ui.copyIdeas, ideasMarkdown()); });
-        ui.copyRank.addEventListener('click', function () { if (S.rank) copy(ui.copyRank, ideasMarkdown(S.rank, 'My ideas, ranked')); });
-        ui.btnRank.addEventListener('click', function () { ui.rankForm.hidden = !ui.rankForm.hidden; if (!ui.rankForm.hidden) ui.rankInput.focus(); });
-        ui.rankForm.addEventListener('submit', function (e) { e.preventDefault(); if (!ui.rankInput.value.trim()) { notice('Type the idea you want ranked first.'); return; } extra('rank'); });
+        ui.btnOwn.addEventListener('click', function () {
+          ownOpen = !ownOpen;
+          renderPitch();
+          if (ownOpen) ui.rankInput.focus();
+        });
+        ui.rankForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!ui.rankInput.value.trim()) { notice('Type the idea you want scored first.'); return; }
+          extra('rank');
+        });
+        ui.btnSkip.addEventListener('click', function () {
+          if (busy) return;
+          S.chosen = null;
+          save();
+          renderPitch();
+        });
+        ui.btnWrite.addEventListener('click', function () { extra('pitch'); });
         ui.panelToggle.addEventListener('click', function () {
           var open = !ui.panel.classList.contains('open');
           ui.panel.classList.toggle('open', open);
@@ -1038,11 +1272,17 @@
         });
         ui.restart.addEventListener('click', function () {
           if (busy) return;
-          if (!window.confirm('Start again? This bins the whole chat, the scores and any ideas. No getting them back.')) return;
+          if (!window.confirm('Start again? This bins the whole chat, the scores, any ideas and your application. No getting them back.')) return;
           try { localStorage.removeItem(KEY); } catch (e) { /* nothing to do */ }
           S = fresh();
           openDims = {};
+          openIdeas = {};
+          ownOpen = false;
+          reasoningOpen = false;
+          sigList = null;
+          sigApp = null;
           ui.input.value = '';
+          ui.rankInput.value = '';
           notice('');
           start();
         });
@@ -1115,13 +1355,50 @@
               turnsLeft: left
             };
           }
-          if (path === 'api/position') {
+          if (path === 'api/pitch') {
+            var about = body.idea ? body.idea.name : 'Teapot Labs';
             return {
-              text: '## Three ways to pitch Teapot Labs\n\nThis is **fake** positioning for a *fake* company.\n\n1. **The brave one:** Tea, but as infrastructure.\n2. **The safe one:** The kettle company for people who hate kettles.\n3. **The odd one:** Biscuits were the product all along.\n\n### What is missing\n\n- A paying customer who is not related to you\n- Any number at all\n\nRead more at [a fake page](https://example.com/positioning).',
+              line: 'FAKE: ' + about + ' makes sure nobody on earth drinks a cold cuppa again.',
+              application: [
+                { question: 'Describe what your company does in 50 characters or less.', answer: 'FAKE: teapots that keep tea warm till you remember.', missing: '' },
+                { question: 'What is your company going to make?', answer: 'A fake teapot that knows when you have wandered off and keeps the tea warm until you remember it exists.', missing: '' },
+                { question: 'Why did you pick this idea to work on?', answer: 'We brewed 40 fake teapots in 40 days and every single cuppa went cold.', missing: '' },
+                { question: 'How far along are you?', answer: 'Fake stat: 12 offices have a prototype on the side by the sink.', missing: 'How many of those 12 offices use it every week' },
+                { question: 'Who are your competitors?', answer: 'Kettles, microwaves and giving up.', missing: '' },
+                { question: 'How do or will you make money?', answer: '', missing: 'A price, and one person who has paid it' },
+                { question: 'If you had any other ideas you considered applying with, please list them.', answer: (body.others || []).map(function (o) { return o.name; }).join(', ') || 'Fake answer: none, it was always teapots.', missing: '' }
+              ],
+              theyllAsk: [
+                { doubt: 'Is tea really a venture scale market?', answer: 'Fake answer: there are more cups of tea a day than there are excuses for skipping stand-up.' },
+                { doubt: 'Why would anyone want software in a teapot?', answer: 'Fake answer: nobody wanted it in a doorbell either, and look how that went.' }
+              ],
+              goAndGet: ['One paying customer who is not related to you', 'How many teas a week your keenest office drinks', 'A reason a kettle company cannot copy this by Friday'],
+              otherWays: [
+                { name: 'The brave one', line: 'Tea, but as infrastructure.', restsOn: 'Offices caring about tea as much as wifi.', weakenedBy: 'Coffee.' },
+                { name: 'The odd one', line: 'Biscuits were the product all along.', restsOn: 'A fake survey of three people in a kitchen.', weakenedBy: 'Anyone counting properly.' }
+              ],
+              reasoning: '## How this fake pitch got written\n\nThis is **fake** reasoning for a *fake* company.\n\n- The strongest score was the problem, so the line leads with cold tea [1]\n- There is no revenue, so the proof leans on usage\n\nRead more at [a fake page](https://example.com/positioning).',
               footnotes: ['A fake piece on positioning https://example.com/essays/positioning-teapots']
             };
           }
-          if (path === 'api/ideas' || path === 'api/rank') {
+          if (path === 'api/rank') {
+            var lines = str(body.ideas).split('\n').map(function (l) { return l.trim(); }).filter(Boolean).slice(0, 5);
+            return {
+              ideas: lines.map(function (l, i) {
+                return {
+                  rank: i + 1, name: l.length > 36 ? l.slice(0, 36) + '…' : l, oneLiner: l,
+                  northStar: 'Fake North Star: more tea, less faff.', tagline: 'Fake tagline ' + (i + 1) + ': the kettle goes brr.',
+                  tier: '$25B', confidence: 'low',
+                  whyYou: ['Fake reason: you thought of it in the shower.'],
+                  evidence: ['Fake evidence: a mate said it sounded good.'],
+                  riskiestAssumption: 'That your mate was being honest.', firstTest: 'Ask a stranger instead of your mate.',
+                  verdict: 'Fake verdict: brave, a bit daft, worth one more week.', total: Math.max(4, 18 - i * 5)
+                };
+              }),
+              nextAsks: []
+            };
+          }
+          if (path === 'api/ideas') {
             return {
               ideas: [
                 {

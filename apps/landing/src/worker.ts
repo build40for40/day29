@@ -10,7 +10,7 @@ import card from "../../../.claude/skills/pitch-brain/references/idea-card.md";
 import lines from "../../../.claude/skills/pitch-brain/references/one-liners.md";
 import publicCases from "../../../.claude/skills/pitch-brain/references/public-cases.json";
 import skill from "../../../.claude/skills/pitch-brain/SKILL.md";
-import { board, type ChatState, newChat, OPENING, position, type Precedent, takeTurn } from "../../storyteller/src/chat.ts";
+import { application, board, type ChatState, type ChosenIdea, newChat, OPENING, pitch, position, type Precedent, takeTurn } from "../../storyteller/src/chat.ts";
 import criteria from "../../../docs/criteria.md";
 import { findIdeas, rankIdeas } from "../../storyteller/src/ideas.ts";
 import { createClient, modelFrom } from "../../storyteller/src/index.ts";
@@ -36,7 +36,7 @@ type Kind = "chat" | "position" | "ideas" | "rank" | "link";
 /** Per day: what one visitor can use, and what everyone together can use. */
 const LIMITS: Record<Kind, { each: number; all: number; sorry: string }> = {
   chat: { each: 60, all: 1_500, sorry: "That's all the answers we can take from you today. Come back tomorrow, or run it yourself from the repo." },
-  position: { each: 6, all: 200, sorry: "That's all the positionings we can write for you today. Come back tomorrow." },
+  position: { each: 6, all: 200, sorry: "That's all the applications we can write for you today. Come back tomorrow." },
   ideas: { each: 4, all: 120, sorry: "That's all the idea runs we can do for you today. Come back tomorrow." },
   rank: { each: 6, all: 200, sorry: "That's all the rankings we can do for you today. Come back tomorrow." },
   link: { each: 8, all: 300, sorry: "" },
@@ -94,6 +94,16 @@ async function visitorKey(request: Request): Promise<string> {
   return [...new Uint8Array(digest).slice(0, 12)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+/** The idea they picked comes from the page, so keep only short text fields and nothing else. */
+function readIdea(value: unknown): ChosenIdea | undefined {
+  if (typeof value !== "object" || value === null) return undefined;
+  const from = value as Record<string, unknown>;
+  const text = (key: string) => (typeof from[key] === "string" ? (from[key] as string).trim().slice(0, 300) : undefined);
+  const name = text("name");
+  if (!name) return undefined;
+  return { name, oneLiner: text("oneLiner"), northStar: text("northStar"), tagline: text("tagline"), tier: text("tier") };
+}
+
 /** The page sends the chat back each time, so check it has the right shape and isn't enormous before trusting it. */
 function readState(value: unknown): ChatState | undefined {
   if (value === null || value === undefined) return newChat();
@@ -130,12 +140,12 @@ async function api(request: Request, env: Env): Promise<Response> {
       limits: { turnsPerChat: TURNS_PER_CHAT, maxChars: MAX_CHARS },
     });
   }
-  if (request.method !== "POST" || !["chat", "position", "ideas", "rank"].includes(route)) return sorry("There's nothing here.", 404);
+  if (request.method !== "POST" || !["chat", "position", "pitch", "ideas", "rank"].includes(route)) return sorry("There's nothing here.", 404);
   if (!env.ANTHROPIC_API_KEY) return sorry("The chat isn't switched on yet. Someone on the team needs to add the key.", 503);
 
   const raw = await request.text();
   if (raw.length > MAX_BODY_BYTES) return sorry("That chat has got too long to carry on. Start a new one and paste in the short version.", 413);
-  let body: { state?: unknown; message?: unknown; ideas?: unknown };
+  let body: { state?: unknown; message?: unknown; ideas?: unknown; idea?: unknown; others?: unknown };
   try {
     body = JSON.parse(raw);
   } catch {
@@ -180,7 +190,18 @@ async function api(request: Request, env: Env): Promise<Response> {
   const theirIdeas = typeof body.ideas === "string" ? body.ideas.trim() : "";
   if (route === "rank" && !theirIdeas) return sorry("Type the idea you want ranked first.", 400);
   if (route === "rank" && theirIdeas.length > MAX_IDEA_CHARS) return sorry(`Keep the ideas under ${MAX_IDEA_CHARS.toLocaleString("en-GB")} characters. A line each is plenty.`, 400);
-  if (!(await limiter.take(route as Kind, visitor))) return sorry(LIMITS[route as Kind].sorry, 429);
+  // The application is the new shape of the positioning, so the two share one daily allowance.
+  const kind: Kind = route === "pitch" ? "position" : (route as Kind);
+  if (!(await limiter.take(kind, visitor))) return sorry(LIMITS[kind].sorry, 429);
+  if (route === "pitch") {
+    const idea = readIdea(body.idea);
+    const others = (Array.isArray(body.others) ? body.others : []).slice(0, 5).flatMap((other) => readIdea(other) ?? []);
+    return slowly(async () => {
+      const { pitch: written, reasoning } = await pitch(client, model, framework, state, precedents, idea, others);
+      const { line, theyllAsk, goAndGet, otherWays } = written;
+      return { line, application: application(written), theyllAsk, goAndGet, otherWays, reasoning: reasoning.text, footnotes: reasoning.footnotes };
+    });
+  }
   if (route === "position") {
     return slowly(async () => {
       const cited = await position(client, model, framework, state, precedents);
