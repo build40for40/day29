@@ -9,6 +9,7 @@ import { board, type ChatState, type Cited, compareIdeas, DEFAULT_GOAL, newChat,
 import { FAKE_TURNS, fakeClaude } from "./fake-claude.ts";
 import { createClient, modelFrom } from "./index.ts";
 import { withLinks } from "./links.ts";
+import { groupLines, PASTE_GAP_MS } from "./paste.ts";
 
 const usage = `Usage: pnpm chat [pack.json] [--fake]
 
@@ -132,42 +133,70 @@ rl.on("close", () => (open = false));
 const prompt = () => open && rl.prompt();
 rl.setPrompt("> ");
 prompt();
-// Iterating the lines (not rl.question) keeps piped input working: nothing typed ahead gets lost.
-for await (const raw of rl) {
-  const line = raw.trim();
-  if (!line) {
-    prompt();
-    continue;
+// Lines are queued as they arrive (not rl.question), so piped input and anything typed ahead isn't lost.
+const queue: string[] = [];
+let wake: (() => void) | undefined;
+rl.on("line", (line) => {
+  queue.push(line);
+  wake?.();
+});
+rl.on("close", () => wake?.());
+const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+
+/** The next message or messages. In a terminal, a paste of many lines comes back as one answer. */
+async function nextLines(): Promise<string[] | undefined> {
+  while (!queue.length) {
+    if (!open) return undefined;
+    await new Promise<void>((done) => (wake = done));
   }
-  const [command, ...rest] = line.split(" ");
-  const arg = rest.join(" ").trim();
-  try {
-    if (command === "/quit") break;
-    if (command === "/score") score();
-    else if (command === "/save") {
-      const out = resolve(cwd, arg || "data/chat-pack.json");
-      mkdirSync(dirname(out), { recursive: true });
-      writeFileSync(out, `${JSON.stringify(packFrom(state), null, 2)}\n`);
-      console.log(`Wrote ${state.items.length} pieces of evidence to ${arg || "data/chat-pack.json"}\n`);
-    } else if (command === "/position") {
-      score();
-      show(await position(client, model, framework, state, precedents, goal));
-    } else {
-      const typed = command === "/file" ? `Here's ${arg}:\n\n${readFileSync(resolve(cwd, arg), "utf8")}` : line;
-      // Any link in the answer gets read, so "it's on our site" works as an answer.
-      const { text, notes } = await withLinks(typed);
-      for (const note of notes) console.log(`(${note})`);
-      const result = await takeTurn(client, model, framework, state, text, precedents, goal);
-      state = result.state;
-      save();
-      show(result.cited);
-      const { followUp, why } = result.turn.next;
-      console.log(`(Why this question${followUp ? `, rule ${followUp}` : ""}: ${why})\n`);
-      if (result.turn.done) console.log("That's every question I had. /position for the ending, or keep talking.\n");
+  if (!process.stdin.isTTY) return groupLines([queue.shift() as string]);
+  // Wait for the paste to finish. A last line with no newline sits in the prompt until Enter, so wait for that too.
+  let seen = 0;
+  while (queue.length > seen || (open && rl.line.length > 0)) {
+    seen = queue.length;
+    await pause(PASTE_GAP_MS);
+  }
+  return groupLines(queue.splice(0));
+}
+
+let quit = false;
+while (!quit) {
+  const lines = await nextLines();
+  if (!lines) break;
+  for (const line of lines) {
+    const [command, ...rest] = line.split(" ");
+    const arg = rest.join(" ").trim();
+    try {
+      if (command === "/quit") {
+        quit = true;
+        break;
+      }
+      if (command === "/score") score();
+      else if (command === "/save") {
+        const out = resolve(cwd, arg || "data/chat-pack.json");
+        mkdirSync(dirname(out), { recursive: true });
+        writeFileSync(out, `${JSON.stringify(packFrom(state), null, 2)}\n`);
+        console.log(`Wrote ${state.items.length} pieces of evidence to ${arg || "data/chat-pack.json"}\n`);
+      } else if (command === "/position") {
+        score();
+        show(await position(client, model, framework, state, precedents, goal));
+      } else {
+        const typed = command === "/file" ? `Here's ${arg}:\n\n${readFileSync(resolve(cwd, arg), "utf8")}` : line;
+        // Any link in the answer gets read, so "it's on our site" works as an answer.
+        const { text, notes } = await withLinks(typed);
+        for (const note of notes) console.log(`(${note})`);
+        const result = await takeTurn(client, model, framework, state, text, precedents, goal);
+        state = result.state;
+        save();
+        show(result.cited);
+        const { followUp, why } = result.turn.next;
+        console.log(`(Why this question${followUp ? `, rule ${followUp}` : ""}: ${why})\n`);
+        if (result.turn.done) console.log("That's every question I had. /position for the ending, or keep talking.\n");
+      }
+    } catch (error) {
+      console.error(`${error instanceof Error ? error.message : error}\n`);
     }
-  } catch (error) {
-    console.error(`${error instanceof Error ? error.message : error}\n`);
   }
-  prompt();
+  if (!quit) prompt();
 }
 rl.close();

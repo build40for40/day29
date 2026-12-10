@@ -24,3 +24,6 @@ data/*
 !data/README.md
 WhatsApp Chat*
 *.zip
+
+# packs and chats saved from inside an app folder are real too
+apps/*/data/
