@@ -1,7 +1,7 @@
 import { parseFramework } from "@day29/evidence";
 import startupSuccess from "@day29/evidence/frameworks/startup-success.json" with { type: "json" };
 import { describe, expect, it } from "vitest";
-import { board, cite, newChat, openDimensions, packFrom, position, takeTurn } from "./chat.ts";
+import { board, cite, followUpRun, MAX_FOLLOW_UPS, newChat, openDimensions, packFrom, position, systemPrompt, takeTurn } from "./chat.ts";
 import { FAKE_TURNS, fakeClaude } from "./fake-claude.ts";
 import { createClient } from "./index.ts";
 
@@ -40,6 +40,12 @@ describe("takeTurn", () => {
 
     const second = await takeTurn(client, MODEL, framework, first.state, "Ada, Grace and Alan would miss it.");
     expect(second.turn.done).toBe(true);
+    // The question came from the answer: the rule that fired is recorded, and the request offered the rules.
+    expect(first.state.asked).toEqual([expect.objectContaining({ dimension: "pull", followUp: "broad-group" })]);
+    expect(fake.requests[1]?.messages.at(-1).content).toContain('"mayFollowUp":true');
+    expect(fake.requests[1]?.messages.at(-1).content).toContain('"followUp":"broad-group"');
+    // Two follow-ups in a row on one dimension, so the next turn has to move on.
+    expect(followUpRun(second.state)).toBe(MAX_FOLLOW_UPS);
     expect(second.state.scores.pull?.score).toBe(1);
     expect(board(framework, second.state)).toEqual({ bet: { score: 1, max: 3, notYet: 6 }, proof: { score: 1, max: 3, notYet: 6 } });
     expect(packFrom(second.state, new Date(0)).items.map((item) => item.id)).toEqual(["chat:1-what-they-re-building", "chat:2-three-people-who-d-miss-it"]);
@@ -48,5 +54,41 @@ describe("takeTurn", () => {
     const ending = await position(client, MODEL, framework, second.state);
     expect(ending.text).toMatch(/^# \[fake\]/);
     expect(fake.requests[2]?.messages.at(-1).content).toContain("April Dunford");
+  });
+});
+
+describe("follow-ups", () => {
+  it("puts the sources' own if-this-ask-that rules in front of Claude", () => {
+    const prompt = systemPrompt(framework);
+    expect(prompt).toContain('"id": "growth-no-retention"');
+    expect(prompt).toContain("read their last answer against the framework's");
+    expect(framework.followUps.length).toBeGreaterThan(20);
+  });
+
+  it("stops counting a run when the topic changes or the question fills a gap", () => {
+    const ask = (dimension: string, followUp: string | null) => ({ dimension, followUp, why: "" });
+    expect(followUpRun({ ...newChat(), asked: [ask("pull", "broad-group"), ask("pricing", "people-pay")] })).toBe(1);
+    expect(followUpRun({ ...newChat(), asked: [ask("pull", "broad-group"), ask("team", null)] })).toBe(0);
+  });
+});
+
+describe("precedents", () => {
+  const teapot = { id: "teapot-co", company: "Teapot Co (fake)", year: 2009, stage: "seed", line: "The kettle that texts", status: "retold" };
+
+  it("cites a precedent next to a source and says when the story is retold", () => {
+    const cited = cite(framework, "They began small [case:teapot-co], as PG advises [PG-ds]. Not this one [case:made-up].", [teapot]);
+    expect(cited.text).toBe("They began small [1], as PG advises [2]. Not this one.");
+    expect(cited.footnotes[0]).toBe('[1] Precedent: Teapot Co (fake) (2009, seed), "The kettle that texts", retold');
+    expect(cited.unknown).toEqual(["case:made-up"]);
+  });
+
+  it("gives Claude the goal and the precedents, and asks for the application section at the end", async () => {
+    const fake = fakeClaude(FAKE_TURNS);
+    const client = createClient("fake", fake.fetch);
+    const { state } = await takeTurn(client, MODEL, framework, newChat(), "We make a smart teapot.", [teapot]);
+    expect(fake.requests[0]?.system[0].text).toContain("Get into Y Combinator");
+    expect(fake.requests[0]?.system[0].text).toContain('"id": "teapot-co"');
+    await position(client, MODEL, framework, state, [teapot]);
+    expect(fake.requests[1]?.messages.at(-1).content).toContain("For the application");
   });
 });

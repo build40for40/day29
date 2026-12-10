@@ -4,7 +4,8 @@ import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
 import { parseFramework, parsePack } from "@day29/evidence";
 import startupSuccess from "@day29/evidence/frameworks/startup-success.json" with { type: "json" };
-import { board, type ChatState, type Cited, newChat, OPENING, openDimensions, packFrom, position, sourceList, takeTurn } from "./chat.ts";
+import publicCases from "../../../.claude/skills/pitch-brain/references/public-cases.json" with { type: "json" };
+import { board, type ChatState, type Cited, DEFAULT_GOAL, newChat, OPENING, openDimensions, packFrom, position, type Precedent, takeTurn } from "./chat.ts";
 import { FAKE_TURNS, fakeClaude } from "./fake-claude.ts";
 import { createClient, modelFrom } from "./index.ts";
 
@@ -13,6 +14,7 @@ const usage = `Usage: pnpm chat [pack.json] [--fake]
 Talk a company through the success framework. It asks, you answer or paste data, and it cites Paul Graham and Lenny as it goes.
 Give it an evidence pack to start from what's already known.
   --fake   a short scripted chat instead of calling Claude (no key needed)
+  --goal   what you're trying to do. Defaults to getting into Y Combinator with early signal
 
 While chatting:
   /file <path>   read a file in as your answer (a CSV, notes, an export)
@@ -23,7 +25,7 @@ While chatting:
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
-  options: { fake: { type: "boolean" }, help: { type: "boolean", short: "h" } },
+  options: { fake: { type: "boolean" }, goal: { type: "string" }, help: { type: "boolean", short: "h" } },
 });
 if (values.help || positionals.length > 1) {
   console.log(usage);
@@ -45,10 +47,27 @@ const model = modelFrom(process.env);
 const framework = parseFramework(startupSuccess);
 const seed = positionals[0] ? parsePack(JSON.parse(readFileSync(resolve(cwd, positionals[0]), "utf8"))) : undefined;
 let state: ChatState = newChat(undefined, seed);
+const goal = values.goal ?? DEFAULT_GOAL;
+
+// The pitch brain's researched public cases double as precedents: startups as they described themselves early on.
+const precedents: Precedent[] = publicCases.cases
+  .filter((entry) => entry.kind === "startup")
+  .map((entry) => ({
+    id: entry.id,
+    company: entry.company,
+    year: entry.year ?? undefined,
+    stage: entry.stage ?? undefined,
+    line: entry.line,
+    context: entry.context,
+    lesson: entry.lesson,
+    result: entry.outcome?.result,
+    status: entry.source_status,
+    url: entry.sources?.[0],
+  }));
 
 function show(cited: Cited): void {
   console.log(`\n${cited.text}`);
-  if (cited.sources.length) console.log(`\nSources\n${sourceList(cited.sources)}`);
+  if (cited.footnotes.length) console.log(`\nSources\n${cited.footnotes.join("\n")}`);
   console.log();
 }
 
@@ -94,12 +113,14 @@ for await (const raw of rl) {
       console.log(`Wrote ${state.items.length} pieces of evidence to ${arg || "data/chat-pack.json"}\n`);
     } else if (command === "/position") {
       score();
-      show(await position(client, model, framework, state));
+      show(await position(client, model, framework, state, precedents, goal));
     } else {
       const text = command === "/file" ? `Here's ${arg}:\n\n${readFileSync(resolve(cwd, arg), "utf8")}` : line;
-      const result = await takeTurn(client, model, framework, state, text);
+      const result = await takeTurn(client, model, framework, state, text, precedents, goal);
       state = result.state;
       show(result.cited);
+      const { followUp, why } = result.turn.next;
+      console.log(`(Why this question${followUp ? `, rule ${followUp}` : ""}: ${why})\n`);
       if (result.turn.done) console.log("That's every question I had. /position for the ending, or keep talking.\n");
     }
   } catch (error) {

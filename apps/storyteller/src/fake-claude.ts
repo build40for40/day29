@@ -46,6 +46,7 @@ export const FAKE_TURNS = [
     scores: [{ dimension: "world-view", score: 1, why: "[fake] A product, not yet a view of the future." }],
     failureModes: [],
     done: false,
+    next: { dimension: "pull", followUp: "broad-group", why: "[fake] You said who it's for in general terms, so this is Lenny's ask for three real people." },
   },
   {
     reply:
@@ -57,5 +58,6 @@ export const FAKE_TURNS = [
     scores: [{ dimension: "pull", score: 1, why: "[fake] Named fans, no numbers yet." }],
     failureModes: [],
     done: true,
+    next: { dimension: "pull", followUp: "fans-exist", why: "[fake] You named people who'd miss it, so this is Sean Ellis's follow-up." },
   },
 ];

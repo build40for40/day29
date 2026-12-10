@@ -74,6 +74,25 @@ export const Framework = z.object({
   owner: z.string().optional(),
   status: z.enum(["draft", "settled"]).default("draft"),
   dimensions: z.array(Dimension).min(1),
+  /**
+   * What to ask next when an answer looks a certain way. These are the sources' own follow-ups,
+   * so the next question comes from what the founder just said and not only from what's missing.
+   */
+  followUps: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        /** The dimension the follow-up digs into. */
+        dimension: z.string().min(1),
+        /** What the answer looks like. */
+        when: z.string().min(1),
+        /** What to ask next. */
+        ask: z.string().min(1),
+        /** Empty when the follow-up is ours and not the sources'. */
+        sources: z.array(z.string()).default([]),
+      }),
+    )
+    .default([]),
   /** Warning signs to check before scoring, each with the source ids behind it. */
   failureModes: z.array(z.object({ sign: z.string().min(1), sources: z.array(z.string()).default([]) })).default([]),
   /** Everything the framework cites. */
@@ -112,8 +131,11 @@ export function parseFramework(input: unknown): Framework {
   const result = Framework.safeParse(input);
   if (!result.success) throw new Error(`Not a valid framework:\n${z.prettifyError(result.error)}`);
   const known = new Set(result.data.sources.map((source) => source.id));
-  const cited = [...result.data.dimensions, ...result.data.failureModes].flatMap((entry) => entry.sources);
+  const cited = [...result.data.dimensions, ...result.data.followUps, ...result.data.failureModes].flatMap((entry) => entry.sources);
   const unknown = [...new Set(cited.filter((id) => !known.has(id)))];
+  const dimensionIds = new Set(result.data.dimensions.map((dimension) => dimension.id));
+  const lost = result.data.followUps.filter((followUp) => !dimensionIds.has(followUp.dimension)).map((followUp) => followUp.id);
+  if (lost.length) throw new Error(`These follow-ups point at dimensions the framework doesn't have: ${lost.join(", ")}`);
   if (unknown.length) throw new Error(`The framework cites sources that aren't in its index: ${unknown.join(", ")}`);
   return result.data;
 }
