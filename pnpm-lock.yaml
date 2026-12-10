@@ -190,6 +190,9 @@ importers:
       '@day29/evidence':
         specifier: workspace:*
         version: link:../../packages/evidence
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
 
   packages/evidence:
     dependencies:

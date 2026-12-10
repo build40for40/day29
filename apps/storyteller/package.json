@@ -2,16 +2,18 @@
   "name": "storyteller",
   "version": "0.0.0",
   "private": true,
-  "description": "Reads an evidence pack and asks Claude to tell the story as a pitch.",
+  "description": "Reads an evidence pack and asks Claude to tell the story as a pitch, or talks a founder through the success framework to a positioning.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "story": "node src/cli.ts",
+    "chat": "node src/chat-cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
-    "@day29/evidence": "workspace:*"
+    "@day29/evidence": "workspace:*",
+    "zod": "^4.6.7"
   }
 }

@@ -14,10 +14,11 @@ A pnpm workspace, so the day can add artifacts without restructuring.
 
 - `apps/landing`: the landing page. Plain HTML in `public/day29/`, served as static assets by a Cloudflare Worker named `day29`. The folder is named after the URL path so the files match it.
 - `packages/evidence`: the contract. A zod schema for an evidence item (a fact, number, quote or benchmark with its source) and an evidence pack, plus `buildPack` to merge collectors. Fake fixtures live in `fixtures/`.
-- `packages/evidence/src/framework.ts` and `frameworks/startup-success.json`: Samira's success framework (card 561) as dimensions, each with a question, the evidence that answers it, a target and what to ask for next. `assess` scores a pack against it: coverage per dimension, overall readiness, a stage (explore, focus, commit) and the next asks. The JSON is a placeholder from her card's headings until her framework replaces it.
+- `packages/evidence/src/framework.ts` and `frameworks/startup-success.json`: Samira's success framework (card 561), version 1, built from Paul Graham's essays and Lenny's archive. 14 dimensions in two groups, the bet and the proof, each with a question, a 0 to 3 scale, the stage it can be scored from, benchmarks with their dates, where the two sources disagree and the ids of the sources behind it. The file also holds a failure mode screen and the source index, which is the only thing the chat may cite. The index matches Superthread page 225, "Day 29 - Source index v1". `assess` scores a pack against it: coverage per dimension, overall readiness, a stage (explore, focus, commit) and the next asks.
 - `packages/internal`: collectors for our own 40 for 40 data (apps shipped and pace, WhatsApp message counts per day). Pure functions from raw input to evidence items.
 - `packages/external`: collectors for the outside world (benchmarks, S-1s, MCP data sources). Every benchmark needs a public `link`.
 - `apps/storyteller`: reads an evidence pack and asks Claude for a Markdown pitch that cites each item's id. `src/index.ts` has no Node imports, so a Worker or WhatsApp agent can reuse it.
+- `apps/storyteller/src/chat.ts`: the conversation. Each turn Claude turns what the founder said into evidence, scores it 0 to 3 against the framework and asks about the dimension that's least known or weakest for the company's stage. It cites Paul Graham and Lenny inline, checked against the source index, and ends on candidate positionings tied to the evidence and the gaps. No Node imports, so a Worker, WhatsApp or voice agent can run the same loop. `chat-cli.ts` is the terminal front.
 - `data/`: raw inputs and outputs, gitignored apart from its README. Real WhatsApp exports and generated packs go here and never get committed.
 - `docs/criteria.md`: the afternoon's bar for big ideas, and the ranking table.
 - `.claude/skills/pitch-brain`: the pitch brain skill. It reads the evidence pack, founder profiles, the 40 apps and the North Star briefs, and writes ranked idea cards (one-liner, North Star brief, tagline, why us, evidence, the path to $25B or more) to `data/ideas/`. Founder profiles and the North Star briefs are private and live only in `data/`.
@@ -31,6 +32,7 @@ Everything is TypeScript, run straight from source by Node (no build step), with
 
 - `pnpm dev`: the landing page at http://localhost:8787/day29/.
 - `pnpm story <pack.json> [--out pitch.md]`: tell the story of an evidence pack. Add `--fake` to skip Claude. Needs `ANTHROPIC_API_KEY` in `.env` at the root (see `.env.example`), and `DAY29_MODEL` overrides the model.
+- `pnpm chat [pack.json]`: talk a company through the framework to a positioning. `--fake` runs a short scripted chat with no key. `/score`, `/file <path>`, `/position` and `/save <path>` work mid-chat.
 - `pnpm assess <pack.json> [--json]`: score a pack against the success framework and print the next asks. `pnpm story` runs it too and hands the result to Claude.
 - `pnpm typecheck` and `pnpm test`: every package. CI runs both.
 - `pnpm run deploy`: deploy the landing page as the `40for40` wrangler profile. CI does this on every push to `main`.

@@ -9,6 +9,7 @@
     "dev": "pnpm --filter landing dev",
     "deploy": "pnpm --filter landing run deploy",
     "story": "pnpm --filter storyteller story",
+    "chat": "pnpm --filter storyteller chat",
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "pnpm -r test",
     "assess": "pnpm --filter @day29/evidence assess"

@@ -1,71 +1,1282 @@
 {
   "name": "Startup success",
-  "version": "0.1.0",
-  "owner": "Samira (card 561 on the day29 board). This is a placeholder from her card's headings until her framework from Lennybot and the Paul Graham essays replaces it.",
+  "version": "1.1.0",
+  "owner": "Samira (card 561 on the day29 board). Built from Paul Graham's essays and Lenny's archive: his method as well as his numbers. The 0 to 3 scales are ours, not the sources'. The source index matches Superthread page 225.",
   "status": "draft",
   "dimensions": [
     {
-      "id": "metrics",
-      "name": "Metrics",
-      "question": "Which numbers matter at this stage, and how do they compare with what good looks like?",
-      "answeredBy": { "kinds": ["benchmark"], "tags": ["traction", "revenue", "efficiency", "retention"] },
-      "target": 4,
-      "weight": 2,
-      "ask": "Share your core numbers (users, revenue, retention, costs) and the benchmarks you're aiming at."
-    },
-    {
-      "id": "market-timing",
-      "name": "Market at the time",
-      "question": "What's true about the market right now that wasn't five years ago, and why start today?",
-      "answeredBy": { "tags": ["why-now", "market"] },
-      "target": 2,
-      "weight": 1.5,
-      "ask": "What changed in the world that makes this possible or urgent now?"
-    },
-    {
-      "id": "world-view",
-      "name": "World view",
-      "question": "How do the founders see the world, and where is it heading?",
-      "answeredBy": { "kinds": ["story"], "tags": ["world-view"] },
-      "target": 2,
-      "weight": 1,
-      "ask": "In a few sentences each, where do the founders think this space is heading in ten years?"
-    },
-    {
-      "id": "contrarian-belief",
-      "name": "Contrarian belief",
-      "question": "What do the founders believe that most smart people think is wrong?",
-      "answeredBy": { "tags": ["contrarian"] },
       "target": 1,
       "weight": 1.5,
-      "ask": "What do you believe about this market that most people would argue with?"
+      "id": "contrarian-belief",
+      "name": "Contrarian belief",
+      "group": "bet",
+      "scorableFrom": "idea",
+      "leads": "both",
+      "question": "What do the founders believe that most smart people think is wrong, and why is the crowd's reason worth less than it looks?",
+      "answeredBy": {
+        "tags": [
+          "contrarian"
+        ]
+      },
+      "ask": "What do you believe about this that most people would argue with, and who dislikes the idea?",
+      "scale": [
+        "Everyone agrees it's a good idea, or it's a copy.",
+        "A small twist on a consensus idea.",
+        "A clear belief most people reject, with a reasoned case.",
+        "Most people are cold or hostile, a few are in love, and the belief comes from something the founders learned first hand."
+      ],
+      "disagreement": "This scores whether the belief is contrarian and reasoned, not whether it's right. Both sources say most ideas that look bad are bad, so read it next to pull.",
+      "sources": [
+        "PG-swan",
+        "PG-schlep",
+        "PG-newideas",
+        "PG-think",
+        "LP-maples",
+        "LP-droege",
+        "LP-rabois",
+        "LP-lee"
+      ]
     },
     {
-      "id": "founder-fit",
-      "name": "Founder-market fit",
-      "question": "Why is this team uniquely placed to build this?",
-      "answeredBy": { "sources": ["founder-profile"], "tags": ["founder-market-fit"] },
-      "target": 3,
-      "weight": 2,
-      "ask": "Fill in a founder profile for each founder: background, wins, unfair advantages, scars."
-    },
-    {
-      "id": "velocity",
-      "name": "Velocity",
-      "question": "How fast does the team go from idea to shipped, and is it speeding up?",
-      "answeredBy": { "tags": ["velocity", "activity"] },
-      "target": 3,
+      "target": 2,
       "weight": 1,
-      "ask": "Export your shipping history: repos, releases or a chat export with dates."
+      "id": "why-now",
+      "name": "Why now",
+      "group": "bet",
+      "scorableFrom": "idea",
+      "leads": "pg",
+      "question": "What changed in the world that makes this possible now, and why hasn't someone already done it?",
+      "answeredBy": {
+        "tags": [
+          "why-now",
+          "market"
+        ]
+      },
+      "ask": "What changed recently (technology, a rule, a belief, a channel, a cost) that this idea leans on? Give it a date.",
+      "scale": [
+        "Could have been built ten years ago and nothing has changed.",
+        "A slow trend, like things getting cheaper.",
+        "One clear recent change that helps.",
+        "A dated turning point without which it couldn't work, and the idea leans on it directly."
+      ],
+      "disagreement": "PG treats this as central. Lenny listed it in 2020 and said in 2023 that in his research it hasn't predicted much. A low score here shouldn't sink an idea alone.",
+      "sources": [
+        "PG-convince",
+        "PG-road",
+        "PG-re",
+        "PG-invtrend",
+        "PG-googles",
+        "L-marketplace-idea",
+        "LP-maples",
+        "LP-crowley"
+      ]
     },
     {
-      "id": "distribution",
-      "name": "Distribution",
-      "question": "How do people find out about it, and does that grow on its own?",
-      "answeredBy": { "tags": ["distribution", "audience", "shares", "k-factor"] },
+      "target": 2,
+      "weight": 1,
+      "id": "world-view",
+      "name": "World view",
+      "group": "bet",
+      "scorableFrom": "idea",
+      "leads": "both",
+      "question": "Where do the founders think the world is heading, and does this idea only make sense if they're right?",
+      "answeredBy": {
+        "kinds": [
+          "story"
+        ],
+        "tags": [
+          "world-view"
+        ]
+      },
+      "ask": "Describe the world in five to ten years as you see it. Do you already live that way yourselves?",
+      "scale": [
+        "No view beyond the product.",
+        "Repeats the trend everyone quotes.",
+        "A specific picture of the future that the product follows from.",
+        "A specific picture that differs from the consensus, the founders already live in it, and early users are helping build it."
+      ],
+      "disagreement": "The thinnest dimension in both sources. Neither says how to tell a good world view from a confident one.",
+      "sources": [
+        "PG-startupideas",
+        "PG-ambitious",
+        "PG-re",
+        "LP-maples"
+      ]
+    },
+    {
       "target": 2,
       "weight": 1.5,
-      "ask": "Share where users come from: audience numbers, referrals, shares, sign-up sources."
+      "id": "market",
+      "name": "Market and upside",
+      "group": "bet",
+      "scorableFrom": "idea",
+      "leads": "both",
+      "question": "Who is the small first group, what's the path from them to a big market, and how big is it if it works?",
+      "answeredBy": {
+        "tags": [
+          "market-size",
+          "upside"
+        ]
+      },
+      "ask": "Who are the first people this is for, how many of them are there, what would they pay a year, and what's the next group after them?",
+      "scale": [
+        "A niche picked to avoid competition, with no way out.",
+        "A decent business with a ceiling in the tens of millions.",
+        "A small first market and a believable path to $100M a year.",
+        "An urgent first group, several ways it gets enormous, and a market that's growing on its own."
+      ],
+      "benchmarks": [
+        "Venture scale (Lenny, May 2023): a path to $100M a year and a $1B valuation in 10 years, which usually means a $5B market."
+      ],
+      "disagreement": "PG is relaxed about a tiny first market with a path out. Lenny's venture scale rule wants the big number up front, and he also says most good ideas aren't venture scale and that's fine.",
+      "sources": [
+        "PG-convince",
+        "PG-altair",
+        "PG-ace",
+        "PG-swan",
+        "PG-superlinear",
+        "L-venture-scale",
+        "L-marketplace-idea"
+      ]
+    },
+    {
+      "target": 3,
+      "weight": 2,
+      "id": "founder-fit",
+      "name": "Founders who live in the problem",
+      "group": "bet",
+      "scorableFrom": "idea",
+      "leads": "pg",
+      "question": "Are the founders users or experts here, and do they know these users better than anyone?",
+      "answeredBy": {
+        "sources": [
+          "founder-profile"
+        ],
+        "tags": [
+          "founder-market-fit"
+        ]
+      },
+      "ask": "Why you? Tell me what each founder has lived or built that makes this problem theirs, and one thing you learned the hard way that few people know.",
+      "scale": [
+        "Outsiders guessing.",
+        "Some exposure, no depth.",
+        "Real users or practitioners of the problem.",
+        "They've lived it for years and hold a hard won insight others lack."
+      ],
+      "disagreement": "PG says founders must talk to users. Keith Rabois refuses to for consumer products. Both agree it works in enterprise.",
+      "sources": [
+        "PG-before",
+        "PG-organic",
+        "PG-users",
+        "PG-earnest",
+        "L-marketplace-idea",
+        "LP-rabois"
+      ]
+    },
+    {
+      "target": 2,
+      "weight": 2,
+      "id": "team",
+      "name": "Team",
+      "group": "bet",
+      "scorableFrom": "idea",
+      "leads": "pg",
+      "question": "Will they keep going, find a way round, and hold together?",
+      "answeredBy": {
+        "tags": [
+          "team",
+          "determination"
+        ]
+      },
+      "ask": "Tell me about a time this team got blocked and what you did. How long have you worked together?",
+      "scale": [
+        "A solo founder with no track record, or a team already wobbling.",
+        "Capable and untested.",
+        "Have come through a real setback together.",
+        "A known history of finding a way round, and good people follow them."
+      ],
+      "sources": [
+        "PG-founders",
+        "PG-relres",
+        "PG-determination",
+        "PG-really",
+        "PG-mean",
+        "L-marketplace-idea"
+      ]
+    },
+    {
+      "target": 3,
+      "weight": 1,
+      "id": "speed",
+      "name": "Speed",
+      "group": "bet",
+      "scorableFrom": "idea",
+      "leads": "pg",
+      "question": "Do they ship a small thing fast and change it from what users do?",
+      "answeredBy": {
+        "tags": [
+          "velocity",
+          "activity"
+        ]
+      },
+      "ask": "Share your shipping history: repos, releases or a chat export with dates, and one change you made because of what a user did.",
+      "scale": [
+        "Months of building with nothing in anyone's hands.",
+        "Shipped once, slow to change.",
+        "First version inside about 3 months and regular releases.",
+        "Weekly or faster, with changes tied to what users did."
+      ],
+      "benchmarks": [
+        "Top B2B companies had an alpha out in 1 to 3 months (Lenny, September 2023)."
+      ],
+      "disagreement": "PG says launch fast. Lenny's investors say a public launch with weak numbers is worse than none. Get it to real users fast and be careful what you call launched.",
+      "sources": [
+        "PG-lessons",
+        "PG-really",
+        "PG-road",
+        "L-b2b-pmf",
+        "LP-lee",
+        "L-growth-rate"
+      ]
+    },
+    {
+      "target": 3,
+      "weight": 2,
+      "id": "pull",
+      "name": "Pull from a first group",
+      "group": "proof",
+      "scorableFrom": "pre-fit",
+      "leads": "both",
+      "question": "Who wants this badly enough to use a rough version from an unknown team?",
+      "answeredBy": {
+        "kinds": [
+          "quote"
+        ],
+        "tags": [
+          "traction",
+          "love",
+          "referrals"
+        ]
+      },
+      "ask": "Name three real people who'd be gutted if this went away. What did they use before, and what do they say the main benefit is?",
+      "scale": [
+        "No users outside friends.",
+        "Some polite use, under 40% very disappointed.",
+        "A small group that uses it again and again, around 40%, or a first customer paying real money.",
+        "People chase you for it, growth is organic, and well over 40%."
+      ],
+      "benchmarks": [
+        "40% or more saying they'd be very disappointed without it is the leading sign; retention is the proof (Lenny, August 2022; Sean Ellis, September 2024).",
+        "B2B: a median of 2 years from idea to feeling fit; worry after 3 (Lenny, September 2023, 20+ founders)."
+      ],
+      "sources": [
+        "PG-startupideas",
+        "PG-ace",
+        "PG-13",
+        "PG-ds",
+        "L-consumer-5",
+        "LP-ellis",
+        "L-b2b-pmf",
+        "L-consumer-2",
+        "L-validate"
+      ]
+    },
+    {
+      "target": 2,
+      "weight": 2,
+      "id": "retention",
+      "name": "Activation and retention",
+      "group": "proof",
+      "scorableFrom": "pre-fit",
+      "leads": "lenny",
+      "question": "Do new people reach the point of it, and do they stay?",
+      "answeredBy": {
+        "tags": [
+          "retention",
+          "activation",
+          "churn"
+        ]
+      },
+      "ask": "What's the moment a new user gets it, what share reach it, and what does a cohort look like six months on?",
+      "scale": [
+        "The cohort curve heads to zero.",
+        "Below good for its type, but the curve does flatten.",
+        "At good for its type.",
+        "At great, or the curve turns back up."
+      ],
+      "benchmarks": [
+        "Activation, median (October 2022, 500+ products): 25% overall, 30% for SaaS.",
+        "6 month user retention, good and great (June 2020): consumer social 25 and 45%, consumer transactional 30 and 50%, consumer SaaS 40 and 70%, SMB SaaS 60 and 80%, enterprise 70 and 90%.",
+        "Monthly churn, good and great (February 2022): B2C 3 to 5% and under 2%, B2B SMB 2.5 to 5% and under 1.5%, enterprise 1 to 2% and under 0.5%."
+      ],
+      "disagreement": "All Lenny. PG has no retention numbers. Never quote a number before knowing the business type, the stage and how the metric is defined.",
+      "sources": [
+        "L-retention",
+        "L-churn",
+        "L-activation",
+        "L-activation-metric",
+        "LP-isford",
+        "L-growth-rate"
+      ]
+    },
+    {
+      "target": 2,
+      "weight": 1.5,
+      "id": "growth",
+      "name": "Growth",
+      "group": "proof",
+      "scorableFrom": "pre-fit",
+      "leads": "both",
+      "question": "Is it growing fast, steadily and for real?",
+      "answeredBy": {
+        "tags": [
+          "growth",
+          "revenue"
+        ]
+      },
+      "ask": "Share weekly or monthly revenue, or active users if it's free, since launch. How much of it came without you pushing?",
+      "scale": [
+        "Flat, or shrinking.",
+        "Growing under 1% a week, or only when pushed.",
+        "Inside Lenny's range for its stage.",
+        "At PG's 5 to 7% a week held for months, or Lenny's great, mostly organic."
+      ],
+      "benchmarks": [
+        "PG (2012): 5 to 7% a week is good, 10% is exceptional, 1% means they haven't worked it out.",
+        "Lenny, before $1M ARR (April 2022, a frothy moment): $1M ARR within 12 months of launch is good, within 9 is great.",
+        "Lenny, after $1M ARR (April 2022): 3x a year is good, 4 to 5x is great."
+      ],
+      "disagreement": "PG wants a weekly rate. Lenny's investors say rates on a tiny base mean little and watch time to $1M ARR. Use PG's for the first months and Lenny's once there's revenue. Lenny also puts retention before growth.",
+      "sources": [
+        "PG-growth",
+        "PG-ds",
+        "PG-superlinear",
+        "L-growth-rate",
+        "L-b2b-engine"
+      ]
+    },
+    {
+      "target": 2,
+      "weight": 1.5,
+      "id": "distribution",
+      "name": "Distribution",
+      "group": "proof",
+      "scorableFrom": "pre-fit",
+      "leads": "lenny",
+      "question": "How do the first users find it, and which single engine carries it after that?",
+      "answeredBy": {
+        "tags": [
+          "distribution",
+          "audience",
+          "shares",
+          "k-factor"
+        ]
+      },
+      "ask": "Where did your first users come from, and which one of paid, search, sales or word of mouth do you think carries it from here?",
+      "scale": [
+        "We'll go viral, with no plan.",
+        "Founders are hand finding users, with no repeatable way yet.",
+        "One channel works again and again, with payback at good.",
+        "One engine compounds, mostly organic, and they have access others don't."
+      ],
+      "benchmarks": [
+        "Payback, great then good then OK (December 2021): B2C under 1, 6 and 12 months; B2B to SMB under 6, 12 and 18; enterprise under 12, 18 and 24."
+      ],
+      "disagreement": "They agree on the start: go and get users by hand. Only Lenny covers what comes after.",
+      "sources": [
+        "PG-ds",
+        "L-first-1000",
+        "L-b2b-first-ten",
+        "L-consumer-6",
+        "L-payback",
+        "L-b2b-engine",
+        "L-racecar",
+        "LP-timen"
+      ]
+    },
+    {
+      "target": 2,
+      "weight": 1,
+      "id": "pricing",
+      "name": "Pricing and willingness to pay",
+      "group": "proof",
+      "scorableFrom": "idea",
+      "leads": "lenny",
+      "question": "Will people pay, how much, and for what unit?",
+      "answeredBy": {
+        "tags": [
+          "pricing",
+          "paying"
+        ]
+      },
+      "ask": "Has anyone been asked for money yet? What did you ask, and what happened?",
+      "scale": [
+        "Nobody has been asked to pay.",
+        "People say they'd pay, or pay a token amount.",
+        "Real customers pay a meaningful price and conversion is at good.",
+        "People ask how to pay more, the price has gone up without losing them, and the value metric grows with use."
+      ],
+      "benchmarks": [
+        "Free to paid within 6 months, good and great (August 2023, 1,000+ products): freemium self serve 3 to 5% and 6 to 8%, free trial 8 to 12% and 15 to 25%."
+      ],
+      "disagreement": "PG lists business model before users as a mistake. Lenny's founders say charge sooner and more. Our reading: don't design the business first, but do ask for money early.",
+      "sources": [
+        "PG-mistakes",
+        "L-b2b-engine",
+        "L-pricing-saas",
+        "L-free-to-paid",
+        "LP-schottenstein",
+        "LP-cohen",
+        "LP-lee"
+      ]
+    },
+    {
+      "target": 2,
+      "weight": 1,
+      "id": "default-alive",
+      "name": "Default alive",
+      "group": "proof",
+      "scorableFrom": "pre-fit",
+      "leads": "pg",
+      "question": "At today's costs and growth, does it reach profit before the cash runs out?",
+      "answeredBy": {
+        "kinds": [
+          "benchmark"
+        ],
+        "tags": [
+          "efficiency",
+          "runway",
+          "costs"
+        ]
+      },
+      "ask": "What does it cost to run a month, what comes in, and how many months of cash are left?",
+      "scale": [
+        "8 months of runway or less with flat growth.",
+        "Default dead, but growing, with a year or more of cash.",
+        "Revenue covers the founders' living costs, or current growth clearly reaches profit.",
+        "Profitable or close, with fast payback, and raising money is a choice."
+      ],
+      "disagreement": "In 2021 and early 2022 investors paid for growth and forgave burn. PG's default alive essays and the market since don't.",
+      "sources": [
+        "PG-aord",
+        "PG-pinch",
+        "PG-ramen",
+        "PG-fr",
+        "L-payback",
+        "LP-lee"
+      ]
+    },
+    {
+      "target": 1,
+      "weight": 0.5,
+      "id": "moat",
+      "name": "Moat",
+      "group": "proof",
+      "scorableFrom": "early-traction",
+      "leads": "lenny",
+      "question": "If it works, what stops someone bigger taking it?",
+      "answeredBy": {
+        "tags": [
+          "moat",
+          "network-effects"
+        ]
+      },
+      "ask": "If this takes off, what gets harder to copy with every user?",
+      "scale": [
+        "Easy to copy and no plan.",
+        "Being first and being fast is the only defence.",
+        "One real source of defence is starting to show.",
+        "It gets harder to copy with every user."
+      ],
+      "disagreement": "PG barely covers this. Treat it as a placeholder.",
+      "sources": [
+        "L-marketplace-idea"
+      ]
+    }
+  ],
+  "failureModes": [
+    {
+      "sign": "Single founder, or doubts about a co-founder ignored at the start",
+      "sources": [
+        "PG-mistakes"
+      ]
+    },
+    {
+      "sign": "No specific user, only a broad group",
+      "sources": [
+        "PG-mistakes"
+      ]
+    },
+    {
+      "sign": "Copying another startup and not solving a specific problem",
+      "sources": [
+        "PG-mistakes"
+      ]
+    },
+    {
+      "sign": "Picking a tiny niche to dodge competition",
+      "sources": [
+        "PG-mistakes"
+      ]
+    },
+    {
+      "sign": "Stubbornness, or a new idea every week",
+      "sources": [
+        "PG-mistakes"
+      ]
+    },
+    {
+      "sign": "Launching too slowly, or launching with no useful core",
+      "sources": [
+        "PG-mistakes",
+        "PG-lessons"
+      ]
+    },
+    {
+      "sign": "Founders who won't go and find users themselves",
+      "sources": [
+        "PG-mistakes",
+        "PG-ds"
+      ]
+    },
+    {
+      "sign": "Hiring too fast, raising too much or too little",
+      "sources": [
+        "PG-aord",
+        "PG-mistakes"
+      ]
+    },
+    {
+      "sign": "Fundraising as the main activity",
+      "sources": [
+        "PG-fr"
+      ]
+    },
+    {
+      "sign": "Brand spend in place of product",
+      "sources": [
+        "PG-start"
+      ]
+    },
+    {
+      "sign": "Side project effort",
+      "sources": [
+        "PG-mistakes"
+      ]
+    },
+    {
+      "sign": "Chasing a growth number before retention holds",
+      "sources": [
+        "L-growth-rate"
+      ]
+    },
+    {
+      "sign": "A vitamin, not a painkiller",
+      "sources": [
+        "L-validate"
+      ]
+    },
+    {
+      "sign": "Fast organic growth that disappears as quickly",
+      "sources": [
+        "L-consumer-5"
+      ]
+    },
+    {
+      "sign": "Activation defined as finishing sign up",
+      "sources": [
+        "L-activation"
+      ]
+    },
+    {
+      "sign": "Charging late, or far too little",
+      "sources": [
+        "L-b2b-engine",
+        "LP-cohen"
+      ]
+    },
+    {
+      "sign": "Raising venture money for an idea with no path to $100M a year",
+      "sources": [
+        "L-venture-scale"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "PG-growth",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Startup = Growth",
+      "person": "Paul Graham",
+      "date": "2012-09",
+      "url": "https://paulgraham.com/growth.html"
+    },
+    {
+      "id": "PG-ds",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Do Things that Don't Scale",
+      "person": "Paul Graham",
+      "date": "2013-07",
+      "url": "https://paulgraham.com/ds.html"
+    },
+    {
+      "id": "PG-startupideas",
+      "by": "pg",
+      "kind": "essay",
+      "title": "How to Get Startup Ideas",
+      "person": "Paul Graham",
+      "date": "2012-11",
+      "url": "https://paulgraham.com/startupideas.html"
+    },
+    {
+      "id": "PG-aord",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Default Alive or Default Dead?",
+      "person": "Paul Graham",
+      "date": "2015-10",
+      "url": "https://paulgraham.com/aord.html"
+    },
+    {
+      "id": "PG-pinch",
+      "by": "pg",
+      "kind": "essay",
+      "title": "The Fatal Pinch",
+      "person": "Paul Graham",
+      "date": "2014-12",
+      "url": "https://paulgraham.com/pinch.html"
+    },
+    {
+      "id": "PG-ramen",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Ramen Profitable",
+      "person": "Paul Graham",
+      "date": "2009-07",
+      "url": "https://paulgraham.com/ramenprofitable.html"
+    },
+    {
+      "id": "PG-swan",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Black Swan Farming",
+      "person": "Paul Graham",
+      "date": "2012-09",
+      "url": "https://paulgraham.com/swan.html"
+    },
+    {
+      "id": "PG-schlep",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Schlep Blindness",
+      "person": "Paul Graham",
+      "date": "2012-01",
+      "url": "https://paulgraham.com/schlep.html"
+    },
+    {
+      "id": "PG-newideas",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Crazy New Ideas",
+      "person": "Paul Graham",
+      "date": "2021-05",
+      "url": "https://paulgraham.com/newideas.html"
+    },
+    {
+      "id": "PG-think",
+      "by": "pg",
+      "kind": "essay",
+      "title": "How to Think for Yourself",
+      "person": "Paul Graham",
+      "date": "2020-11",
+      "url": "https://paulgraham.com/think.html"
+    },
+    {
+      "id": "PG-ambitious",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Frighteningly Ambitious Startup Ideas",
+      "person": "Paul Graham",
+      "date": "2012-03",
+      "url": "https://paulgraham.com/ambitious.html"
+    },
+    {
+      "id": "PG-convince",
+      "by": "pg",
+      "kind": "essay",
+      "title": "How to Convince Investors",
+      "person": "Paul Graham",
+      "date": "2013-08",
+      "url": "https://paulgraham.com/convince.html"
+    },
+    {
+      "id": "PG-road",
+      "by": "pg",
+      "kind": "essay",
+      "title": "The Other Road Ahead",
+      "person": "Paul Graham",
+      "date": "2001-09",
+      "url": "https://paulgraham.com/road.html"
+    },
+    {
+      "id": "PG-founders",
+      "by": "pg",
+      "kind": "essay",
+      "title": "What We Look for in Founders",
+      "person": "Paul Graham",
+      "date": "2010-10",
+      "url": "https://paulgraham.com/founders.html"
+    },
+    {
+      "id": "PG-relres",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Relentlessly Resourceful",
+      "person": "Paul Graham",
+      "date": "2009-03",
+      "url": "https://paulgraham.com/relres.html"
+    },
+    {
+      "id": "PG-determination",
+      "by": "pg",
+      "kind": "essay",
+      "title": "The Anatomy of Determination",
+      "person": "Paul Graham",
+      "date": "2009-09",
+      "url": "https://paulgraham.com/determination.html"
+    },
+    {
+      "id": "PG-really",
+      "by": "pg",
+      "kind": "essay",
+      "title": "What Startups Are Really Like",
+      "person": "Paul Graham",
+      "date": "2009-10",
+      "url": "https://paulgraham.com/really.html"
+    },
+    {
+      "id": "PG-mean",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Mean People Fail",
+      "person": "Paul Graham",
+      "date": "2014-11",
+      "url": "https://paulgraham.com/mean.html"
+    },
+    {
+      "id": "PG-lessons",
+      "by": "pg",
+      "kind": "essay",
+      "title": "The Hardest Lessons for Startups to Learn",
+      "person": "Paul Graham",
+      "date": "2006-04",
+      "url": "https://paulgraham.com/startuplessons.html"
+    },
+    {
+      "id": "PG-mistakes",
+      "by": "pg",
+      "kind": "essay",
+      "title": "The 18 Mistakes That Kill Startups",
+      "person": "Paul Graham",
+      "date": "2006-10",
+      "url": "https://paulgraham.com/startupmistakes.html"
+    },
+    {
+      "id": "PG-start",
+      "by": "pg",
+      "kind": "essay",
+      "title": "How to Start a Startup",
+      "person": "Paul Graham",
+      "date": "2005-03",
+      "url": "https://paulgraham.com/start.html"
+    },
+    {
+      "id": "PG-fr",
+      "by": "pg",
+      "kind": "essay",
+      "title": "How to Raise Money",
+      "person": "Paul Graham",
+      "date": "2013-09",
+      "url": "https://paulgraham.com/fr.html"
+    },
+    {
+      "id": "PG-before",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Before the Startup",
+      "person": "Paul Graham",
+      "date": "2014-10",
+      "url": "https://paulgraham.com/before.html"
+    },
+    {
+      "id": "PG-organic",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Organic Startup Ideas",
+      "person": "Paul Graham",
+      "date": "2010-04",
+      "url": "https://paulgraham.com/organic.html"
+    },
+    {
+      "id": "PG-users",
+      "by": "pg",
+      "kind": "essay",
+      "title": "What I've Learned from Users",
+      "person": "Paul Graham",
+      "date": "2022-09",
+      "url": "https://paulgraham.com/users.html"
+    },
+    {
+      "id": "PG-earnest",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Earnestness",
+      "person": "Paul Graham",
+      "date": "2020-12",
+      "url": "https://paulgraham.com/earnest.html"
+    },
+    {
+      "id": "PG-ace",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Billionaires Build",
+      "person": "Paul Graham",
+      "date": "2020-12",
+      "url": "https://paulgraham.com/ace.html"
+    },
+    {
+      "id": "PG-13",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Startups in 13 Sentences",
+      "person": "Paul Graham",
+      "date": "2009-02",
+      "url": "https://paulgraham.com/13sentences.html"
+    },
+    {
+      "id": "PG-altair",
+      "by": "pg",
+      "kind": "essay",
+      "title": "What Microsoft Is this the Altair Basic of?",
+      "person": "Paul Graham",
+      "date": "2015-02",
+      "url": "https://paulgraham.com/altair.html"
+    },
+    {
+      "id": "PG-superlinear",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Superlinear Returns",
+      "person": "Paul Graham",
+      "date": "2023",
+      "url": "https://paulgraham.com/superlinear.html"
+    },
+    {
+      "id": "PG-googles",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Why There Aren't More Googles",
+      "person": "Paul Graham",
+      "date": "2008",
+      "url": "https://paulgraham.com/googles.html"
+    },
+    {
+      "id": "PG-invtrend",
+      "by": "pg",
+      "kind": "essay",
+      "title": "Startup Investing Trends",
+      "person": "Paul Graham",
+      "date": "2013",
+      "url": "https://paulgraham.com/invtrend.html"
+    },
+    {
+      "id": "PG-re",
+      "by": "pg",
+      "kind": "essay",
+      "title": "The Refragmentation",
+      "person": "Paul Graham",
+      "date": "2016",
+      "url": "https://paulgraham.com/re.html"
+    },
+    {
+      "id": "L-growth-rate",
+      "by": "lenny",
+      "kind": "post",
+      "title": "What is a good growth rate",
+      "person": "Lenny Rachitsky, with about two dozen investors including Kimberly Tan, Sandhya Hegde, Leo Polovets, Mike Vernal, John Luttig and Ellen Chisa",
+      "date": "2022-04-26",
+      "url": "https://www.lennysnewsletter.com/p/what-is-a-good-growth-rate",
+      "supports": "Time to $1M ARR, monthly and yearly growth bars, consumer engagement bars, growth before retention is a trap, a weak launch hurts"
+    },
+    {
+      "id": "L-churn",
+      "by": "lenny",
+      "kind": "post",
+      "title": "What is good monthly churn",
+      "person": "Lenny Rachitsky, with Patrick Campbell of ProfitWell and growth advisors",
+      "date": "2022-02-08",
+      "url": "https://www.lennysnewsletter.com/p/what-is-good-monthly-churn",
+      "supports": "Monthly churn, good and great by type. Early churn is onboarding or the wrong customers. When higher churn is fine"
+    },
+    {
+      "id": "L-retention",
+      "by": "lenny",
+      "kind": "post",
+      "title": "What is good retention?",
+      "person": "Lenny Rachitsky, with Casey Winters and 20 growth practitioners",
+      "date": "2020-06-09",
+      "url": "https://www.lennysnewsletter.com/p/what-is-good-retention",
+      "supports": "6 month user retention and 12 month net revenue retention, good and great by type"
+    },
+    {
+      "id": "L-activation",
+      "by": "lenny",
+      "kind": "post",
+      "title": "What is a good activation rate",
+      "person": "Lenny Rachitsky, with Yuriy Timen",
+      "date": "2022-10-25",
+      "url": "https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate",
+      "supports": "Activation medians from 500+ products. Activated users should retain 2x better"
+    },
+    {
+      "id": "L-activation-metric",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How to determine your activation metric",
+      "person": "Lenny Rachitsky",
+      "date": "2022-11-08",
+      "url": "https://www.lennysnewsletter.com/p/how-to-determine-your-activation-metric",
+      "supports": "How to choose the activation milestone"
+    },
+    {
+      "id": "L-free-to-paid",
+      "by": "lenny",
+      "kind": "post",
+      "title": "What is good free-to-paid conversion",
+      "person": "Lenny Rachitsky, with Kyle Poyar of OpenView and Pendo",
+      "date": "2023-08-01",
+      "url": "https://www.lennysnewsletter.com/p/what-is-good-free-to-paid-conversion",
+      "supports": "Free to paid bars from 1,000+ products"
+    },
+    {
+      "id": "L-payback",
+      "by": "lenny",
+      "kind": "post",
+      "title": "What is a good payback period?",
+      "person": "Lenny Rachitsky, with Brian Rothenberg, Casey Winters and Elena Verna",
+      "date": "2021-12-14",
+      "url": "https://www.lennysnewsletter.com/p/what-is-a-good-payback-period",
+      "supports": "Payback bars by type. Use gross profit. Don't lean on long paybacks early"
+    },
+    {
+      "id": "L-b2b-pmf",
+      "by": "lenny",
+      "kind": "post",
+      "title": "A guide for finding product-market fit in B2B",
+      "person": "Lenny Rachitsky, with 20+ founders including Dylan Field and Drew Houston",
+      "date": "2023-09-12",
+      "url": "https://www.lennysnewsletter.com/p/a-guide-for-finding-product-market-fit-in-b2b",
+      "supports": "The five rung ladder, 2 years median to fit, alpha in 1 to 3 months, what pull looks like"
+    },
+    {
+      "id": "L-b2b-engine",
+      "by": "lenny",
+      "kind": "post",
+      "title": "Scaling your B2B growth engine",
+      "person": "Lenny Rachitsky, with top B2B founders",
+      "date": "2023-10-24",
+      "url": "https://www.lennysnewsletter.com/p/scaling-your-b2b-growth-engine",
+      "supports": "Time to $1M ARR, word of mouth as the top channel, four pricing lessons"
+    },
+    {
+      "id": "L-b2b-ideas",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How the most successful B2B startups came up with their original idea",
+      "person": "Lenny Rachitsky",
+      "date": "2023-08-08",
+      "url": "https://www.lennysnewsletter.com/p/how-the-most-successful-b2b-startups-came-up-with-their-original-idea",
+      "supports": "Two ingredients: an important problem and an underserved market"
+    },
+    {
+      "id": "L-b2b-first-ten",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How today's fastest growing B2B businesses found their first ten customers",
+      "person": "Lenny Rachitsky",
+      "date": "2020-07-07",
+      "url": "https://www.lennysnewsletter.com/p/how-todays-fastest-growing-b2b-businesses-found-their-first-ten-customers",
+      "supports": "Three ways to find the first ten customers"
+    },
+    {
+      "id": "L-first-1000",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How the biggest consumer apps got their first 1,000 users",
+      "person": "Lenny Rachitsky",
+      "date": "2020-05-12",
+      "url": "https://www.lennysnewsletter.com/p/how-the-biggest-consumer-apps-got-their-first-1000-users",
+      "supports": "Seven kickstart strategies, most companies used one"
+    },
+    {
+      "id": "L-consumer-2",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How to kickstart and scale a consumer business, Step 2: Identify your super-specific who",
+      "person": "Lenny Rachitsky",
+      "date": "2022-07-12",
+      "url": "https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-consumer-business-step-2-identify-your-super-specif",
+      "supports": "Name three real people who'd be exceptionally excited. Narrow first"
+    },
+    {
+      "id": "L-consumer-3",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How to kickstart and scale a consumer business, Step 3: Craft your pitch",
+      "person": "Lenny Rachitsky",
+      "date": "2022-07-19",
+      "url": "https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-consumer-business-step-3-craft-your-pitch",
+      "supports": "The hook that gets that group's attention"
+    },
+    {
+      "id": "L-consumer-4",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How to kickstart and scale a consumer business, Step 4: Find your early adopters by doing things that don't scale",
+      "person": "Lenny Rachitsky",
+      "date": "2022-07-26",
+      "url": "https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-consumer-business-step-4-find-your-early-adopters-b",
+      "supports": "Early adopter tactics, each with who it suits"
+    },
+    {
+      "id": "L-consumer-5",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How to kickstart and scale a consumer business, Step 5: RETAIN",
+      "person": "Lenny Rachitsky",
+      "date": "2022-08-09",
+      "url": "https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-consumer-business-step-5-retain-iterate-until-enoug",
+      "supports": "Four signs of fit in order of trust. The 40% test. A gut reaction at the idea stage. Organic growth can vanish"
+    },
+    {
+      "id": "L-consumer-6",
+      "by": "lenny",
+      "kind": "post",
+      "title": "Kickstarting and scaling a consumer business, Step 6: SCALE",
+      "person": "Lenny Rachitsky",
+      "date": "2022-08-16",
+      "url": "https://www.lennysnewsletter.com/p/kickstarting-and-scaling-a-consumer-business-step-6-scale-build-your-growth-engi",
+      "supports": "The long term growth engines, most companies run on one"
+    },
+    {
+      "id": "L-racecar",
+      "by": "lenny",
+      "kind": "post",
+      "title": "The Racecar Growth Framework, expanded and illustrated",
+      "person": "Lenny Rachitsky, with Dan Hockenmaier",
+      "date": "2022-10-11",
+      "url": "https://www.lennysnewsletter.com/p/the-racecar-growth-framework-expanded-and-illustrated",
+      "supports": "Engine, kickstarts, turbo boosts, lubricants, fuel. Advice by stage"
+    },
+    {
+      "id": "L-marketplace-idea",
+      "by": "lenny",
+      "kind": "post",
+      "title": "Evaluating a (marketplace) business idea",
+      "person": "Lenny Rachitsky",
+      "date": "2020-06-23",
+      "url": "https://www.lennysnewsletter.com/p/evaluating-a-marketplace-business-idea",
+      "supports": "Seven tests of any idea. What counts as why now. Moat types. Earned secrets. Distribution"
+    },
+    {
+      "id": "L-venture-scale",
+      "by": "lenny",
+      "kind": "post",
+      "title": "Your startup idea probably isn't venture-scale",
+      "person": "Lenny Rachitsky, with Hunter Walk",
+      "date": "2023-05-16",
+      "url": "https://www.lennysnewsletter.com/p/your-startup-idea-probably-isnt-venture-scale",
+      "supports": "$100M a year and $1B in 10 years, usually a $5B market. Most ideas aren't, and that's fine"
+    },
+    {
+      "id": "L-validate",
+      "by": "lenny",
+      "kind": "post",
+      "title": "How to validate your startup idea",
+      "person": "Lenny Rachitsky",
+      "date": "2022-05-10",
+      "url": "https://www.lennysnewsletter.com/p/how-to-validate-your-startup-idea",
+      "supports": "Ask about past behaviour. Painkiller, not vitamin. If you have to ask, you don't have fit"
+    },
+    {
+      "id": "L-pricing-saas",
+      "by": "lenny",
+      "kind": "post",
+      "title": "Pricing your SaaS product",
+      "person": "Lenny Rachitsky, with Patrick Campbell",
+      "date": "2020-10-27",
+      "url": "https://www.lennysnewsletter.com/p/pricing-your-saas-product",
+      "supports": "Price range, value metric and customer matter more than the exact price"
+    },
+    {
+      "id": "L-positioning",
+      "by": "lenny",
+      "kind": "post",
+      "title": "Positioning",
+      "person": "April Dunford, guest post",
+      "date": "2021-01-26",
+      "url": "https://www.lennysnewsletter.com/p/positioning",
+      "supports": "What positioning is and isn't. The five parts. Signs it's weak"
+    },
+    {
+      "id": "L-positioning-b2b",
+      "by": "lenny",
+      "kind": "post",
+      "title": "A guide to advanced B2B positioning",
+      "person": "April Dunford",
+      "date": "2026-03-10",
+      "url": "https://www.lennysnewsletter.com/p/a-guide-to-advanced-b2b-positioning",
+      "supports": "About 40% of B2B deals lost to no decision. Why teams get stuck"
+    },
+    {
+      "id": "L-dunford-summary",
+      "by": "lenny",
+      "kind": "post",
+      "title": "Summary: April Dunford on product positioning",
+      "person": "Lenny Rachitsky, summarising April Dunford",
+      "date": "2024-08-13",
+      "url": "https://www.lennysnewsletter.com/p/summary-april-dunford-on-product-positioning-segmentation-and-optimizing-your-sa",
+      "supports": "Written summary of the podcast episode"
+    },
+    {
+      "id": "LP-maples",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Mike Maples Jr. of Floodgate",
+      "person": "Mike Maples Jr. of Floodgate",
+      "date": "2024-07-07",
+      "url": "https://www.youtube.com/watch?v=h9o6gPQA6LA",
+      "supports": "Inflection and insight. Non consensus and right. Working back from a different future. Why Floodgate passed on Airbnb"
+    },
+    {
+      "id": "LP-ellis",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Sean Ellis",
+      "person": "Sean Ellis",
+      "date": "2024-09-05",
+      "url": "https://www.youtube.com/watch?v=VjJ6xcv7e8s",
+      "supports": "The 40% test, and what to ask the fans when it's low. One company went from 7% to 40% in two weeks"
+    },
+    {
+      "id": "LP-cohen",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Jason Cohen of WP Engine",
+      "person": "Jason Cohen of WP Engine",
+      "date": "2026-01-25",
+      "url": "https://www.youtube.com/watch?v=8xLquwfx6p0",
+      "supports": "Questions to ask in order when growth stalls. 2% monthly churn is good for SMB. Prices are usually too low"
+    },
+    {
+      "id": "LP-lee",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Grant Lee of Gamma",
+      "person": "Grant Lee of Gamma",
+      "date": "2025-11-13",
+      "url": "https://www.youtube.com/watch?v=3H0ngGU5pbM",
+      "supports": "$100M ARR in about two years with about 30 people. Charging a month after launch. An idea investors mocked"
+    },
+    {
+      "id": "LP-crowley",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Maggie Crowley",
+      "person": "Maggie Crowley",
+      "date": "2023-11-05",
+      "url": "https://www.youtube.com/watch?v=4LjddcccYIo",
+      "supports": "Lenny's aside that why now hasn't predicted much in his research"
+    },
+    {
+      "id": "LP-rabois",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Keith Rabois",
+      "person": "Keith Rabois",
+      "date": "2026-04-12",
+      "supports": "Contrarian has to become consensus. Won't interview consumer users"
+    },
+    {
+      "id": "LP-droege",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Jason Droege",
+      "person": "Jason Droege",
+      "date": "2025-10-09",
+      "url": "https://www.youtube.com/watch?v=W99jdYZOlN0",
+      "supports": "Why am I the one who has this insight?"
+    },
+    {
+      "id": "LP-schottenstein",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Julia Schottenstein of dbt Labs",
+      "person": "Julia Schottenstein of dbt Labs",
+      "date": "2023-07-13",
+      "url": "https://www.youtube.com/watch?v=y9hmrMBRPDI",
+      "supports": "Have the willingness to pay conversation before building"
+    },
+    {
+      "id": "LP-isford",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Lauryn Isford of Airtable",
+      "person": "Lauryn Isford of Airtable",
+      "date": "2023-02-12",
+      "url": "https://www.youtube.com/watch?v=dLku0AiGPVA",
+      "supports": "A low activation rate can mean the milestone is meaningful"
+    },
+    {
+      "id": "LP-timen",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Yuriy Timen",
+      "person": "Yuriy Timen",
+      "date": "2022-09-01",
+      "supports": "One channel early is right, one channel at $50M+ is a risk"
+    },
+    {
+      "id": "LP-kuran",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Meltem Kuran Berkowitz",
+      "person": "Meltem Kuran Berkowitz",
+      "date": "2023-08-27",
+      "url": "https://www.youtube.com/watch?v=C1_sM0_ds2c",
+      "supports": "Borrowing an existing community to find first users"
+    },
+    {
+      "id": "LP-hockenmaier",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with Dan Hockenmaier",
+      "person": "Dan Hockenmaier",
+      "date": "2022-10-09",
+      "url": "https://www.youtube.com/watch?v=AlTQ6O2qooI",
+      "supports": "The Racecar framework, in conversation"
+    },
+    {
+      "id": "LP-dunford",
+      "by": "lenny",
+      "kind": "podcast",
+      "title": "Lenny's interview with April Dunford",
+      "person": "April Dunford",
+      "date": "2022-06-09",
+      "url": "https://www.youtube.com/watch?v=hdjlCLb9Hl8",
+      "supports": "Positioning, starting from competitive alternatives"
     }
   ]
 }
