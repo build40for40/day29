@@ -72,14 +72,16 @@ For each candidate, write the chain from first customer to a very large outcome 
 
 ## Step 5: North Star, then tagline
 
-This is the BBH bit. For each survivor:
+This is the BBH bit. Planning's job is short: **simplify the problem and inspire the solution.** The strategic line does that, and everything public is an expression of it. For each survivor:
 
-1. **The North Star brief:** ten words or fewer, the strategic truth the whole company rallies around. Not a description of the product: the belief or the enemy or the change in the world.
-2. **The tagline:** what it becomes in public. Short, ownable, sayable out loud.
+1. **The North Star brief (the strategic line):** ten words or fewer, the strategic truth the whole company rallies around. Not a description of the product: the belief or the enemy or the change in the world. It doesn't need to be clever enough for a poster, and usually shouldn't be. It's the brand's version of founder-market fit: a line only this team can truly stand behind.
+2. **The tagline:** one public expression of it. Short, ownable, sayable out loud. A great tagline can outlive everyone's memory of the line behind it, which is exactly when brands drift.
 
 Learn from the cases: how each North Star compressed a big truth, and how the tagline turned it outward. Study the move, never copy a brand's line. Write three options for each, run them through the six tests at the end of `references/one-liners.md` (one read, picturable, ownable, something to quit, a mechanism inside, and for analogies what transfers), and pick one, saying why in a line.
 
 Then write the North Star as a **filter question** the team can ask of any idea, such as "could the incumbent have done this?". If the question doesn't kill anything, the North Star isn't sharp enough.
+
+Finally, the **expression check:** write three expressions of the North Star beyond the tagline (a headline, a poster line, a product moment) and test each against the North Star, not the tagline. A clever expression can be true to the slogan and false to the brand, like a brand built on welcoming everyone making fun of the people at the back. If an expression only works by bending the North Star, cut it.
 
 ## Step 6: Score and rank
 
