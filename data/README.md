@@ -7,10 +7,13 @@ Use the fake fixtures in `packages/evidence/fixtures/` for tests and demos.
 What the code and the `pitch-brain` skill look for here:
 
 - `pack.json`: the evidence pack the collectors build, in the shape of `packages/evidence`. `pnpm collect` writes it.
+- `chat-pack.json`: the same pack plus everything said in the last `pnpm chat`, written after every answer. The pitch brain reads this first.
+- `evidence/*.md`: notes in any shape (retros, customer emails, transcripts). The pitch brain reads them all, and `/file` reads one into the chat.
+- `built.md`: optional. One line per thing the team has shipped: what it was, who it was for, what happened.
 - `chats/<idea>.json`: one saved conversation per idea, written by `pnpm chat --idea <name>`.
 - `founders/<first-name>.md`: one profile per founder, in the shape of `.claude/skills/pitch-brain/references/founder-profile.md`.
-- `north-stars.md`: the private North Star briefs dataset, in the shape of `.claude/skills/pitch-brain/references/north-stars.md`.
-- `ideas/<YYYY-MM-DD>.md`: the pitch brain's ranked idea cards.
+- `north-stars.md`: optional. A private North Star briefs dataset, in the shape of `.claude/skills/pitch-brain/references/north-stars.md`.
+- `ideas/<YYYY-MM-DD-HHMM>.md`: the pitch brain's ranked idea cards.
 
 None of these are shared through git. Pass them between the team some other way (the private `kit` repo or a shared drive).
 

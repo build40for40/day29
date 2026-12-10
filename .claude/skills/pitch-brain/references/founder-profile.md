@@ -27,8 +27,8 @@ One file per founder at `data/founders/<first-name>.md`. It's gitignored: backgr
 ## Network
 - <kinds of people who pick up the phone: no names or contact details needed>
 
-## From 40 for 40
-- <days they led, what they built, what they learned>
+## From this company
+- <what they led and built here, and what they learned>
 ```
 
 ## Interview, when a profile is missing or thin
@@ -41,4 +41,4 @@ One question at a time, short, and offer examples when they stall. Write the ans
 4. What data or access could you get that a big company couldn't?
 5. What problem has annoyed you so many times you'd love to kill it?
 6. What would you happily work on for the next ten years?
-7. Across the 40 days, which build felt most alive, and why?
+7. Of everything you've built here, which felt most alive, and why?
