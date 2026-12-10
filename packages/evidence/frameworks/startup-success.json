@@ -1,6 +1,6 @@
 {
   "name": "Startup success",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "owner": "Samira (card 561 on the day29 board). Built from Paul Graham's essays and Lenny's archive: his method as well as his numbers. The 0 to 3 scales are ours, not the sources'. The source index matches Superthread page 225.",
   "status": "draft",
   "dimensions": [
@@ -492,6 +492,224 @@
       "sources": [
         "L-marketplace-idea"
       ]
+    }
+  ],
+  "followUps": [
+    {
+      "id": "broad-group",
+      "dimension": "pull",
+      "when": "They name a broad group as the customer, like small businesses, founders or everyone.",
+      "ask": "Ask for three real people by name.",
+      "sources": [
+        "L-consumer-2"
+      ]
+    },
+    {
+      "id": "polite-interest",
+      "dimension": "pull",
+      "when": "People are interested or kind about it, but nobody uses it again.",
+      "ask": "Ask who was disappointed when it broke or went away, then narrow to those people.",
+      "sources": [
+        "LP-ellis"
+      ]
+    },
+    {
+      "id": "fans-exist",
+      "dimension": "pull",
+      "when": "A few people clearly love it.",
+      "ask": "Ask who those people are, what they used before, and what they say the main benefit is, in their words. The answer becomes the pitch.",
+      "sources": [
+        "LP-ellis"
+      ]
+    },
+    {
+      "id": "would-not-did",
+      "dimension": "pull",
+      "when": "They report what people say they would do, or would pay.",
+      "ask": "Ask what those people have already done: how have they tried to solve this before?",
+      "sources": [
+        "L-validate"
+      ]
+    },
+    {
+      "id": "built-for-self",
+      "dimension": "founder-fit",
+      "when": "They built it for themselves.",
+      "ask": "Ask who else has this problem right now, badly enough to use a rough version from strangers.",
+      "sources": [
+        "PG-organic",
+        "PG-startupideas"
+      ]
+    },
+    {
+      "id": "insight-claimed",
+      "dimension": "founder-fit",
+      "when": "They claim to see something others have missed.",
+      "ask": "Ask why they are the ones who have this insight, and what they learned the hard way.",
+      "sources": [
+        "LP-droege",
+        "L-marketplace-idea"
+      ]
+    },
+    {
+      "id": "everyone-likes-it",
+      "dimension": "contrarian-belief",
+      "when": "Everyone they tell likes the idea, or they can't name anyone who dislikes it.",
+      "ask": "Ask who thinks it's a bad idea and what those people say. Most people cold and a few in love is the better sign.",
+      "sources": [
+        "PG-swan",
+        "LP-maples"
+      ]
+    },
+    {
+      "id": "belief-no-users",
+      "dimension": "pull",
+      "when": "A strong belief and nobody using it yet.",
+      "ask": "Stay on the belief until it's clear, then ask who they could put it in front of this week.",
+      "sources": [
+        "PG-ds"
+      ]
+    },
+    {
+      "id": "slow-trend",
+      "dimension": "why-now",
+      "when": "Their reason for now is a slow trend, like things getting cheaper or AI getting better.",
+      "ask": "Ask for one dated turning point this could not work without.",
+      "sources": [
+        "LP-maples",
+        "PG-convince"
+      ]
+    },
+    {
+      "id": "growth-no-retention",
+      "dimension": "retention",
+      "when": "They give good growth and no figure for people coming back.",
+      "ask": "Go to people coming back before anything else: of those who joined in the first month, how many still use it?",
+      "sources": [
+        "L-growth-rate"
+      ]
+    },
+    {
+      "id": "low-retention",
+      "dimension": "retention",
+      "when": "People come back less than the bar for their type, or they say most drop off.",
+      "ask": "Ask whether they lose people in the first week, or whether the wrong people are signing up.",
+      "sources": [
+        "L-churn"
+      ]
+    },
+    {
+      "id": "number-without-base",
+      "dimension": "growth",
+      "when": "A percentage with no base, like 40% growth.",
+      "ask": "Ask from what number to what number, over how long.",
+      "sources": [
+        "L-growth-rate"
+      ]
+    },
+    {
+      "id": "number-above-bar",
+      "dimension": "retention",
+      "when": "A number far above the benchmark for their type.",
+      "ask": "Check how they define it before celebrating: opened it, or did the main thing?",
+      "sources": [
+        "L-activation",
+        "L-activation-metric"
+      ]
+    },
+    {
+      "id": "growth-stalled",
+      "dimension": "growth",
+      "when": "Growth has stalled or gone flat.",
+      "ask": "Take Jason Cohen's questions in his order, one a turn: are too many people leaving, is the price right, then the positioning, then whether the channel is used up.",
+      "sources": [
+        "LP-cohen"
+      ]
+    },
+    {
+      "id": "never-asked-to-pay",
+      "dimension": "pricing",
+      "when": "Nobody has been asked for money.",
+      "ask": "Ask what happened the last time money came up.",
+      "sources": [
+        "LP-schottenstein",
+        "L-b2b-engine"
+      ]
+    },
+    {
+      "id": "people-pay",
+      "dimension": "pricing",
+      "when": "People have paid.",
+      "ask": "Ask what exactly they paid for and whether anyone has paid twice or asked to pay more.",
+      "sources": [
+        "L-pricing-saas",
+        "LP-lee"
+      ]
+    },
+    {
+      "id": "no-competitors",
+      "dimension": "pull",
+      "when": "They say they have no competitors.",
+      "ask": "Ask what people do today instead. Doing nothing counts.",
+      "sources": [
+        "L-positioning-b2b"
+      ]
+    },
+    {
+      "id": "cant-say-how-found",
+      "dimension": "distribution",
+      "when": "They can't say how users find them, or say it will spread on its own.",
+      "ask": "Ask how the last five users found them. If they still can't say, offer Lenny's short list of ways first users are found and ask which is closest.",
+      "sources": [
+        "L-first-1000",
+        "L-b2b-first-ten"
+      ]
+    },
+    {
+      "id": "found-by-hand",
+      "dimension": "distribution",
+      "when": "They find users by hand, one at a time.",
+      "ask": "That's the right start. Ask which single engine they think carries it later: paid, search, sales or word of mouth.",
+      "sources": [
+        "PG-ds",
+        "L-consumer-6"
+      ]
+    },
+    {
+      "id": "short-runway-flat",
+      "dimension": "default-alive",
+      "when": "Under a year of money and flat or slow growth.",
+      "ask": "Go straight to it: on today's costs and growth, do they reach profit before the money runs out?",
+      "sources": [
+        "PG-aord",
+        "PG-pinch"
+      ]
+    },
+    {
+      "id": "near-death",
+      "dimension": "team",
+      "when": "They describe a setback or a time it nearly died.",
+      "ask": "Ask what they did next and whether everyone stayed.",
+      "sources": [
+        "PG-founders",
+        "PG-relres"
+      ]
+    },
+    {
+      "id": "founders-differ",
+      "dimension": "pull",
+      "when": "Two answers describe the product differently, or it changes between answers.",
+      "ask": "Read both back and ask which is right. Note it as a sign the positioning is loose.",
+      "sources": [
+        "L-positioning"
+      ]
+    },
+    {
+      "id": "no-number",
+      "dimension": "retention",
+      "when": "They don't have the metric asked for.",
+      "ask": "Swap the metric for a story: think of the last ten people who tried it, how many used it again the week after? Accept a range.",
+      "sources": []
     }
   ],
   "failureModes": [
