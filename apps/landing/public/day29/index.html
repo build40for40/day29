@@ -8,26 +8,29 @@
     <style>
       :root {
         color-scheme: light dark;
-        --paper: #fbf7ef;
-        --card: #fffdf8;
-        --ink: #1c1a17;
-        --soft: #6b645a;
-        --line: #e4dccd;
-        --pop: #c8421c;
+        --paper: #f5f4f1;
+        --card: #fff;
+        --ink: #111;
+        --soft: #5f5f5b;
+        --line: #e2e0db;
+        --pop: #c2410c;
+        --fill: #ea580c;
         --on-pop: #fff;
-        --warn-bg: #fdecd9;
-        --warn-ink: #6a2a0c;
+        --warn-bg: #fff3ea;
+        --warn-ink: #7a2e0a;
+        --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --paper: #171512;
-          --card: #1f1c18;
-          --ink: #f4eee2;
-          --soft: #a59c8e;
-          --line: #332f28;
-          --pop: #ff7a52;
-          --on-pop: #1c1a17;
-          --warn-bg: #3a2416;
+          --paper: #121211;
+          --card: #1b1b19;
+          --ink: #f3f2ee;
+          --soft: #a3a29c;
+          --line: #302f2c;
+          --pop: #ff8a4c;
+          --fill: #ff8a4c;
+          --on-pop: #111;
+          --warn-bg: #33200f;
           --warn-ink: #ffd9c2;
         }
       }
@@ -317,6 +320,43 @@
       nav a:hover { border-color: var(--ink); }
       footer { margin-top: 32px; color: var(--soft); font-size: 0.85rem; }
       footer a { color: inherit; }
+
+      /* Brand: a plain form on paper. Mono capitals for labels, heavy tight headings, white cards with hairlines, one orange. */
+      body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 16px; }
+      h1, h2, .tagline { font-family: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+      header.top { padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+      header.top p:last-child { margin-bottom: 0; }
+      .day, .lab, .group-head h3, .sources .label, .idea dt, .small, .chip, .total, .btn.quiet, .btn.mini, .counter, .idea-top, .pitch details > summary, footer {
+        font-family: var(--mono); letter-spacing: 0.04em;
+      }
+      .day, .lab, .group-head h3, .sources .label, .idea dt, .chip, .idea-top { text-transform: uppercase; font-weight: 500; }
+      .small, footer { font-size: 0.74rem; letter-spacing: 0.02em; }
+      .day { border: 0; padding: 0; margin-bottom: 10px; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--pop); }
+      .btn { border-radius: 14px; background: var(--card); }
+      .btn.primary, .btn[aria-pressed="true"] { background: var(--fill); border-color: var(--fill); color: var(--on-pop); font-weight: 700; }
+      .btn.quiet, .btn.mini { font-size: 0.74rem; border-radius: 999px; }
+      .panel, .idea { border-radius: 18px; }
+      .panel-toggle { border-radius: 18px; }
+      .composer textarea, .rank-form textarea { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+      .composer { padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+      .msg.user { background: var(--card); border: 1px solid var(--line); border-radius: 18px 18px 4px 18px; }
+      .msg.bot { border-left-color: var(--fill); }
+      .pips i.on { background: var(--fill); border-color: var(--fill); }
+      .chip { background: transparent; border: 1px solid var(--line); font-size: 0.68rem; }
+      .total { font-size: 0.74rem; background: var(--card); }
+      .notice, .needs, .hint { border-radius: 14px; }
+      .needs { border: 1px solid color-mix(in srgb, var(--fill) 35%, transparent); }
+      .pitch { margin-top: 32px; padding: 20px 16px 16px; border: 2px solid var(--fill); border-radius: 18px; background: var(--card); }
+      .pitch::before { content: "Your pitch \00B7 three steps \00B7 no sign-up"; display: block; margin-bottom: 10px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pop); }
+      .pitch .idea { background: var(--paper); }
+      .step { padding-top: 20px; border-top: 1px solid var(--line); }
+      .num { width: auto; height: auto; border-radius: 0; background: none; color: var(--pop); font-family: var(--mono); font-size: 0.8rem; font-weight: 500; }
+      .num::before { content: "0"; }
+      .app { counter-reset: q; }
+      .qa { padding-top: 14px; border-top: 1px solid var(--line); }
+      .qa .q { counter-increment: q; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+      .qa .q::before { content: counter(q, decimal-leading-zero); margin-right: 8px; font-family: var(--mono); font-size: 0.74rem; font-weight: 500; color: var(--pop); }
+      @media (min-width: 600px) { .pitch { padding: 24px 24px 20px; } }
 
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
