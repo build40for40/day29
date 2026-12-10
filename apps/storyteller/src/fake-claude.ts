@@ -38,7 +38,7 @@ export function fakeClaude(turns: unknown[] = []): FakeClaude {
 export const FAKE_TURNS = [
   {
     reply:
-      "[fake] Thanks. Before any numbers, Lenny's rule is to know the business type and stage first [L-retention]. Paul Graham would start somewhere else: who wants this so badly they'd use a rough version from people they've never heard of [pg-startupideas]? Name three real people.",
+      "[fake] Thanks. Before any numbers, Lenny's rule is to know the business type and stage first [L-retention]. Paul Graham would start somewhere else: who wants this so badly they'd use a rough version from people they've never heard of [PG-startupideas]? Name three real people.",
     subject: "Teapot Labs (fake)",
     businessType: "consumer hardware",
     stage: "pre-fit",

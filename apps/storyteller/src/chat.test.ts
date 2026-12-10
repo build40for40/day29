@@ -10,10 +10,10 @@ const MODEL = "claude-sonnet-5-5";
 
 describe("cite", () => {
   it("numbers sources from the index and drops ones it doesn't know", () => {
-    const cited = cite(framework, "Grow 5 to 7% a week [pg-growth]. Retention first [L-retention], again [pg-growth]. Trust me [pg-madeup].");
+    const cited = cite(framework, "Grow 5 to 7% a week [PG-growth]. Retention first [L-retention], again [PG-growth]. Trust me [PG-madeup].");
     expect(cited.text).toBe("Grow 5 to 7% a week [1]. Retention first [2], again [1]. Trust me.");
-    expect(cited.sources.map((source) => source.id)).toEqual(["pg-growth", "L-retention"]);
-    expect(cited.unknown).toEqual(["pg-madeup"]);
+    expect(cited.sources.map((source) => source.id)).toEqual(["PG-growth", "L-retention"]);
+    expect(cited.unknown).toEqual(["PG-madeup"]);
   });
 });
 
@@ -35,7 +35,7 @@ describe("takeTurn", () => {
     const first = await takeTurn(client, MODEL, framework, newChat(), "We make a smart teapot.");
     expect(first.state.subject).toBe("Teapot Labs (fake)");
     expect(first.state.stage).toBe("pre-fit");
-    expect(first.cited.sources.map((source) => source.id)).toEqual(["L-retention", "pg-startupideas"]);
+    expect(first.cited.sources.map((source) => source.id)).toEqual(["L-retention", "PG-startupideas"]);
     expect(fake.requests[0]?.messages.at(-1).content).toContain('"stage":null');
 
     const second = await takeTurn(client, MODEL, framework, first.state, "Ada, Grace and Alan would miss it.");

@@ -25,6 +25,8 @@ export const Source = z.object({
   /** A year, or an ISO date. Benchmarks are read against the market of their time. */
   date: z.string().optional(),
   url: z.url().optional(),
+  /** The point it supports, paraphrased. */
+  supports: z.string().optional(),
 });
 export type Source = z.infer<typeof Source>;
 
