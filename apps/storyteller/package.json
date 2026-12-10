@@ -1,0 +1,17 @@
+{
+  "name": "storyteller",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Reads an evidence pack and asks Claude to tell the story as a pitch.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "story": "node src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@day29/evidence": "workspace:*"
+  }
+}
