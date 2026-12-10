@@ -105,3 +105,15 @@ describe("ideas inside a project", () => {
     expect(compareIdeas(framework, [hunch, state, proven]).map((row) => row.subject)).toEqual(["Proven (fake)", "Hunch (fake)", "Kettle (fake)"]);
   });
 });
+
+describe("the application", () => {
+  it("lays the draft out as YC's questions, in the form's order", async () => {
+    const { application, YC_QUESTIONS } = await import("./chat.ts");
+    const blank = { answer: " We don't know yet. ", missing: " who the 12 buyers are " };
+    const answers = Object.fromEntries(YC_QUESTIONS.map(([key]) => [key, blank]));
+    const form = application({ ...answers, make: { answer: "A teapot that texts you.", missing: "" }, line: "Tea that turns up.", theyllAsk: [], goAndGet: [], otherWays: [], reasoning: "" } as never);
+    expect(form).toHaveLength(10);
+    expect(form[0]).toEqual({ question: "What is your company going to make?", answer: "A teapot that texts you.", missing: "" });
+    expect(form[1]?.missing).toBe("who the 12 buyers are");
+  });
+});
