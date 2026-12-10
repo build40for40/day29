@@ -23,11 +23,28 @@ It works like an agency planning department, not a spreadsheet. Evidence goes in
 Read everything that exists before asking anyone anything. Say in one line what you found and what's missing.
 
 1. **The brief:** `AGENTS.md` ("What we're building" and "From the brief and plan") and `docs/criteria.md` (the bar). For more colour, Superthread page 221 ("Day 29 - Measuring Startup Success Metrics") on the `day29` board.
-2. **The evidence pack:** `data/pack.json`, built by the collectors in `packages/internal` and `packages/external` (it follows `packages/evidence`). If there's none yet, use `packages/evidence/fixtures/fake-pack.json` and label every output `[fake evidence]`.
+2. **The evidence pack and how far it gets us:** `data/pack.json`, built by the collectors in `packages/internal` and `packages/external` (it follows `packages/evidence`). If there's none yet, use `packages/evidence/fixtures/fake-pack.json` and label every output `[fake evidence]`. Then run `pnpm assess data/pack.json --json` to score it against Samira's success framework (`packages/evidence/frameworks/startup-success.json`, card 561 on the `day29` board). Note the readiness, the stage, each dimension's coverage and the next asks: they set how this run behaves (see "It grows with the data").
 3. **Founder profiles:** `data/founders/*.md`, one per founder, in the shape of `references/founder-profile.md`. If one is missing or thin, run the short interview in that file with that founder (one question at a time) and save the answers there.
 4. **The 40 apps:** for each day repo in the 40 for 40 folder (`../day*/AGENTS.md` and the named apps in `../repos.json` if kit is beside this repo), read "The problem" and "What we're building". Note what shipped, who it was for and any signal (users, payments, shares).
 5. **North Star briefs:** `data/north-stars.md`, the private dataset of brand North Star briefs and the taglines they became, in the shape of `references/north-stars.md`. If it's missing, ask Lawrence for it and carry on with the method alone.
 6. **Simple great ideas:** `references/one-liners.md`, the public one-liners of famous startups and the patterns they share.
+
+## It grows with the data
+
+The pitch brain is a loop, not a one-off. The more a company gives it, the sharper it gets, and `pnpm assess` says where it stands:
+
+| Stage | Readiness | How this run behaves |
+| --- | --- | --- |
+| **Explore** | under a third | Go wide: 8 to 10 idea cards, every tier a hypothesis, confidence low. Spend as much effort on the next asks as on the ideas. |
+| **Focus** | a third to two thirds | Narrow to 5 to 7. Kill ideas the new evidence undercuts, and say which evidence killed them. |
+| **Commit** | over two thirds | 3 to 5 sharp ideas, ready for the application, with every claim cited. |
+
+Every run:
+
+- **Says what changed.** If `data/ideas/` already holds an earlier run, open with what moved since: new evidence, ideas promoted, ideas killed, taglines sharpened.
+- **Ends with the next asks.** Take the top asks from the assessment, rewrite them for this company in plain words, and put them at the end of the file. That's what the team goes and gets before the next run.
+- **Turns profiles into evidence.** When a founder profile has a clear unfair advantage, add it to `data/pack.json` as an evidence item with `source: "founder-profile"` and `dimensions: ["founder-fit"]` (title only, no private detail beyond what the team is happy to pitch). That moves the founder-fit dimension.
+- **Flags evidence that answers nothing.** The assessment's `unmatched` list is either noise or a sign the framework is missing a dimension. Mention it to Samira rather than ignoring it.
 
 ## Step 1: Founder-market fit map
 
@@ -50,7 +67,7 @@ Generate at least 20 candidate ideas at the intersections: founder advantage × 
 
 ## Step 4: Size it
 
-For each candidate, write the chain from first customer to a very large outcome in three or four steps: who pays first, what that unlocks, what it becomes when it wins. Put it in a tier ($25B, $100B, $1T) and give the one assumption the whole chain rests on. Cut anything below $25B. Keep 5 to 10.
+For each candidate, write the chain from first customer to a very large outcome in three or four steps: who pays first, what that unlocks, what it becomes when it wins. Put it in a tier ($25B, $100B, $1T) and give the one assumption the whole chain rests on. Cut anything below $25B. Keep as many as the stage allows (see "It grows with the data").
 
 ## Step 5: North Star, then tagline
 
@@ -67,7 +84,7 @@ Score each idea 1 to 5 against the five criteria in `docs/criteria.md` (one sent
 
 ## Step 7: Write the thought starters
 
-Write one idea card per idea, in the shape of `references/idea-card.md`, ranked, to `data/ideas/<YYYY-MM-DD>.md` (gitignored, because the cards cite private profiles). Open the file with a five-line summary: each idea's name, one-liner and tier.
+Write one idea card per idea, in the shape of `references/idea-card.md`, ranked, to `data/ideas/<YYYY-MM-DD-HHMM>.md` (gitignored, because the cards cite private profiles). Open the file with the stage and readiness, what changed since the last run, and a five-line summary: each idea's name, one-liner and tier. Close it with the next asks.
 
 Then:
 

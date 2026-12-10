@@ -27,8 +27,12 @@ export const EvidenceItem = z.object({
   link: z.url().optional(),
   /** Free-form tags, e.g. `velocity`, `founder-market-fit`. */
   tags: z.array(z.string()).default([]),
+  /** Framework dimensions this answers, by id (see `framework.ts`). A collector can set these, or the framework's rules match it. */
+  dimensions: z.array(z.string()).default([]),
 });
 export type EvidenceItem = z.infer<typeof EvidenceItem>;
+/** What a collector writes: like an item, but `tags` and `dimensions` can be left out. */
+export type EvidenceInput = z.input<typeof EvidenceItem>;
 
 /** A bundle of evidence about one company or team, ready for the storyteller. */
 export const EvidencePack = z.object({
@@ -48,9 +52,14 @@ export function parsePack(input: unknown): EvidencePack {
 }
 
 /** Joins items from several collectors into one pack. Later items with the same id win. */
-export function buildPack(subject: string, generatedAt: Date, ...sources: EvidenceItem[][]): EvidencePack {
+export function buildPack(subject: string, generatedAt: Date, ...sources: EvidenceInput[][]): EvidencePack {
   const byId = new Map<string, EvidenceItem>();
-  for (const item of sources.flat()) byId.set(item.id, EvidenceItem.parse(item));
+  for (const input of sources.flat()) {
+    const item = EvidenceItem.parse(input);
+    byId.set(item.id, item);
+  }
   const items = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
   return { subject, generatedAt: generatedAt.toISOString(), items };
 }
+
+export * from "./framework.ts";

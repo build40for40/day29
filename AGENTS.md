@@ -14,6 +14,7 @@ A pnpm workspace, so the day can add artifacts without restructuring.
 
 - `apps/landing`: the landing page. Plain HTML in `public/day29/`, served as static assets by a Cloudflare Worker named `day29`. The folder is named after the URL path so the files match it.
 - `packages/evidence`: the contract. A zod schema for an evidence item (a fact, number, quote or benchmark with its source) and an evidence pack, plus `buildPack` to merge collectors. Fake fixtures live in `fixtures/`.
+- `packages/evidence/src/framework.ts` and `frameworks/startup-success.json`: Samira's success framework (card 561) as dimensions, each with a question, the evidence that answers it, a target and what to ask for next. `assess` scores a pack against it: coverage per dimension, overall readiness, a stage (explore, focus, commit) and the next asks. The JSON is a placeholder from her card's headings until her framework replaces it.
 - `packages/internal`: collectors for our own 40 for 40 data (apps shipped and pace, WhatsApp message counts per day). Pure functions from raw input to evidence items.
 - `packages/external`: collectors for the outside world (benchmarks, S-1s, MCP data sources). Every benchmark needs a public `link`.
 - `apps/storyteller`: reads an evidence pack and asks Claude for a Markdown pitch that cites each item's id. `src/index.ts` has no Node imports, so a Worker or WhatsApp agent can reuse it.
@@ -30,6 +31,7 @@ Everything is TypeScript, run straight from source by Node (no build step), with
 
 - `pnpm dev`: the landing page at http://localhost:8787/day29/.
 - `pnpm story <pack.json> [--out pitch.md]`: tell the story of an evidence pack. Add `--fake` to skip Claude. Needs `ANTHROPIC_API_KEY` in `.env` at the root (see `.env.example`), and `DAY29_MODEL` overrides the model.
+- `pnpm assess <pack.json> [--json]`: score a pack against the success framework and print the next asks. `pnpm story` runs it too and hands the result to Claude.
 - `pnpm typecheck` and `pnpm test`: every package. CI runs both.
 - `pnpm run deploy`: deploy the landing page as the `40for40` wrangler profile. CI does this on every push to `main`.
 - Run wrangler as `pnpm --filter landing wrangler <args>`, never `npx wrangler`.
@@ -92,6 +94,7 @@ From the Superthread page 221, "Day 29 - Measuring Startup Success Metrics", the
 - **All TypeScript.** Every part of the day is written in TypeScript, in this pnpm workspace. (The TypeScript and Python split in the planning chat was a joke.)
 
 - **Evidence packs are the contract.** Collectors write evidence items, the storyteller reads a pack, and nothing else couples them.
+- **It learns as data comes in.** Every data request maps to a framework dimension, and each new pack is scored to decide what to ask for next (card 561). The pitch brain and the storyteller both read the stage, so they go wide when data is thin and sharpen as it grows.
 - **Fake before live.** Tests and `--fake` never call Claude, and fixtures are obviously fictional.
 
 Don't record other architecture, design or tech choices here until the team has made them.

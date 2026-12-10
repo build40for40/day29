@@ -1,6 +1,6 @@
 # Idea card
 
-One card per idea, ranked, in `data/ideas/<YYYY-MM-DD>.md`.
+One card per idea, ranked, in `data/ideas/<YYYY-MM-DD-HHMM>.md`.
 
 ```markdown
 ## <Rank>. <Name>
@@ -9,6 +9,7 @@ One card per idea, ranked, in `data/ideas/<YYYY-MM-DD>.md`.
 **North Star brief:** <ten words or fewer>
 **Tagline:** <the public line>
 **Tier:** $25B | $100B | $1T
+**Confidence:** low | medium | high (from the stage, and how much of this idea's evidence is real rather than assumed)
 
 **Why us:** <two or three specifics from the founder profiles and the 40 apps, each cited>
 

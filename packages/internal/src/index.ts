@@ -1,4 +1,4 @@
-import type { EvidenceItem } from "@day29/evidence";
+import type { EvidenceInput } from "@day29/evidence";
 
 /**
  * Collectors for our own 40 for 40 data. Each one is a pure function from raw input to evidence items,
@@ -17,7 +17,7 @@ export interface ShippedApp {
 }
 
 /** Velocity evidence from the list of apps shipped so far. */
-export function fromApps(apps: ShippedApp[], asOf: string): EvidenceItem[] {
+export function fromApps(apps: ShippedApp[], asOf: string): EvidenceInput[] {
   const days = daysBetween(DAY_ONE, asOf) + 1;
   return [
     {
@@ -50,7 +50,7 @@ export function fromApps(apps: ShippedApp[], asOf: string): EvidenceItem[] {
  * It keeps only dates and counts: names and message text never leave this function.
  * Handles both export styles: `[10/12/2026, 09:14:03] Name: hi` and `10/12/2026, 09:14 - Name: hi`.
  */
-export function fromWhatsAppExport(text: string): EvidenceItem[] {
+export function fromWhatsAppExport(text: string): EvidenceInput[] {
   const perDay = new Map<string, number>();
   const line = /^\[?(\d{1,2})\/(\d{1,2})\/(\d{2,4}),? \d{1,2}:\d{2}/;
   for (const raw of text.split(/\r?\n/)) {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import fakePack from "../fixtures/fake-pack.json" with { type: "json" };
-import { buildPack, parsePack, type EvidenceItem } from "./index.ts";
+import { buildPack, parsePack, type EvidenceInput } from "./index.ts";
 
 describe("parsePack", () => {
   it("accepts the fake fixture", () => {
@@ -13,7 +13,7 @@ describe("parsePack", () => {
 });
 
 describe("buildPack", () => {
-  const item = (id: string, title: string): EvidenceItem => ({
+  const item = (id: string, title: string): EvidenceInput => ({
     id,
     side: "internal",
     source: "test",

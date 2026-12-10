@@ -1,0 +1,71 @@
+{
+  "name": "Startup success",
+  "version": "0.1.0",
+  "owner": "Samira (card 561 on the day29 board). This is a placeholder from her card's headings until her framework from Lennybot and the Paul Graham essays replaces it.",
+  "status": "draft",
+  "dimensions": [
+    {
+      "id": "metrics",
+      "name": "Metrics",
+      "question": "Which numbers matter at this stage, and how do they compare with what good looks like?",
+      "answeredBy": { "kinds": ["benchmark"], "tags": ["traction", "revenue", "efficiency", "retention"] },
+      "target": 4,
+      "weight": 2,
+      "ask": "Share your core numbers (users, revenue, retention, costs) and the benchmarks you're aiming at."
+    },
+    {
+      "id": "market-timing",
+      "name": "Market at the time",
+      "question": "What's true about the market right now that wasn't five years ago, and why start today?",
+      "answeredBy": { "tags": ["why-now", "market"] },
+      "target": 2,
+      "weight": 1.5,
+      "ask": "What changed in the world that makes this possible or urgent now?"
+    },
+    {
+      "id": "world-view",
+      "name": "World view",
+      "question": "How do the founders see the world, and where is it heading?",
+      "answeredBy": { "kinds": ["story"], "tags": ["world-view"] },
+      "target": 2,
+      "weight": 1,
+      "ask": "In a few sentences each, where do the founders think this space is heading in ten years?"
+    },
+    {
+      "id": "contrarian-belief",
+      "name": "Contrarian belief",
+      "question": "What do the founders believe that most smart people think is wrong?",
+      "answeredBy": { "tags": ["contrarian"] },
+      "target": 1,
+      "weight": 1.5,
+      "ask": "What do you believe about this market that most people would argue with?"
+    },
+    {
+      "id": "founder-fit",
+      "name": "Founder-market fit",
+      "question": "Why is this team uniquely placed to build this?",
+      "answeredBy": { "sources": ["founder-profile"], "tags": ["founder-market-fit"] },
+      "target": 3,
+      "weight": 2,
+      "ask": "Fill in a founder profile for each founder: background, wins, unfair advantages, scars."
+    },
+    {
+      "id": "velocity",
+      "name": "Velocity",
+      "question": "How fast does the team go from idea to shipped, and is it speeding up?",
+      "answeredBy": { "tags": ["velocity", "activity"] },
+      "target": 3,
+      "weight": 1,
+      "ask": "Export your shipping history: repos, releases or a chat export with dates."
+    },
+    {
+      "id": "distribution",
+      "name": "Distribution",
+      "question": "How do people find out about it, and does that grow on its own?",
+      "answeredBy": { "tags": ["distribution", "audience", "shares", "k-factor"] },
+      "target": 2,
+      "weight": 1.5,
+      "ask": "Share where users come from: audience numbers, referrals, shares, sign-up sources."
+    }
+  ]
+}
