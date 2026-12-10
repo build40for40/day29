@@ -8,6 +8,8 @@ One card per idea, ranked, in `data/ideas/<YYYY-MM-DD-HHMM>.md`.
 **One-liner:** <one sentence a ten year old gets>
 **North Star brief:** <ten words or fewer>
 **Tagline:** <the public line>
+**Filter question:** <the yes or no question the North Star turns into, e.g. "could the incumbent have done this?">
+**Line tests:** one read ✓/✗ · picturable ✓/✗ · ownable ✓/✗ · something to quit ✓/✗ · mechanism inside ✓/✗
 **Tier:** $25B | $100B | $1T
 **Confidence:** low | medium | high (from the stage, and how much of this idea's evidence is real rather than assumed)
 
