@@ -27,7 +27,8 @@ Read everything that exists before asking anyone anything. Say in one line what 
 3. **Founder profiles:** `data/founders/*.md`, one per founder, in the shape of `references/founder-profile.md`. If one is missing or thin, run the short interview in that file with that founder (one question at a time) and save the answers there.
 4. **The 40 apps:** for each day repo in the 40 for 40 folder (`../day*/AGENTS.md` and the named apps in `../repos.json` if kit is beside this repo), read "The problem" and "What we're building". Note what shipped, who it was for and any signal (users, payments, shares).
 5. **North Star briefs:** `data/north-stars.md`, the private dataset of brand North Star briefs and the taglines they became, in the shape of `references/north-stars.md`. If it's missing, ask Lawrence for it and carry on with the method alone.
-6. **Simple great ideas:** `references/one-liners.md`, the public one-liners of famous startups and the patterns they share.
+6. **Great lines, in public:** `references/one-liners.md` (what the research says, and six tests for a line) and `references/public-cases.json` (76 researched public cases: campaigns, startups before they were famous, analogies, picturable lines, each sourced and marked confirmed or retold).
+7. **Private cases, if you're on Lawrence's machine:** his private case collection, kept on his own drive and never in this repo. Ask him for the path. They use the same template as `public-cases.json`, with craft scored separately from outcome. If they're not there, carry on with the public cases.
 
 ## It grows with the data
 
@@ -76,7 +77,9 @@ This is the BBH bit. For each survivor:
 1. **The North Star brief:** ten words or fewer, the strategic truth the whole company rallies around. Not a description of the product: the belief or the enemy or the change in the world.
 2. **The tagline:** what it becomes in public. Short, ownable, sayable out loud.
 
-Learn from the dataset in `data/north-stars.md`: how each brief compressed a big truth, and how the tagline turned it outward. Study the move, never copy a brand's line. Write three options for each and pick one, saying why in a line.
+Learn from the cases: how each North Star compressed a big truth, and how the tagline turned it outward. Study the move, never copy a brand's line. Write three options for each, run them through the six tests at the end of `references/one-liners.md` (one read, picturable, ownable, something to quit, a mechanism inside, and for analogies what transfers), and pick one, saying why in a line.
+
+Then write the North Star as a **filter question** the team can ask of any idea, such as "could the incumbent have done this?". If the question doesn't kill anything, the North Star isn't sharp enough.
 
 ## Step 6: Score and rank
 

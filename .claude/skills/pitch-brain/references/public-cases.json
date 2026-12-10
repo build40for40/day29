@@ -1,0 +1,3064 @@
+{
+  "notes": {
+    "campaigns": "The strongest lines usually come from one plain fact the brand would rather hide (a slow pour, a divisive taste, being No. 2, a small car) and flip it into the point. The lines with the best effectiveness evidence (Sainsbury's, Specsavers, Audi, Marmite) are frameworks that ran for decades, not one off ads, and the IPA papers credit consistency as much as the words. Several lines win on structure that others can extend: Priceless, Should've gone to Specsavers, Got milk. The failures show a perfect line cannot rescue a business when the problem is not attention (Got Milk, Kodak, Nokia) or when the company will not live up to it (BP). Many famous origin stories (Nike, Apple, Red Bull, Avis) rest on retold anecdotes, and product or operational change often did more than the line.",
+    "startups": "Most day-one lines were small and concrete (a USB drive, a private driver, Palo Alto restaurants, developers), and the big mission came later or sat one line below. The lines that lasted name a specific enemy or habit to quit, or a buyer the incumbents ignored, rather than a market size. The grand lines that worked (Google, Tesla, SpaceX) still had a plain mechanism or number inside them, while the grand lines without one (Notion 2016, Perplexity 2023) were vague and soon replaced. The same founder often wrote a dull line for the form and a vivid one for the crowd, as Dropbox shows. Cause-led AI labs (OpenAI, Anthropic, Midjourney) used missions instead of products, which recruits well but can bind you if the business changes.",
+    "analogies": "Investors broadly agree the format is a useful shortcut: Paul Graham advises a memorable 'the x of y' soundbite near the start of a pitch and an overly narrow description over a vague one, and YC's application advice uses examples like eBay for jobs. The cautions are consistent too: YC partner Kevin Hale says X must be a household name everyone agrees succeeded, Y must clearly want X and must be a huge market; Michael Seibel's test is whether a smart friend understands the two sentence version; Andrew Chen warns of broken metaphors, where a phrase meant for investors gets built into the product, and notes the winners mostly opened new categories rather than niches; others add that you inherit X's problems along with its name. The hypothesis is mostly supported: the strongest lines here (Microsoft Word of ecommerce, GitHub of machine learning, Google Docs of design, Flickr for video) borrow a capability the listener has used and respects and point it at a clear, underserved group, while the clearest flops (Uber for laundry and cleaning, Netflix for books and cinemas) borrowed only a business model whose economics did not transfer. It needs two refinements: business model analogies can work when the hard part genuinely carries over (eBay's stranger trust for Airbnb, Airbnb's for dog boarding), and an interface borrowing such as Tinder's swipe fails like a business model one because anyone can say it. The best predictor in this set is whether the thing that made X succeed (near zero marginal cost, trust, collaboration) is also true in Y, and the strongest lines make the Y half the surprise, as with LinkedIn for the next billion internet users. Fashionable Xs (Uber in 2014, Cursor in 2025) bring a season of attention, then crowding and a joke, so a line is safer when the audience half is something only this team could name.",
+    "picturable": "Picturable lines are built from a concrete noun people already know (robots, cars, bricks, a driver, Mars), a physical verb (build, lay, drive, deliver) and a visible end state in the world, so the listener sees a scene rather than a category. The strongest swap something surprising into a familiar scene: robots laying a brick wall, software as the trusted driver, blood arriving by parachute. Stakes travel with the picture when the cargo or place is urgent (remote clinics, a second planet), so the line doesn't need to say 'big problem' out loud. The non picturable lines share the same tells: abstract verbs (empower, deliver value, accelerate a transition), stacked jargon (layer, built world, as a Service), and missing nouns; several belong to companies whose products or videos are wildly picturable, and whose later lines lost the picture as they scaled. Famous abstract missions (Tesla, Duolingo) get quoted because the companies won, so for a startup with no product fame the safer pattern is the YC style five word picture, then the mission."
+  },
+  "new_moves": {
+    "name-the-transfer": "say which part of the famous company carries over (a capability, a behaviour or the economics) and check it is true in the new market, so the listener doesn't import the wrong part"
+  },
+  "cases": [
+    {
+      "id": "airbnb-ebay-for-space",
+      "company": "Airbnb",
+      "kind": "startup",
+      "year": 2008,
+      "stage": "seed",
+      "line": "eBay for space",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://andrewchen.com/x-for-y-startup-ideas/"
+      ],
+      "context": "Airbnb let people rent out spare rooms to strangers, which most investors at the time thought nobody would do. Andrew Chen lists the description among X for Y ideas that worked.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "reframe-the-category"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": false,
+        "note": "Clear about the marketplace and trust between strangers, but space is abstract and hard to picture."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Airbnb became the leading home sharing marketplace; famous early investor rejections suggest the analogy did not carry the room."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Retold in commentary; Airbnb's own early decks led with the problem, not this line."
+      },
+      "why_it_works": "eBay stood for the hard won capability of getting strangers to trust each other with money, which is exactly what renting a room needs. It is a business model analogy that worked because the trust problem genuinely transferred.",
+      "lesson": "A business model analogy can work when the hard part of X is the same hard part in Y.",
+      "strand": "analogies"
+    },
+    {
+      "id": "den-cursor-for-knowledge-workers",
+      "company": "Den",
+      "kind": "startup",
+      "year": 2025,
+      "stage": "yc-application",
+      "line": "Cursor for knowledge workers",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://techcrunch.com/2025/06/13/11-startups-from-yc-demo-day-that-investors-are-talking-about"
+      ],
+      "context": "At YC's Spring 2025 Demo Day about half a dozen startups pitched a version of Cursor for X, including this one and a Cursor for lawyers. TechCrunch reported investors calling Den one of the hottest companies in the batch.",
+      "moves": [
+        "ride-the-wave",
+        "borrow-from-elsewhere"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": false,
+        "note": "Investors get it instantly, but knowledge workers is too broad to picture and several rivals said the same."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "weak",
+        "note": "Too early to judge; the line drew investor interest at Demo Day."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "Fashionable analogies date fast, and several companies used the same X in one batch."
+      },
+      "why_it_works": "Cursor is a new capability investors respect (an AI that works inside your editor), so X does real work. But a vague Y and a crowded X make the line easy to say and hard to own.",
+      "lesson": "A hot X gets you attention for a season; only a sharp Y makes it yours.",
+      "strand": "analogies"
+    },
+    {
+      "id": "dogvacay-airbnb-for-dogs",
+      "company": "DogVacay",
+      "kind": "startup",
+      "year": 2012,
+      "stage": "early",
+      "line": "AirBnB for dogs",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://vator.tv/n/4941",
+        "https://techcrunch.com/2017/03/29/rover-dogvacay-merge/"
+      ],
+      "context": "DogVacay matched dog owners with people who would board their dog at home, instead of kennels. Rover ran the same model, and the two merged in an all stock deal in 2017.",
+      "moves": [
+        "borrow-from-elsewhere"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Funny, instantly picturable, and the trust mechanics really do carry over."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "weak",
+        "note": "The category worked but DogVacay was absorbed by its rival Rover in 2017."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The model plainly matched; the outcome was about competition, not the line."
+      },
+      "why_it_works": "Pet owners already want a trusted person rather than a kennel, so Y wants X's benefit, and the line makes people smile. But when the analogy is that obvious, so is the idea, and two companies chased it.",
+      "lesson": "An obvious analogy brings an obvious competitor; the line can't be your moat.",
+      "strand": "analogies"
+    },
+    {
+      "id": "figma-google-docs-of-design",
+      "company": "Figma",
+      "kind": "startup",
+      "year": 2016,
+      "stage": "early",
+      "line": "Google Docs of design",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://a16z.com/announcement/investing-in-figma-the-decade-of-design/",
+        "https://sequoiacap.com/article/dylan-field-figma-spotlight"
+      ],
+      "context": "Figma moved interface design into the browser with several people editing at once, when design files lived on desktops and were emailed around. The a16z investment post says others dubbed it this; the founder's own framing leaned on growing up with Google Docs.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "reframe-the-category",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Instantly shows multiplayer, browser based design, though it undersells the product's ambition."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Figma became the standard design tool for product teams and went public in 2025."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The label came from outsiders, so it reflects how the market actually understood the product."
+      },
+      "why_it_works": "Google Docs stood for a capability people had felt (live collaboration with no files) and designers were stuck in a file based world. The listener could picture the whole product without a demo.",
+      "lesson": "When outsiders start describing you with an analogy, that is your line; adopt it.",
+      "strand": "analogies"
+    },
+    {
+      "id": "homejoy-uber-for-cleaning-services",
+      "company": "Homejoy",
+      "kind": "startup",
+      "year": 2012,
+      "stage": "seed",
+      "line": "Uber for cleaning services",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://stackshare.io/posts/how-homejoy-built-their-global-on-demand-home-cleaning-service",
+        "https://fortune.com/2015/07/17/homejoy-closing-cleaning-google/",
+        "https://andrewchen.com/x-for-y-startup-ideas/"
+      ],
+      "context": "Homejoy, a YC company, booked home cleaners who worked as contractors. It raised about 40 million dollars and closed in July 2015 amid misclassification lawsuits; Andrew Chen later used Uber for cleaning as his example of the format failing.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Clear, but it imports Uber's labour model and its legal risk along with the convenience."
+      },
+      "outcome": {
+        "result": "lost",
+        "line_link": "strong",
+        "note": "Shut in July 2015; its founder cited lawsuits over whether cleaners were contractors."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The cause of failure was tied directly to the Uber model the line advertised."
+      },
+      "why_it_works": "Cleaning is a trust and quality relationship with a regular person, not a one off anonymous ride, so Y did not want what X offered. Borrowing Uber also borrowed Uber's legal fights without Uber's war chest.",
+      "lesson": "You inherit X's problems along with its name.",
+      "strand": "analogies"
+    },
+    {
+      "id": "hugging-face-github-of-machine-learning",
+      "company": "Hugging Face",
+      "kind": "startup",
+      "year": 2022,
+      "stage": "later",
+      "line": "GitHub of machine learning",
+      "line_type": "analogy",
+      "source_status": "confirmed",
+      "sources": [
+        "https://venturebeat.com/2022/05/09/fresh-off-2b-valuation-machine-learning-platform-hugging-face-highlights-open-and-collaborative-approach/",
+        "https://www.acquired.fm/acq2-episodes/building-the-open-source-ai-revolution-with-hugging-face-ceo-clem-delangue"
+      ],
+      "context": "Hugging Face began as a chatbot app, then found its users were AI builders sharing models, and pivoted to a hub for open models and datasets. Its CEO endorsed the label in an interview while it raised at a 2 billion dollar valuation.",
+      "moves": [
+        "ride-the-wave",
+        "high-ground",
+        "borrow-from-elsewhere",
+        "name-the-transfer"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Names the job (where builders keep and share work), the audience and the ambition in one breath."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "It became the default place to publish open models and raised at a 2 billion dollar valuation in 2022."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The analogy was adopted after the behaviour was already visible, so it describes rather than hopes."
+      },
+      "why_it_works": "GitHub is a collaboration capability every technical investor respects, and machine learning builders were an obvious, fast growing group with nowhere shared to work. It also claims the category's high ground: the platform every model lives on.",
+      "lesson": "Use the analogy to describe a behaviour you can already see, not one you hope for.",
+      "strand": "analogies"
+    },
+    {
+      "id": "instacart-uber-for-grocery-delivery",
+      "company": "Instacart",
+      "kind": "startup",
+      "year": 2014,
+      "stage": "early",
+      "line": "Uber for grocery delivery",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://builtin.com/articles/instacart-launches-la-utilizing-uber-model-deliver-groceries-your-door",
+        "https://qz.com/627605/inside-instacarts-fraught-and-misguided-quest-to-become-the-uber-of-groceries"
+      ],
+      "context": "Instacart used contracted shoppers to buy and deliver groceries from existing stores. Press called it the Uber of groceries; Quartz later argued the comparison was misguided because groceries are bought less often than rides.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Easy to picture, but it points at the contractor model rather than what customers valued."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Instacart survived the on demand shake out and went public in 2023, largely by becoming a partner and ads business for grocers."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "It won despite the analogy, by moving away from the pure Uber model."
+      },
+      "why_it_works": "The analogy got attention during the on demand boom, but the business that lasted rested on retailer partnerships, not on copying Uber. It is the exception that shows the label was never the reason.",
+      "lesson": "If you survive an analogy, it is usually because you quietly stopped being it.",
+      "strand": "analogies"
+    },
+    {
+      "id": "jobr-tinder-for-jobs",
+      "company": "Jobr",
+      "kind": "startup",
+      "year": 2014,
+      "stage": "seed",
+      "line": "Tinder for jobs",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://techcrunch.com/2016/06/08/monster-snaps-up-tinder-for-jobs-app-jobr",
+        "https://techcrunch.com/2015/05/22/switch-with-2-million-in-seed-funding-is-tinder-for-jobs"
+      ],
+      "context": "Several apps, including Jobr and Switch, let job seekers swipe on roles and recruiters swipe on candidates. Monster bought Jobr in 2016 and later folded its features into its own app.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Funny and vivid, but it borrows a gesture, and job hunting is not a snap judgement."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "strong",
+        "note": "Jobr ended as a small acquisition and the standalone app was shut; no Tinder for jobs became a category leader."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Many apps used the same line and none broke out."
+      },
+      "why_it_works": "Swiping is an interface trick, not a capability, and hiring needs depth that a swipe throws away, so Y did not really want X. The line got press and became a running joke because anyone could say it about anything.",
+      "lesson": "If X is only an interface, the analogy will be copied by everyone and owned by no one.",
+      "strand": "analogies"
+    },
+    {
+      "id": "moviepass-netflix-of-movie-theaters",
+      "company": "MoviePass",
+      "kind": "startup",
+      "year": 2017,
+      "stage": "later",
+      "line": "the Netflix of movie theaters",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://www.digitaltrends.com/movies/moviepass-timeline/",
+        "https://www.npr.org/transcripts/761329127",
+        "https://fortune.com/2020/01/29/moviepass-parent-company-liquidation-bankruptcy/"
+      ],
+      "context": "MoviePass offered a near unlimited cinema subscription for about 10 dollars a month from 2017, run by a former Netflix executive, while paying theatres full price per ticket. It reached millions of subscribers, lost tens of millions a month, suspended service in 2019 and its parent liquidated in 2020.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Perfectly clear and sayable, but the borrowed part (flat fee subscription) was the bit that could not work."
+      },
+      "outcome": {
+        "result": "lost",
+        "line_link": "strong",
+        "note": "Collapsed in 2019; its parent filed for Chapter 7 in 2020."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Losses and shutdown are public record."
+      },
+      "why_it_works": "Netflix's subscription works because the marginal cost of a stream is near zero, while every cinema ticket cost MoviePass real money. The analogy hid the one difference that mattered.",
+      "lesson": "Ask what makes X's model cheap to run, and whether Y has the same property.",
+      "strand": "analogies"
+    },
+    {
+      "id": "oyster-netflix-for-books",
+      "company": "Oyster",
+      "kind": "startup",
+      "year": 2013,
+      "stage": "early",
+      "line": "Netflix for books",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://techcrunch.com/2015/09/21/oyster-shuts-down/",
+        "https://www.pcworld.com/article/423646/oyster-the-netflix-of-e-books-is-shutting-down.html"
+      ],
+      "context": "Oyster launched an unlimited ebook subscription in 2013 and raised about 17 million dollars. It announced its closure in 2015 as much of the team joined Google Play Books; its publisher contracts did not transfer.",
+      "moves": [
+        "borrow-from-elsewhere"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Instantly understood, but readers read a few books a month, not dozens of episodes."
+      },
+      "outcome": {
+        "result": "lost",
+        "line_link": "strong",
+        "note": "Closed in early 2016 after an acqui-hire by Google."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Shutdown widely reported."
+      },
+      "why_it_works": "Netflix is a pricing model plus a licensing deal; neither carried over cleanly to books, where publishers held back catalogue and heavy readers cost the most. The line promised abundance the supply side would not give.",
+      "lesson": "A subscription analogy is only as good as your supply deals.",
+      "strand": "analogies"
+    },
+    {
+      "id": "rent-the-runway-netflix-of-fashion",
+      "company": "Rent the Runway",
+      "kind": "startup",
+      "year": 2016,
+      "stage": "later",
+      "line": "Netflix of fashion",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://fortune.com/2016/03/23/rent-the-runway-unlimited/",
+        "https://d3.harvard.edu/platform-rctom/?p=35429",
+        "https://investors.renttherunway.com/founders-letter"
+      ],
+      "context": "Rent the Runway rents designer clothes, and its 2016 Unlimited plan let members keep three items at a time, much as Netflix once did with DVDs. Its founder compared the opportunity to Netflix's and also called the service a closet in the cloud.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "reframe-the-category"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Clear and picturable, but it borrows a business model while the founder's own closet in the cloud line is more ownable."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "weak",
+        "note": "It built a real business and went public in 2021, but its shares fell far below the IPO price."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "The model is alive but returns have been poor, so the verdict depends on the date."
+      },
+      "why_it_works": "Rotating access to expensive things people use rarely is a real need, so Y partly wants X. But clothes must be cleaned, shipped and repaired, so the physical costs Netflix escaped by going digital stayed.",
+      "lesson": "When the borrowed model escaped atoms and yours can't, say so before investors do.",
+      "strand": "analogies"
+    },
+    {
+      "id": "buffer-for-snapchat",
+      "company": "Unnamed Startup School company",
+      "kind": "startup",
+      "year": 2019,
+      "stage": "yc-application",
+      "line": "Buffer for Snapchat",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://ycombinator.com/blog/startup-school-week-8-recap-adora-cheung-on-prioritizing-your-time-and-kevin-hale-on-evaluating-startup-ideas/"
+      ],
+      "context": "YC partner Kevin Hale used this description as his warning example of the format: a company naming a smaller, less famous company as X and a bigger one as Y.",
+      "moves": [
+        "borrow-from-elsewhere"
+      ],
+      "craft": {
+        "score": 1,
+        "clear": false,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "Most listeners don't know Buffer, and the smaller X makes the whole company sound small."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "none",
+        "note": "Used only as a teaching example; the company's fate is not public."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "It is a teaching example, not a judgement on a company."
+      },
+      "why_it_works": "The format only works when X is a household name everyone agrees succeeded, and Y is bigger than or as big as X's market. Here both halves point the wrong way.",
+      "lesson": "X must be more famous than your listener's doubts, and Y must be bigger than X.",
+      "strand": "analogies"
+    },
+    {
+      "id": "vahan-linkedin-for-the-next-billion",
+      "company": "Vahan",
+      "kind": "startup",
+      "year": 2019,
+      "stage": "yc-application",
+      "line": "LinkedIn for the next billion internet users",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://ycombinator.com/blog/startup-school-week-8-recap-adora-cheung-on-prioritizing-your-time-and-kevin-hale-on-evaluating-startup-ideas/",
+        "https://www.entrepreneur.com/en-in/news-and-trends/blue-collar-recruitment-platform-vahanai-raises-10/480091"
+      ],
+      "context": "Vahan, a YC company in India, helps blue collar workers find jobs through WhatsApp. YC partner Kevin Hale held up this description as an intriguing use of the format in a Startup School lecture.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "high-ground",
+        "take-up-a-cause",
+        "name-the-transfer"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "The second half is the clever bit: a huge, clearly underserved audience LinkedIn ignores."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "weak",
+        "note": "Vahan has kept going and raised a 10 million dollar round led by Khosla Ventures, now framed around AI recruiting."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "It is still a private company with modest disclosed funding, so the verdict is open."
+      },
+      "why_it_works": "The Y is doing the work: a vast group the famous X does not serve, which makes the market size argument for you. LinkedIn is a well understood capability, so the listener only has to imagine the new audience.",
+      "lesson": "Make the Y half the surprise: an audience so large and ignored that X's absence is the insight.",
+      "strand": "analogies"
+    },
+    {
+      "id": "viaweb-microsoft-word-of-ecommerce",
+      "company": "Viaweb",
+      "kind": "startup",
+      "year": 1995,
+      "stage": "early",
+      "line": "the Microsoft Word of ecommerce",
+      "line_type": "analogy",
+      "source_status": "confirmed",
+      "sources": [
+        "https://paulgraham.com/investors.html"
+      ],
+      "context": "Paul Graham and Robert Morris were pitching software that let shop owners build online stores in a browser, at a time when building a web shop meant hiring programmers. Graham later used the phrase as his own example of the memorable soundbite every investor pitch needs.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "sell-the-effect",
+        "name-the-transfer"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Borrows a tool everyone had used to say that non programmers can now do this themselves."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Yahoo bought Viaweb in 1998 and it became Yahoo Store; the line helped in the room but the product carried the outcome."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Graham recounts it himself, though years after the event, so the exact wording may have been polished."
+      },
+      "why_it_works": "X is a capability the listener has personally used (what you see is what you get editing) and Y is a crowd who badly needed it. It tells you the user, the experience and the size of the shift in five words.",
+      "lesson": "Borrow a tool the listener has used with their own hands, then point it at people who can't use one yet.",
+      "strand": "analogies"
+    },
+    {
+      "id": "washio-the-uber-of-laundry",
+      "company": "Washio",
+      "kind": "startup",
+      "year": 2013,
+      "stage": "seed",
+      "line": "the Uber of laundry",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://builtin.com/articles/washio-uber-laundry-scores-225-million-celeb-investors",
+        "https://techcrunch.com/2016/08/30/washio-on-demand-laundry-service-shuts-down-operations",
+        "https://en.wikipedia.org/wiki/Washio_(company)",
+        "https://qz.com/769935/the-ultimate-symbol-of-the-uber-for-x-bubble-is-out-of-business"
+      ],
+      "context": "Washio sent couriers it called ninjas to collect and return laundry, outsourcing the actual washing. It raised about 17 million dollars and shut in August 2016; Quartz called it the ultimate symbol of the Uber for X bubble.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Catchy and picturable, but it borrows a pricing and logistics model, not anything laundry customers lacked."
+      },
+      "outcome": {
+        "result": "lost",
+        "line_link": "strong",
+        "note": "It shut in 2016 after low margins, high marketing costs and contractor lawsuits."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The failure is well documented and the analogy was its public identity."
+      },
+      "why_it_works": "Uber's part that transferred was a business model, and laundry has thin margins and infrequent orders, so the economics did not follow. The analogy sold investors on a ride business while customers were buying something else.",
+      "lesson": "If X's advantage is unit economics, check the numbers in Y before you borrow the name.",
+      "strand": "analogies"
+    },
+    {
+      "id": "youtube-flickr-for-video",
+      "company": "YouTube",
+      "kind": "startup",
+      "year": 2005,
+      "stage": "pre-launch",
+      "line": "Flickr for video",
+      "line_type": "analogy",
+      "source_status": "retold",
+      "sources": [
+        "https://andrewchen.com/x-for-y-startup-ideas/"
+      ],
+      "context": "YouTube launched when uploading and sharing photos was common but sharing video online was painful. Andrew Chen cites the description as a successful X for Y that opened a new category rather than a niche.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Hands over the whole mechanic (upload, tag, share) and the new medium at once."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Google bought YouTube in 2006; the product and timing mattered far more than the shorthand."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "The description is mostly recalled in later commentary, not in a contemporary deck."
+      },
+      "why_it_works": "Flickr was a loved capability (easy sharing) and video was a bigger, harder medium that wanted it. Y was underserved and much larger than X's market.",
+      "lesson": "The best X for Y points a proven behaviour at a bigger market than X ever had.",
+      "strand": "analogies"
+    },
+    {
+      "id": "apple-think-different",
+      "company": "Apple",
+      "kind": "campaign",
+      "year": 1997,
+      "stage": null,
+      "line": "Think different.",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://nealmueller.com/apple-steve-jobs-on-think-different-internal-meeting-sept-23-1997/",
+        "https://fortune.com/2011/10/06/video-steve-jobs-narrating-the-1997-think-different-tv-ad/",
+        "https://loopinsight.com/2019/10/14/steve-jobs-internal-apple-meeting-introducing-think-different-campaign"
+      ],
+      "context": "Weeks after Steve Jobs returned to a near bankrupt Apple in 1997, TBWA\\Chiat\\Day made a campaign about values rather than speeds and feeds, launched to staff in an internal meeting. The ungrammatical wording was also a jab at IBM's \"Think\".",
+      "moves": [
+        "inside-out",
+        "high-ground",
+        "borrowed-company",
+        "walk-the-other-way"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "A values line sharpened by playing off the leader's own motto."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Apple recovered, but the iMac, product cuts and Jobs's return did the heavy lifting; the line mostly rebuilt morale and meaning."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "Apple's later success makes the line look causal when products drove the turnaround."
+      },
+      "why_it_works": "It told staff and fans what Apple stood for before there were new products to prove it, using famous misfits as borrowed proof. It worked because the iMac soon gave it substance.",
+      "lesson": "A values line can buy you time with your own people, but the product has to pay it back.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "audi-vorsprung-durch-technik",
+      "company": "Audi UK",
+      "kind": "campaign",
+      "year": 1982,
+      "stage": null,
+      "line": "Vorsprung durch Technik",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "https://ipa.co.uk/knowledge/case-studies/audi-the-value-of-vorsprung-durch-technik-over-four-decades/",
+        "https://www.warc.com/en/article/audi%3A-the-value-of-vorsprung-durch-technik-over-four-decades-b1c7c3947f6b43c891f7d8ecf9bf9d1d"
+      ],
+      "context": "In 1982 Audi in the UK was solidly engineered but middle market with a vague personality. BBH picked up an internal German phrase seen on a factory visit and used it untranslated in British ads.",
+      "moves": [
+        "archive-dig",
+        "hold-your-nerve",
+        "framework-not-ad",
+        "borrowed-company"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": false,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Most Britons could not translate it, yet the sound alone signals German engineering."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "IPA Gold 2020 paper covering 1982 to 2019 reports a fivefold share gain, faster growth than the UK market and about £2.33 back per £1."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Four decades of effectiveness data in an IPA paper."
+      },
+      "why_it_works": "Leaving it in German made the origin the proof, so the brand borrowed a nation's engineering reputation. The phrase came from inside the company, so the product could always live up to it.",
+      "lesson": "Sometimes the best line is already on the factory wall; do not translate away its authority.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "avis-we-try-harder",
+      "company": "Avis",
+      "kind": "campaign",
+      "year": 1962,
+      "stage": null,
+      "line": "We try harder.",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://www.avis.com/en/about-avis/we-try-harder",
+        "https://www.startribune.com/avis-we-try-harder-most-brilliant-ad-slogan-of-20th-century/223173541/",
+        "https://Www.wikipedia.org/wiki/Avis_Rent_A_Car"
+      ],
+      "context": "Avis had not made a profit in years when CEO Robert Townsend hired DDB, whose ads admitted Avis was only No. 2 to Hertz. Sources date the launch to 1962 or 1963, and the full original framing was that being No. 2 is why you try harder.",
+      "moves": [
+        "flip-the-weakness",
+        "sell-it-in",
+        "inside-out",
+        "brand-as-character"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Honest, short and a promise staff could act on."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Widely reported to have turned a loss of about $3.2m into a profit of about $1.2m within a year; Avis still uses the line."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "The turnaround figures are retold, and Townsend's operational changes happened at the same time."
+      },
+      "why_it_works": "Admitting second place made every claim more believable and turned size into motivation. It also told employees what was expected of them.",
+      "lesson": "Own your rank honestly and turn it into a promise of effort.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "bp-beyond-petroleum",
+      "company": "BP",
+      "kind": "campaign",
+      "year": 2000,
+      "stage": null,
+      "line": "Beyond Petroleum",
+      "line_type": "north-star",
+      "source_status": "retold",
+      "sources": [
+        "https://www.adweek.com/creativity/beyond-petroleum-not-looking-so-slick-now-12733/",
+        "https://foreignpolicy.com/articles/2010/05/03/back_to_petroleum",
+        "https://benny.aeaweb.org/research/bp-oil-spill-advertising"
+      ],
+      "context": "Around 2000 Ogilvy repositioned British Petroleum around its initials and a sunburst logo, a rebrand reported at about $200m. Clean energy remained a small slice of BP's investment.",
+      "moves": [
+        "ride-the-wave",
+        "high-ground",
+        "take-up-a-cause"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "A clever reuse of the initials, but a promise the business was not built to keep."
+      },
+      "outcome": {
+        "result": "lost",
+        "line_link": "strong",
+        "note": "After the 2010 Deepwater Horizon spill the line became shorthand for greenwashing, though one study found it softened consumer backlash where it had run heavily."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The gap between line and business is a matter of public record."
+      },
+      "why_it_works": "It fails because the line claimed a future the company was not funding, so the first crisis turned it into evidence against BP. It shows a line can be judged against what you do.",
+      "lesson": "Never write a line your balance sheet will contradict.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "british-army-this-is-belonging",
+      "company": "British Army",
+      "kind": "campaign",
+      "year": 2017,
+      "stage": null,
+      "line": "This is belonging",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://www.marketingweek.com/armys-award-winning-brand-building-platform/",
+        "https://www.marketingweek.com/masters-awards-the-army-long-term-brand-building-excellence/",
+        "https://www.thedrum.com/news/2021/01/12/its-latest-drive-enough-pull-the-army-out-its-turnover-crisis"
+      ],
+      "context": "Army applications had plateaued and young people saw service as remote from their values. Karmarama, for Capita, studied past recruits and centred on the camaraderie soldiers value most.",
+      "moves": [
+        "find-the-silence",
+        "irrefutable-truth",
+        "sell-the-effect"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Swaps heroics for a human need, though belonging is claimable by many."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "strong",
+        "note": "Applications rose each year after launch per Marketing Week, but critics questioned targeting and retention."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Applications are not enlistments, and trade press is the main source."
+      },
+      "why_it_works": "It sold what soldiers actually talk about, mates, rather than combat, which opened the door to people who never pictured themselves as soldiers. It answered a fear (not fitting in) instead of selling an adventure.",
+      "lesson": "Sell the reason people stay, not the reason you think they join.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "btp-see-it-say-it-sorted",
+      "company": "British Transport Police and Department for Transport",
+      "kind": "campaign",
+      "year": 2016,
+      "stage": null,
+      "line": "See it. Say it. Sorted.",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.gov.uk/government/news/see-it-say-it-sorted-marks-a-decade-of-keeping-britains-railways-safe",
+        "https://www.gov.uk/government/news/new-national-rail-security-campaign-starts-today-see-it-say-it-sorted"
+      ],
+      "context": "A 2016 rail counter terrorism campaign asking passengers to report anything that felt wrong, later used to promote the 61016 text number for all kinds of crime. Many travellers find the announcement irritating.",
+      "moves": [
+        "sell-the-effect",
+        "framework-not-ad",
+        "hold-your-nerve"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Three beats that describe the whole action and promise it gets handled."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "The government reports texts to 61016 up almost tenfold since launch, over 1.5 million texts and almost 83,000 crimes recorded in a decade."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Behaviour is counted directly through the text service."
+      },
+      "why_it_works": "It turns a frightening topic into a tiny, safe task with a guaranteed ending. Its very repetitiveness, which people mock, is why everyone can recite it.",
+      "lesson": "If you want an action, write the action, and accept that memorable can mean annoying.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "got-milk",
+      "company": "California Milk Processor Board",
+      "kind": "campaign",
+      "year": 1993,
+      "stage": null,
+      "line": "got milk?",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://www.cbsnews.com/news/got-milk-ad-campaign-ends-after-20-years",
+        "https://www.mentalfloss.com/food/got-milk-ad-campaign-turns-25",
+        "https://www.huffpost.com/entry/got-milk-got-fired-5-valu_b_4938176"
+      ],
+      "context": "Goodby, Silverstein & Partners built the line on deprivation: you only notice milk when you run out. It became one of the best known lines in America and ran nationally for about 20 years.",
+      "moves": [
+        "research-sideways",
+        "irrefutable-truth",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Two words that dramatise the exact moment of need."
+      },
+      "outcome": {
+        "result": "lost",
+        "line_link": "weak",
+        "note": "Awareness reached about 90% in California, yet US milk consumption kept falling and the national campaign was dropped in 2014."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "Fame makes it look like a success, but the category goal of more milk drinking was not met."
+      },
+      "why_it_works": "The insight was real and the line perfect, but awareness was never milk's problem. Drinks with more convenience, flavour and health stories kept taking its place.",
+      "lesson": "A famous line cannot fix a problem that is not about attention.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "comparethemarket-simples",
+      "company": "Comparethemarket.com",
+      "kind": "campaign",
+      "year": 2009,
+      "stage": null,
+      "line": "Simples",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://lbbonline.com/news/simples-how-a-dodgy-pun-gave-us-more-than-a-decade-of-compare-the-meerkat",
+        "https://whito.co.uk/stolen-with-pride/compare-the-market-meerkat/",
+        "https://www.marketingweek.com/from-russia-with-brand-love/"
+      ],
+      "context": "A late entrant to UK price comparison with a generic name and expensive search terms. VCCP invented a meerkat confused by the name and gave him a catchphrase.",
+      "moves": [
+        "brand-as-character",
+        "flip-the-weakness",
+        "ideas-not-ads"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "A made up word that sums up the category promise and belongs to one character."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Secondary sources report visits up about 400% and a climb from 16th to 4th most visited insurance site."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "The figures are from trade write ups rather than the IPA paper itself."
+      },
+      "why_it_works": "The generic name was the weakness; a pun on it made the brand memorable and cheap to search for. The catchphrase carried the product promise in a word kids repeated.",
+      "lesson": "If your name is forgettable, build a character who makes it impossible to forget.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "de-beers-a-diamond-is-forever",
+      "company": "De Beers",
+      "kind": "campaign",
+      "year": 1947,
+      "stage": null,
+      "line": "A diamond is forever",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://www.sothebys.com/en/articles/how-de-beers-changed-the-diamond-market-with-one-simple-tagline",
+        "https://en.wikipedia.org/wiki/Mary_Frances_Gerety",
+        "https://www.nationalgeographic.com/premium/article/diamond-engagement-rings-history-debeers-marketing"
+      ],
+      "context": "After the war De Beers faced slumping US demand, and N.W. Ayer copywriter Frances Gerety wrote the line in 1947. It tied the stone to permanent love and quietly discouraged anyone from reselling.",
+      "moves": [
+        "reframe-the-category",
+        "irrefutable-truth",
+        "sell-the-effect"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "A product fact (hardness) becomes an emotional promise and a commercial moat in four words."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Advertising Age named it slogan of the century in 1999, and the diamond engagement ring became the norm in the US and later Japan."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "De Beers also controlled supply, so the line gets credit for a cartel's work too."
+      },
+      "why_it_works": "It makes a purchase about love that should last, so the size of the stone becomes a measure of commitment. It also keeps second hand stones off the market, protecting price.",
+      "lesson": "Attach the product's physical truth to the customer's deepest wish.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "dove-campaign-for-real-beauty",
+      "company": "Dove (Unilever)",
+      "kind": "campaign",
+      "year": 2004,
+      "stage": null,
+      "line": "Campaign for Real Beauty",
+      "line_type": "mission",
+      "source_status": "retold",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dove_Campaign_for_Real_Beauty",
+        "https://www.warc.com/en/campaigns/dove%3A-real-beauty---how-a-soap-brand-created-a-global-self-esteem-movement-cdb1a51f353f411bbf1c5a490e819d8e",
+        "https://creative.salon/articles/features/history-of-dove"
+      ],
+      "context": "Built on a global study that found only a tiny share of women (2% or 4% depending on the source) called themselves beautiful. Ogilvy created work showing ordinary women instead of models.",
+      "moves": [
+        "take-up-a-cause",
+        "research-sideways",
+        "walk-the-other-way",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": false,
+        "picturable": true,
+        "note": "A movement name more than a slogan, strong as a platform but rarely quoted on its own."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Widely retold as lifting Dove sales from about $2.5bn to $4bn within a few years; figures are not from Unilever filings."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Sales claims are secondary, and Unilever also sold brands like Lynx that contradicted the message."
+      },
+      "why_it_works": "It attacked the beauty industry's own standards, giving a soap brand a cause women could join. The research statistic made the cause feel urgent and true.",
+      "lesson": "A cause line works when your own research proves the problem is real.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "kodak-kodak-moment",
+      "company": "Eastman Kodak",
+      "kind": "campaign",
+      "year": null,
+      "stage": null,
+      "line": "Kodak moment",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://www.cam.ac.uk/research/news/the-rise-and-fall-of-kodaks-moment",
+        "https://www.salon.com/2012/01/06/why_the_kodak_moment_will_never_die",
+        "https://thedailyrecord.com/2012/01/19/former-trailblazer-kodak-files-for-chapter-11/"
+      ],
+      "context": "Kodak's advertising taught families that birthdays, holidays and trips had to be captured on film, and the phrase entered everyday speech. Kodak invented early digital photography but filed for Chapter 11 in January 2012.",
+      "moves": [
+        "sell-the-effect",
+        "reframe-the-category",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "The brand name became the noun for a precious moment."
+      },
+      "outcome": {
+        "result": "lost",
+        "line_link": "none",
+        "note": "The phrase survived in the language while the business went bankrupt, as photos moved from printing to sharing on screens."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The bankruptcy and the phrase's survival are both public record."
+      },
+      "why_it_works": "It owned the reason people take photos, which was a brilliant position while prints were the product. Cambridge research argues Kodak kept selling preservation when people had switched to sharing.",
+      "lesson": "Owning a moment in culture is worthless if you stop owning how people capture it.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "guinness-good-things-come-to-those-who-wait",
+      "company": "Guinness",
+      "kind": "campaign",
+      "year": 1998,
+      "stage": null,
+      "line": "Good things come to those who wait",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Good_things_come_to_those_who_wait_(Guinness)",
+        "https://www.marketingweek.com/guinness-surfer/",
+        "https://www.thedrum.com/news/world-s-best-ads-ever-2-the-classic-surfer-guinness-patience-everything"
+      ],
+      "context": "A Guinness pint takes about two minutes to pour, which drinkers saw as a hassle. AMV BBDO made the wait the point, and the 1999 Surfer ad tested poorly before the team ran it anyway.",
+      "moves": [
+        "flip-the-weakness",
+        "hold-your-nerve",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "A common proverb made ownable by a real product fact."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Surfer was voted best ad of all time in a 2002 poll; public sources give fame rather than sales figures for this era."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Creative fame is documented far better than commercial effect."
+      },
+      "why_it_works": "The slow pour was a complaint; the line turned it into anticipation and a ritual. Because it was true at every bar, the product proved the ad each time.",
+      "lesson": "Find the annoying fact about the product and make it the pleasure.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "loreal-because-youre-worth-it",
+      "company": "L'Oréal Paris",
+      "kind": "campaign",
+      "year": 1971,
+      "stage": null,
+      "line": "Because you're worth it",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.lorealparisusa.com/about-loreal-paris/because-youre-worth-it",
+        "https://www.fastcompany.com/91357087/author-of-loreal-iconic-tagline-gets-her-due"
+      ],
+      "context": "Written in 1971 by 23 year old McCann copywriter Ilon Specht for Préférence hair colour, with a woman speaking for herself instead of for a man's approval. It began as \"Because I'm worth it\" and the pronoun has since moved between I, we and you.",
+      "moves": [
+        "brand-as-character",
+        "take-up-a-cause",
+        "sell-the-effect",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Four words that justify a premium price and a point of view at once."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Used continuously for over 50 years and translated into 40 languages per L'Oréal; no public sales attribution found."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Longevity is documented, but its commercial effect is inferred rather than measured in public sources."
+      },
+      "why_it_works": "It answers the shopper's guilt about paying more with self respect instead of product claims. It came from the writer's own anger, so it sounds like a person, not a brand.",
+      "lesson": "If the line gives the buyer permission, the price stops being the argument.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "marmite-love-it-or-hate-it",
+      "company": "Marmite (Unilever)",
+      "kind": "campaign",
+      "year": 1996,
+      "stage": null,
+      "line": "Love it or hate it",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://ipa.co.uk/knowledge/case-studies/marmite-please-don-t-spread-it-thinly/",
+        "https://www.wikipedia.com/wiki/Marmite",
+        "https://www.marketingweek.com/marmite-the-marketing-story-even-the-haters-love"
+      ],
+      "context": "BMP DDB faced a declining market and lapsed users for a spread many people openly dislike. Often quoted as \"You either love it or hate it\"; the IPA Silver paper of 2002 covers this era but its public summary does not quote the line.",
+      "moves": [
+        "flip-the-weakness",
+        "walk-the-other-way",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "So ownable that \"Marmite\" became the British word for anything divisive."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "The IPA paper reports about 5% a year growth from 1995 to 2001 in a falling market and £53.5m of sales from £12.4m of advertising."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Effectiveness figures come from an IPA paper, even if the line's exact role is retold."
+      },
+      "why_it_works": "Instead of hiding that half the country hates it, the brand made the split the story, which made fans feel loyal and haters feel noticed. No other brand could say it.",
+      "lesson": "The objection everyone already has can be your most ownable line.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "mastercard-priceless",
+      "company": "Mastercard",
+      "kind": "campaign",
+      "year": 1997,
+      "stage": null,
+      "line": "There are some things money can't buy. For everything else, there's MasterCard.",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "https://newsroom.mastercard.com/news/perspectives/2022/priceless-mccann-mastercard/",
+        "https://en.wikipedia.org/wiki/Priceless_(advertising_campaign)"
+      ],
+      "context": "In the mid 1990s MasterCard was a distant second to Visa (around 26% of the US market against roughly 52%, per secondary sources) and moved the account to McCann in 1997. Joyce King Thomas's team saw status shifting from flashy goods to time with family and framed the card as paying for the ordinary things that lead to meaningful moments.",
+      "moves": [
+        "walk-the-other-way",
+        "irrefutable-truth",
+        "framework-not-ad",
+        "sell-the-effect"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "A payment brand admitting money is not everything is a surprise, and the list format makes it endlessly reusable."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Still running after 25 years in dozens of countries and widely parodied; Mastercard's own retrospective gives cultural rather than sales figures."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Its fame is clear but public sources rarely isolate its share effect, and the idea's originality is disputed in Latin American lawsuits."
+      },
+      "why_it_works": "A card company standing for what money cannot buy walks away from every competitor's talk of spending power. The receipt style structure lets any market or sponsorship slot into it.",
+      "lesson": "Say the thing your category is too scared to admit, then give it a structure others can reuse.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "nike-just-do-it",
+      "company": "Nike",
+      "kind": "campaign",
+      "year": 1988,
+      "stage": null,
+      "line": "Just Do It.",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Just_Do_It",
+        "https://www.npr.org/2022/10/06/1127032721/nike-just-do-it-slogan-success-dan-wieden-kennedy-dies",
+        "https://www.dezeen.com/2015/03/14/nike-just-do-it-slogan"
+      ],
+      "context": "In 1988 Nike was fighting Reebok and needed to reach beyond serious athletes. Dan Wieden has said he adapted it from a condemned man's last words; the first ad featured an 80 year old runner.",
+      "moves": [
+        "sell-the-effect",
+        "framework-not-ad",
+        "high-ground"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Three words that speak to every level of athlete and every excuse."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Retold figures put Nike's North American sport shoe share at 18% in 1988 and 43% in 1998."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Air Jordan and athlete endorsements drove growth too, and the share figures are secondary."
+      },
+      "why_it_works": "It talks to the moment of hesitation everyone has before exercise, so the brand becomes about the person, not the shoe. It is open enough to carry decades of different stories.",
+      "lesson": "Speak to the customer's inner obstacle, not your product's features.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "nokia-connecting-people",
+      "company": "Nokia",
+      "kind": "campaign",
+      "year": 1992,
+      "stage": null,
+      "line": "Connecting People",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://blogs.windows.com/devices/2013/04/09/what-connecting-people-really-means/",
+        "https://www.wikipedia.org/wiki/Nokia"
+      ],
+      "context": "Credited to Ove Strandberg and adopted in 1992 as Nokia moved from a conglomerate to a phone maker; Nokia's CMO called it a mission statement guiding the company for over 20 years. Nokia led the handset market for years, then lost it to the iPhone and Android and sold its phone business to Microsoft in 2013.",
+      "moves": [
+        "high-ground",
+        "sell-the-effect",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Warm and human in a technical category, though any network could claim it."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "weak",
+        "note": "It accompanied Nokia's rise to global leader and stayed while the phone business collapsed; the line did not change the outcome either way."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "Retellings credit the line for the rise and ignore that it could not stop the fall."
+      },
+      "why_it_works": "It claimed what phones are for rather than what they are, which suited the shift to mass mobile. But when the smartphone redefined connection, the company's products, not its words, decided the result.",
+      "lesson": "A great line describes the high ground; it cannot hold it for you when the product falls behind.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "red-bull-gives-you-wings",
+      "company": "Red Bull",
+      "kind": "campaign",
+      "year": null,
+      "stage": null,
+      "line": "Red Bull gives you wings",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://startuptalky.com/red-bull-tagline-history",
+        "https://www.wikipedia.org/wiki/Redbull",
+        "https://www.bevnet.com/magazine/issue/2017/red-bull-20"
+      ],
+      "context": "Red Bull launched in Austria in 1987 as a new kind of drink, and agency Kastner & Partners is credited with the line. Dates for first use vary between launch and 1997.",
+      "moves": [
+        "sell-the-effect",
+        "ideas-not-ads",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Sells the feeling, not the ingredients, and stretches naturally to air races and space jumps."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Red Bull became the global energy drink leader; in 2014 it settled a US class action over the line's implied claims for about $13m."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Events and sponsorships built the brand as much as the line."
+      },
+      "why_it_works": "The metaphor promises lift without a medical claim and gives every stunt a reason to exist. It shows how a line can become a content strategy.",
+      "lesson": "Pick a metaphor you can stage in the real world, not just say.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "sainsburys-try-something-new-today",
+      "company": "Sainsbury's",
+      "kind": "campaign",
+      "year": 2005,
+      "stage": null,
+      "line": "Try something new today",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "https://ipa.co.uk/knowledge/case-studies/sainsbury-s-how-an-idea-helped-make-sainsbury-s-great-again/",
+        "https://www.warc.com/content/article/ipa/sainsburys---making-sainsburys-great-again/en-gb/82675"
+      ],
+      "context": "Sainsbury's needed a sales led recovery and AMV BBDO found shoppers were on autopilot, buying and cooking the same things every week. The line asked for one small change per trip rather than a switch of supermarket.",
+      "moves": [
+        "business-first",
+        "irrefutable-truth",
+        "framework-not-ad",
+        "inside-out"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "A simple instruction that maps exactly onto the commercial maths of one extra item per basket."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "IPA Gold (Best Integration) 2008, crediting the idea with about £2.5bn extra revenue and roughly £1.14 more per shopper per trip."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The IPA paper ties the line to the extra spend per trip with econometrics, not just retelling."
+      },
+      "why_it_works": "The goal was tiny and measurable: get each shopper to add one new thing. The line turns that business target into a friendly nudge that staff, recipes and store layout could all deliver.",
+      "lesson": "Find the smallest behaviour change that moves the numbers, then make the line that behaviour.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "specsavers-shouldve-gone-to-specsavers",
+      "company": "Specsavers",
+      "kind": "campaign",
+      "year": 2002,
+      "stage": null,
+      "line": "Should've gone to Specsavers",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "https://ipa.co.uk/knowledge/case-studies/should-ve-gone-to-specsavers-a-far-sighted-view-of-advertising-s-role-in-building-a-business-over-30-years/",
+        "https://www.thedrum.com/awards-case-study/how-specsavers-brought-back-should-ve-gone-with-bang"
+      ],
+      "context": "A value optician chain launched in 1984 needed to build a national brand in a category people put off visiting. From 2002 it framed bad eyesight as a source of comic mishaps rather than a medical worry.",
+      "moves": [
+        "framework-not-ad",
+        "brand-as-character",
+        "sell-the-effect"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "The brand name sits inside a punchline the public now uses about anyone's blunder."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "IPA Gold 2014 paper credits about £500m of advertising over 30 years with around £1.1bn incremental profit; the line is the long running constant."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Long run econometrics in an IPA Gold paper, though the paper credits the whole programme, not the line alone."
+      },
+      "why_it_works": "Any mistake can become an ad, so the format never runs out and the brand name lands every time. It turns a dull health errand into a joke people repeat for free.",
+      "lesson": "Put your name inside a phrase people will say about each other.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "volkswagen-think-small",
+      "company": "Volkswagen",
+      "kind": "campaign",
+      "year": 1959,
+      "stage": null,
+      "line": "Think small.",
+      "line_type": "tagline",
+      "source_status": "retold",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Think_Small",
+        "https://hagerty.com/media/?p=682"
+      ],
+      "context": "Selling a small, odd looking German car to post war America, where big cars meant status. DDB's Julian Koenig and Helmut Krone made a headline of the car's smallness with lots of white space.",
+      "moves": [
+        "walk-the-other-way",
+        "flip-the-weakness",
+        "brand-as-character"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Two words that reverse the whole category's values."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Ad Age ranked the campaign the best of the 20th century, and US Beetle sales climbed through the 1960s past a million a year by 1968."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Sales figures vary by source and the Beetle was already growing before the ads."
+      },
+      "why_it_works": "It treated the buyer as smart enough to reject showy excess, making the small car a choice not a compromise. The honesty and wit gave the brand a personality nobody else in Detroit had.",
+      "lesson": "When the category worships one value, champion its opposite.",
+      "strand": "campaigns"
+    },
+    {
+      "id": "boom-sustainable-supersonic-travel",
+      "company": "Boom Supersonic",
+      "kind": "startup",
+      "year": 2016,
+      "stage": "yc-application",
+      "line": "Economically and environmentally sustainable supersonic travel",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.ycombinator.com/companies/boom"
+      ],
+      "context": "A Winter 2016 YC company building a supersonic airliner, the first since Concorde. The one-liner tries to answer both reasons Concorde died, cost and noise or fuel.",
+      "moves": [
+        "flip-the-weakness",
+        "high-ground"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": false,
+        "picturable": true,
+        "note": "'Supersonic travel' paints Concorde instantly, but the two adverbs in front bury it."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "none",
+        "note": "Its XB-1 demonstrator flew supersonic in 2025; the Overture airliner is not yet in service."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Judged before the airliner exists, so it could go either way."
+      },
+      "why_it_works": "The noun phrase 'supersonic travel' carries the picture (London to New York in half the time) and the investor objections are handled up front. The qualifiers make it read like a defence, not a dream; 'Concorde, but affordable' would land faster.",
+      "lesson": "Put the picture first and the objection handling second.",
+      "strand": "picturable"
+    },
+    {
+      "id": "boston-dynamics-most-capable-robots",
+      "company": "Boston Dynamics",
+      "kind": "startup",
+      "year": null,
+      "stage": "later",
+      "line": "Boston Dynamics' mission is to deliver the world's most capable robots, creating value for customers.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://bostondynamics.com/about/"
+      ],
+      "context": "The company famous for viral videos of dancing and backflipping robots, now owned by Hyundai and selling Spot and Stretch to industry.",
+      "moves": [
+        "business-first"
+      ],
+      "craft": {
+        "score": 1,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "'Creating value for customers' is the corporate phrase every company could write."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "none",
+        "note": "World famous brand, sold twice (to Google, SoftBank, then Hyundai), commercial traction slower than fame."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Nobody remembers it, which is the point."
+      },
+      "why_it_works": "Fails: the most picturable robots on earth, described with no picture at all. Its videos do the work its words don't.",
+      "lesson": "Never let the mission be less vivid than your YouTube channel.",
+      "strand": "picturable"
+    },
+    {
+      "id": "charge-robotics-robots-that-build-solar-farms",
+      "company": "Charge Robotics",
+      "kind": "startup",
+      "year": 2021,
+      "stage": "yc-application",
+      "line": "Robots that build solar farms",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.ycombinator.com/companies/charge-robotics"
+      ],
+      "context": "A Summer 2021 YC company automating the slow, labour heavy job of installing utility scale solar. The bottleneck for clean energy is increasingly the build, not the panels.",
+      "moves": [
+        "sell-the-effect",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Five words, a concrete machine doing a concrete job in a place you can see from the air."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "none",
+        "note": "Still listed on YC's directory; no public outcome checked here."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The line was taken from YC's own page, not chosen after success."
+      },
+      "why_it_works": "Noun, verb, object: you see robot arms bolting panels in a field before you finish reading. The size of the problem (the energy transition needs a lot of solar farms built fast) is implied by the picture itself.",
+      "lesson": "Name the machine, the verb and the thing that ends up existing.",
+      "strand": "picturable"
+    },
+    {
+      "id": "cruise-self-driving-cars",
+      "company": "Cruise",
+      "kind": "startup",
+      "year": 2014,
+      "stage": "yc-application",
+      "line": "Self-driving cars.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.ycombinator.com/companies/cruise"
+      ],
+      "context": "Cruise joined YC in Winter 2014 with a three word one-liner. The category name and the company's pitch were the same thing.",
+      "moves": [
+        "ride-the-wave",
+        "high-ground"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Instantly picturable, but any company in the category could say it."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "weak",
+        "note": "Acquired by GM in 2016; GM stopped funding the Cruise robotaxi business in December 2024."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Cruise is remembered for both the big exit and the shutdown, which colours how the line reads."
+      },
+      "why_it_works": "Three words carry a whole future: an empty driver's seat. It works for an early category land grab, but it gives no reason to pick this team over any other.",
+      "lesson": "A category name is picturable, but it is not ownable.",
+      "strand": "picturable"
+    },
+    {
+      "id": "duolingo-best-education-universally-available",
+      "company": "Duolingo",
+      "kind": "startup",
+      "year": 2021,
+      "stage": "later",
+      "line": "Our mission is and always will be to develop the best education in the world and make it universally available.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://blog.duolingo.com/duolingo-ipo",
+        "https://www.sec.gov/Archives/edgar/data/1562088/000162828021013065/duolingos-1.htm"
+      ],
+      "context": "Luis von Ahn's founder letter in the 2021 S-1; the filing's summary uses the shorter form without 'is and always will be'. Behind it is his point that the rich buy education and the poor can't.",
+      "moves": [
+        "take-up-a-cause",
+        "irrefutable-truth"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "Noble and clear, but 'best education' and 'universally available' are abstractions; the owl does the picturing."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Listed in 2021 and became the top grossing education app; the free product carried the mission."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Quoted admiringly because Duolingo won; many edtech companies had near identical missions."
+      },
+      "why_it_works": "It is a strong cause, free education for everyone, which is easy to agree with. It works as a mission inside the company, but as a pitch line it lacks a scene; 'a free app that teaches anyone a language' would paint one.",
+      "lesson": "A cause is not a picture; add who and what you'd see.",
+      "strand": "picturable"
+    },
+    {
+      "id": "figure-general-purpose-humanoid-robot",
+      "company": "Figure",
+      "kind": "startup",
+      "year": null,
+      "stage": "later",
+      "line": "Figure 03 is a general purpose humanoid robot for every day.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.figure.ai/"
+      ],
+      "context": "A humanoid robot company whose homepage now leads with home help. Its headline pairs this line with one saying the future of home help is here.",
+      "moves": [
+        "sell-the-effect",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": true,
+        "note": "'Humanoid robot' paints the picture; 'general purpose' is spec sheet language that blurs it."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "none",
+        "note": "Private, heavily funded; no outcome checked here."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Current copy, judged as written."
+      },
+      "why_it_works": "A humanoid in your kitchen is easy to picture, and the companion line about home help gives the scene. 'General purpose' is true but makes the image vaguer, since it doesn't show the robot doing anything.",
+      "lesson": "Show the robot doing one chore; 'general purpose' hides the picture.",
+      "strand": "picturable"
+    },
+    {
+      "id": "gecko-robotics-ai-robotics-built-world",
+      "company": "Gecko Robotics",
+      "kind": "startup",
+      "year": 2016,
+      "stage": "later",
+      "line": "AI + Robotics for the Built World",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.ycombinator.com/companies/gecko-robotics"
+      ],
+      "context": "A Winter 2016 YC company whose robots climb boilers, tanks and pipes to inspect them. The current one-liner has moved up to an abstract platform claim.",
+      "moves": [
+        "high-ground"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": false,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "'Built world' gestures at everything and shows nothing; the wall climbing robot is gone."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "none",
+        "note": "Grew into a large industrial robotics company; the line came after the success, not before."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Grown companies can afford abstract lines; a startup copying this would vanish."
+      },
+      "why_it_works": "Fails as a picture: two buzzwords and a category, no verb. The company's name (a gecko clinging to a wall) is more picturable than its line.",
+      "lesson": "Abstract platform lines are a luxury of scale; start with the gecko on the wall.",
+      "strand": "picturable"
+    },
+    {
+      "id": "impossible-foods-replace-animals-by-2035",
+      "company": "Impossible Foods",
+      "kind": "startup",
+      "year": 2020,
+      "stage": "later",
+      "line": "completely replace the use of animals as a food production technology by 2035",
+      "line_type": "north-star",
+      "source_status": "retold",
+      "sources": [
+        "https://vegnews.com/2020/12/impossible-foods-ceo-is-dead-serious-about-making-all-food-animals-obsolete-by-2035",
+        "https://vegconomist.com/companies-and-portraits/impossible-foods-ceo-pat-brown-wants-to-replace-animals-as-food-source-by-2035/"
+      ],
+      "context": "Pat Brown's stated goal, voiced at Web Summit 2020 and on the company's site, wording varies between tellings. He calls animals a food production technology to frame cows as an outdated machine.",
+      "moves": [
+        "reframe-the-category",
+        "take-up-a-cause"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "A world with no livestock farms by a date is a vivid, shocking picture; 'food production technology' is the clever reframe."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "weak",
+        "note": "Impossible became a major brand, but plant based meat sales slowed and animal farming has not shrunk."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "With the date approaching and no sign of it happening, the line now reads as overreach."
+      },
+      "why_it_works": "Calling a cow a technology makes replacing it sound like an upgrade, and the deadline makes it concrete. The risk is a dated, measurable promise that the world can check.",
+      "lesson": "A deadline makes a vision vivid, and also makes it checkable.",
+      "strand": "picturable"
+    },
+    {
+      "id": "monumental-robots-that-lay-bricks",
+      "company": "Monumental",
+      "kind": "startup",
+      "year": null,
+      "stage": "early",
+      "line": "Monumental builds autonomous robots that lay bricks on real construction sites today.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.monumental.co/"
+      ],
+      "context": "An Amsterdam company tackling the shortage of bricklayers with site robots. Construction robotics has a long history of lab demos, so the line stresses real sites, today.",
+      "moves": [
+        "sell-the-effect",
+        "flip-the-weakness"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "The core image is perfect; 'real' and 'today' answer the sceptic but make it longer."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "none",
+        "note": "Private company; no outcome checked."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Current homepage copy, judged as written."
+      },
+      "why_it_works": "Robots laying bricks is an image everyone already has, the brick wall, with a surprising worker swapped in. Adding 'on real construction sites today' pre-empts the obvious objection that it's a demo.",
+      "lesson": "Swap a surprising worker into a scene everyone already knows.",
+      "strand": "picturable"
+    },
+    {
+      "id": "neuralink-restore-autonomy",
+      "company": "Neuralink",
+      "kind": "startup",
+      "year": null,
+      "stage": "later",
+      "line": "This technology will restore autonomy to those with unmet medical needs and unlock new dimensions of human potential.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://neuralink.com/"
+      ],
+      "context": "Neuralink builds brain implants; its first patients control computers by thought. Musk talks about symbiosis with AI, but the site uses careful medical language.",
+      "moves": [
+        "take-up-a-cause",
+        "high-ground"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": false,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "The real picture (a paralysed person moving a cursor by thinking) is astonishing; the line hides it behind 'unmet medical needs'."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "none",
+        "note": "Human trials under way; no outcome yet."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Current copy."
+      },
+      "why_it_works": "Fails: a company with perhaps the most picturable product of all describes it in hospital policy language. Regulators may need that; investors and the public remember the video of a patient playing chess by thought.",
+      "lesson": "If your demo is a miracle, describe the demo.",
+      "strand": "picturable"
+    },
+    {
+      "id": "oura-live-healthier-longer",
+      "company": "Oura",
+      "kind": "startup",
+      "year": null,
+      "stage": "later",
+      "line": "Our mission is to empower people to live healthier, longer.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://ouraring.com/about-us"
+      ],
+      "context": "The smart ring maker's current mission; other language versions of the page say making health a daily practice. The product is a ring that tracks sleep and readiness.",
+      "moves": [
+        "sell-the-effect",
+        "high-ground"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "'Empower' and 'healthier' could belong to any wellness brand; the ring never appears."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "none",
+        "note": "Oura grew into the best known smart ring brand; the product did that, not the mission."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Generic enough that hindsight changes nothing."
+      },
+      "why_it_works": "Fails as picturable: no object, no scene, a verb ('empower') that describes nothing visible. Compare 'a ring that tells you how you slept', which anyone could see.",
+      "lesson": "'Empower' is where pictures go to die.",
+      "strand": "picturable"
+    },
+    {
+      "id": "routant-last-mile-agents-as-a-service",
+      "company": "Routant",
+      "kind": "startup",
+      "year": 2026,
+      "stage": "yc-application",
+      "line": "Last mile deployment and connectivity for Agents as a Service",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.ycombinator.com/companies/routant"
+      ],
+      "context": "A Fall 2026 YC company. Its description opens with a sharper idea, that AI agents won't stay inside the companies that build them, but the one-liner is stacked jargon.",
+      "moves": [
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 1,
+        "clear": false,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "Four borrowed terms ('last mile', 'deployment', 'connectivity', 'as a Service') and no scene."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "none",
+        "note": "Too early to say."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Judged at the start."
+      },
+      "why_it_works": "Fails: a stranger can't tell who uses it or what changes in the world. Its own first description sentence (agents leaving home) is the picturable line hiding in plain sight.",
+      "lesson": "Check whether your second sentence is a better first line.",
+      "strand": "picturable"
+    },
+    {
+      "id": "spacex-make-life-multiplanetary",
+      "company": "SpaceX",
+      "kind": "startup",
+      "year": 2026,
+      "stage": "later",
+      "line": "to build the systems and technologies necessary to make life multiplanetary",
+      "line_type": "mission",
+      "source_status": "retold",
+      "sources": [
+        "https://fortune.com/2026/05/20/spacex-ipo-filing-s1-total-addressable-market-make-life-multiplanetary/"
+      ],
+      "context": "The mission at the top of SpaceX's 2026 IPO filing, as Fortune quoted it; the full sentence goes on to understanding the universe and extending the light of consciousness to the stars. 'Making life multiplanetary' has been Musk's shorthand for years.",
+      "moves": [
+        "high-ground",
+        "take-up-a-cause"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "'Multiplanetary' is one invented word that holds a whole picture: a city on Mars."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "SpaceX filed for its IPO in 2026; the filing itself leads with this mission."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Success makes an outlandish mission look prophetic; the same line from a failed company would read as fantasy."
+      },
+      "why_it_works": "It makes the stakes (one planet is one point of failure) and the picture (people living on Mars) the same thing. Every rocket, reusable booster and satellite becomes a step towards an image anyone can hold.",
+      "lesson": "Give the end state a single word people can see.",
+      "strand": "picturable"
+    },
+    {
+      "id": "tesla-accelerate-transition-sustainable-energy",
+      "company": "Tesla",
+      "kind": "startup",
+      "year": 2016,
+      "stage": "later",
+      "line": "Our mission is to accelerate the world's transition to sustainable energy.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://sec.gov/Archives/edgar/data/1318605/000095017023001409/tsla-20221231.htm"
+      ],
+      "context": "Tesla changed its mission from sustainable transport to sustainable energy in 2016 as it took on solar and batteries; the wording appears in its 10-K. It frames the company as speeding up something already happening.",
+      "moves": [
+        "ride-the-wave",
+        "high-ground"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": false,
+        "note": "Admired for its ambition, but 'transition to sustainable energy' is a policy phrase, not a scene."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Tesla became the most valuable car maker; the cars and Musk did more than the mission line."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "The mission is quoted as great because Tesla won; the words alone are abstract."
+      },
+      "why_it_works": "'Accelerate' is clever positioning: Tesla doesn't need to do it all, just speed it up. But nobody can picture 'a transition', which is why the cars themselves did the picturing.",
+      "lesson": "A famous mission can be abstract if the product is the picture; a startup without the product can't afford that.",
+      "strand": "picturable"
+    },
+    {
+      "id": "waymo-worlds-most-trusted-driver",
+      "company": "Waymo",
+      "kind": "startup",
+      "year": null,
+      "stage": "later",
+      "line": "Our mission is to be the world's most trusted driver.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://waymo.com/company/"
+      ],
+      "context": "Alphabet's self-driving unit, whose problem is not whether the car can drive but whether people will get in. The line casts the software as a driver.",
+      "moves": [
+        "reframe-the-category",
+        "brand-as-character"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Makes software a person in the front seat; you picture a driver you'd hand your kids to."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Waymo runs paid driverless rides in several US cities while rivals such as Cruise pulled back."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Safety record makes it read well now; the same line after a bad crash would sting."
+      },
+      "why_it_works": "It turns an engineering product into a role everyone understands, a driver, and names the one quality that matters in that seat. It reframes the race from autonomy to trust.",
+      "lesson": "Cast the technology as a familiar person doing a familiar job.",
+      "strand": "picturable"
+    },
+    {
+      "id": "zipline-deliver-urgent-medical-products",
+      "company": "Zipline",
+      "kind": "startup",
+      "year": 2017,
+      "stage": "early",
+      "line": "our mission is to deliver urgent medical products to people in difficult to reach and remote places.",
+      "line_type": "mission",
+      "source_status": "retold",
+      "sources": [
+        "https://techcrunch.com/2017/12/25/using-drones-to-build-the-ambulance-fleet-of-the-future/"
+      ],
+      "context": "Co-founder Keller Rinaudo's words in a 2017 interview, after Zipline began flying blood to hospitals in Rwanda by drone in 2016. In the same breath he called it instant delivery for the planet.",
+      "moves": [
+        "take-up-a-cause",
+        "sell-the-effect"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": false,
+        "picturable": true,
+        "note": "The picture (blood dropping by parachute to a remote clinic) is vivid, though the wording is long."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Became Rwanda's national drone service provider in 2022 and expanded into other countries and US delivery."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The medical drone story was told from the first flights, not added later."
+      },
+      "why_it_works": "Urgent medicine plus remote place makes both the image and the stakes obvious: someone will die without this delivery. It made a drone company look like an ambulance service, not a gadget.",
+      "lesson": "Pick the most urgent cargo; the stakes become the picture.",
+      "strand": "picturable"
+    },
+    {
+      "id": "zipline-we-give-people-more-time",
+      "company": "Zipline",
+      "kind": "startup",
+      "year": null,
+      "stage": "later",
+      "line": "We give people more time",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.zipline.com/about"
+      ],
+      "context": "Zipline's current about page, after it moved from medical drops in Africa to home delivery in the US. The line now sells the benefit, not the drone.",
+      "moves": [
+        "sell-the-effect",
+        "irrefutable-truth"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": false,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": false,
+        "note": "Lovely sentiment, but a meditation app or a dishwasher could say it."
+      },
+      "outcome": {
+        "result": "not stated",
+        "line_link": "none",
+        "note": "Company is growing; no link to this line."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Current copy."
+      },
+      "why_it_works": "Fails as a pitch line: without the drone or the delivery there's nothing to see, and nothing only Zipline could claim. Contrast with its earlier mission, which you could see.",
+      "lesson": "Sell the effect, but keep the noun in shot.",
+      "strand": "picturable"
+    },
+    {
+      "id": "airbnb-forget-hotels-stay-with-a-local",
+      "company": "AirBed & Breakfast (Airbnb)",
+      "kind": "startup",
+      "year": 2008,
+      "stage": "early",
+      "line": "Forget hotels. Stay with a local when traveling",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20081202005004/http://airbedandbreakfast.com:80/"
+      ],
+      "context": "In December 2008, before YC, the homepage title read \"Better Than a Cheap Hotel\" and the hero set locals against hotels; the site was still called AirBed & Breakfast. Today Airbnb sells belonging and whole homes, and YC lists it as \"Book accommodations around the world.\"",
+      "moves": [
+        "walk-the-other-way",
+        "irrefutable-truth"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Names the enemy and the alternative in six words, though \"better than a cheap hotel\" undersold it."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Airbnb joined YC in winter 2009 and became a public company; the line was dropped as the brand grew."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Investors famously passed on this same framing, so the clarity alone did not win the room."
+      },
+      "why_it_works": "It defines the product by what you stop doing, which needs no explanation. The local, not the room, is the hook, and that stayed the brand's core for years.",
+      "lesson": "Say what people can quit, then what they get instead.",
+      "strand": "startups"
+    },
+    {
+      "id": "airbnb-book-rooms-with-locals-deck",
+      "company": "Airbnb",
+      "kind": "startup",
+      "year": 2008,
+      "stage": "seed",
+      "line": "Book rooms with locals, rather than hotels.",
+      "line_type": "one-liner",
+      "source_status": "retold",
+      "sources": [
+        "https://www.inc.com/kayla-matthews/4-pitch-deck-strategies-to-steal-from-airbnb.html",
+        "https://slidebean.com/blog/pitch-deck-case-study-airbnb",
+        "https://www.slideshare.net/ryangum/airbnb-pitch-deck-from-2008"
+      ],
+      "context": "The seed deck the founders used to raise their first angel money opens with this line, as reported by Inc and pitch deck teardowns; the slideshare copy we opened shows only slide headings in its text, and dates vary between 2008 and 2009.",
+      "moves": [
+        "walk-the-other-way",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Verb, product, contrast: a stranger can repeat it straight back."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Reported to have helped raise roughly $600k after YC; the deck is now a template that founders copy."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "The deck is famous because Airbnb won, and several well known investors turned the same pitch down."
+      },
+      "why_it_works": "It fits the whole business model in one sentence with a clear villain. It also shows the brief need not sound big: the size came from the market slide, not the line.",
+      "lesson": "A clear contrast beats a grand claim on slide one.",
+      "strand": "startups"
+    },
+    {
+      "id": "anthropic-reliable-interpretable-steerable",
+      "company": "Anthropic",
+      "kind": "startup",
+      "year": 2021,
+      "stage": "early",
+      "line": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20210601225346/https://www.anthropic.com/",
+        "https://www.anthropic.com/news/anthropic-raises-124-million-to-build-more-reliable-general-ai-systems"
+      ],
+      "context": "In June 2021, with a $124m Series A and no product, this was the site's description. Today Anthropic sells Claude to people and businesses, with safety still at the front.",
+      "moves": [
+        "take-up-a-cause",
+        "walk-the-other-way"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": false,
+        "picturable": false,
+        "note": "Three precise adjectives that only make sense to people who already worry about AI."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Safety as a stance attracted researchers and enterprise buyers and stayed central as the company grew."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The stance was stated at founding and kept."
+      },
+      "why_it_works": "In a race to be most capable it picks a different axis, trust, and names it as the company. The cost is that a stranger can't picture what \"steerable\" means.",
+      "lesson": "Pick a different axis from the race and put it in your name.",
+      "strand": "startups"
+    },
+    {
+      "id": "coinbase-easiest-way-to-get-started-with-bitcoin",
+      "company": "Coinbase",
+      "kind": "startup",
+      "year": 2012,
+      "stage": "early",
+      "line": "Coinbase is the easiest way to get started with Bitcoin.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20120920091115/https://coinbase.com/"
+      ],
+      "context": "In September 2012, freshly out of YC and in beta as a hosted bitcoin wallet, the page also said \"Welcome to the future of money!\" Today Coinbase speaks of updating the financial system and economic freedom.",
+      "moves": [
+        "ride-the-wave",
+        "sell-the-effect"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Owns the beginner's on-ramp in a market of experts."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Ease of entry for newcomers became Coinbase's core position and it went public in 2021."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Its fate tracked the bitcoin price as much as any positioning."
+      },
+      "why_it_works": "In a scary, technical market, \"easiest\" and \"get started\" speak straight to the person who hasn't bought yet. The big claim sits one line below, so the clear one leads.",
+      "lesson": "In a frightening new market, be the front door.",
+      "strand": "startups"
+    },
+    {
+      "id": "dropbox-throw-away-your-usb-drive",
+      "company": "Dropbox",
+      "kind": "startup",
+      "year": 2007,
+      "stage": "yc-application",
+      "line": "Throw away your USB drive",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "https://news.ycombinator.com/item?id=8863"
+      ],
+      "context": "Drew Houston posted his YC application with a demo on Hacker News in April 2007 under the title \"My YC app: Dropbox - Throw away your USB drive\". Today Dropbox sells itself as a workspace for teams, far beyond file sync.",
+      "moves": [
+        "sell-the-effect",
+        "walk-the-other-way"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "An instruction with a physical object everyone owned and hated losing."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Dropbox got into YC that summer and later listed publicly."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "It is the founder's own words, published before anyone knew Dropbox would matter."
+      },
+      "why_it_works": "It tells you what to do, not what the product is, and the object you throw away makes the benefit instant. It is small, but it makes the old way feel stupid.",
+      "lesson": "Name the thing in their pocket they get to throw away.",
+      "strand": "startups"
+    },
+    {
+      "id": "dropbox-synchronizes-files-yc-application",
+      "company": "Dropbox",
+      "kind": "startup",
+      "year": 2007,
+      "stage": "yc-application",
+      "line": "Dropbox synchronizes files across your/your team's computers.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://www.ycombinator.com/apply/dropbox"
+      ],
+      "context": "The answer to \"what is your company going to make\" in the application for YC's summer 2007 batch, which YC publishes. The same founder wrote the far punchier HN title for the same application.",
+      "moves": [
+        "business-first"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "Accurate and plain; it says what it does, not why you'd care."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "The application got in, carried by the demo and the founder's track record more than this sentence."
+      },
+      "hindsight_risk": {
+        "level": "high",
+        "reason": "Many applications with lines this plain were rejected; the line was not the reason."
+      },
+      "why_it_works": "For a partner reading hundreds of forms, plain beats clever: no jargon, one verb. But a competitor could write it word for word, which is why the HN version travelled further.",
+      "lesson": "Write the plain line for the form and the vivid one for the crowd.",
+      "strand": "startups"
+    },
+    {
+      "id": "elevenlabs-long-format-speech-any-voice",
+      "company": "ElevenLabs",
+      "kind": "startup",
+      "year": 2023,
+      "stage": "pre-launch",
+      "line": "The first platform for generating long format speech in any voice and in any language.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "https://web.archive.org/web/20230108110616/https://www.elevenlabs.io/"
+      ],
+      "context": "In January 2023, just before its public beta, the site called itself a \"Voice Generation Research Lab\" aimed at creators and publishers. Today ElevenLabs sells voice AI for agents, dubbing and enterprises.",
+      "moves": [
+        "high-ground",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": false,
+        "picturable": true,
+        "note": "\"Any voice, any language\" is vivid; \"long format\" and \"first platform\" are jargon."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "It became a leading voice AI company within two years."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Quality of the voices did the selling; the line is fairly generic."
+      },
+      "why_it_works": "\"Any voice and any language\" makes the size obvious without stating a market. The rest reads like a spec sheet.",
+      "lesson": "Lead with the \"any\" that shows the size.",
+      "strand": "startups"
+    },
+    {
+      "id": "figma-collaborative-interface-design-tool",
+      "company": "Figma",
+      "kind": "startup",
+      "year": 2015,
+      "stage": "pre-launch",
+      "line": "The Collaborative Interface Design Tool.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20151218161836/https://www.figma.com/"
+      ],
+      "context": "In December 2015 Figma had just come out of stealth with a waiting list and most features marked coming 2016; the second headline was \"Design, meet the internet.\" Today it pitches itself as a platform for the whole product team, well beyond designers.",
+      "moves": [
+        "reframe-the-category",
+        "ride-the-wave"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "One adjective, collaborative, carries the whole thesis against desktop tools."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Multiplayer design became the category standard and Figma went public."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The bet on collaboration was explicit before launch, not reconstructed."
+      },
+      "why_it_works": "It accepts the existing category (interface design tool) and changes what it competes on with one word. \"Design, meet the internet\" adds the wave it rides.",
+      "lesson": "Keep the category and add the one word that changes it.",
+      "strand": "startups"
+    },
+    {
+      "id": "google-organize-the-worlds-information",
+      "company": "Google",
+      "kind": "startup",
+      "year": 1999,
+      "stage": "early",
+      "line": "Google's mission is to organize the world's information, making it universally accessible and useful.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/19991105194818/http://www.google.com:80/company.html",
+        "https://about.google/our-story/"
+      ],
+      "context": "By November 1999, months after its $25m round from Kleiner Perkins and Sequoia, a company that only did web search had this on its profile page. Today's wording is \"to organize the world's information and make it universally accessible and useful.\"",
+      "moves": [
+        "high-ground",
+        "framework-not-ad"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Vastly bigger than the product, yet every word is plain."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "The mission has survived 25 years almost unchanged and justified maps, books, mail and more."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "It is on the company's own site in 1999 and still in use."
+      },
+      "why_it_works": "It claims the purpose behind search rather than search itself, so every later product fits inside it. The scale sounds absurd for a search box, which is what makes it memorable.",
+      "lesson": "Claim the job behind your product, not the product.",
+      "strand": "startups"
+    },
+    {
+      "id": "instagram-share-your-life-through-pictures",
+      "company": "Instagram",
+      "kind": "startup",
+      "year": 2010,
+      "stage": "early",
+      "line": "It's a fast, beautiful and fun way to share your life with friends through a series of pictures.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20101031203116/http://instagr.am/"
+      ],
+      "context": "Weeks after the October 2010 iPhone launch, under the company name Burbn, the page ended with \"It's photo sharing, reinvented.\" Instagram later became a broad visual and video network owned by Meta.",
+      "moves": [
+        "sell-the-effect"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": true,
+        "note": "Three adjectives do the work; filters, the real hook, come in the next sentence."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Instagram was bought by Facebook for about $1bn in 2012, driven by growth rather than the line."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Plenty of failed photo apps described themselves almost identically."
+      },
+      "why_it_works": "\"Share your life\" sells the effect, not the camera. But fast, beautiful and fun are adjectives any rival could claim, so the product had to carry it.",
+      "lesson": "Adjectives are borrowed; the mechanic is what you own.",
+      "strand": "startups"
+    },
+    {
+      "id": "midjourney-expanding-imaginative-powers",
+      "company": "Midjourney",
+      "kind": "startup",
+      "year": 2022,
+      "stage": "early",
+      "line": "Midjourney is an independent research lab exploring new mediums of thought and expanding the imaginative powers of the human species.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20221107182352/https://www.midjourney.com/"
+      ],
+      "context": "By November 2022 Midjourney was a small, self-funded team running an image generator inside Discord. It still uses much the same language.",
+      "moves": [
+        "high-ground",
+        "brand-as-character"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": false,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Grand and strange in a way only this company would say; you don't learn it makes pictures."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "Midjourney became highly profitable without outside funding."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Without the product's images the line would sound like vapour."
+      },
+      "why_it_works": "It frames image generation as human imagination amplified, a story bigger than any feature. It works because the product showed itself; as a cold pitch it would confuse.",
+      "lesson": "Go grand only when the demo explains itself.",
+      "strand": "startups"
+    },
+    {
+      "id": "notion-tool-for-modern-thinkers",
+      "company": "Notion",
+      "kind": "startup",
+      "year": 2016,
+      "stage": "early",
+      "line": "A tool for notes, documents, and knowledge bases – made for modern thinkers.",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20160616122804/https://www.notion.so/"
+      ],
+      "context": "This was the page title in June 2016, soon after Notion 1.0 launched and before the 2018 relaunch that brought databases and wiki features. It now sells itself as a connected workspace with AI.",
+      "moves": [
+        "borrowed-company"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": true,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "A list of formats plus a flattering audience; nothing a rival couldn't write."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "none",
+        "note": "Notion nearly ran out of money and rebuilt in Kyoto before its later success under different messaging."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Its later success makes the early struggle easy to forget."
+      },
+      "why_it_works": "It fails because it lists containers rather than a change in how you work, and \"modern thinkers\" flatters without picturing anyone. The breakthrough came with Lego-like building blocks, which this line doesn't hint at.",
+      "lesson": "A list of features is not a line; say what changes.",
+      "strand": "startups"
+    },
+    {
+      "id": "openai-benefit-humanity-as-a-whole",
+      "company": "OpenAI",
+      "kind": "startup",
+      "year": 2015,
+      "stage": "pre-launch",
+      "line": "Our goal is to advance digital intelligence in the way that is most likely to benefit humanity as a whole, unconstrained by a need to generate financial return.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "https://openai.com/index/introducing-openai/",
+        "http://web.archive.org/web/20160107150121/https://www.openai.com/about/"
+      ],
+      "context": "OpenAI launched in December 2015 as a non-profit research lab with no product. The mission is now to ensure that artificial general intelligence benefits all of humanity, and the company runs a large commercial business.",
+      "moves": [
+        "take-up-a-cause",
+        "high-ground"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "Huge and noble, but long and abstract; the non-profit clause did the work."
+      },
+      "outcome": {
+        "result": "mixed",
+        "line_link": "strong",
+        "note": "The mission drew top researchers, but the no-profit clause was abandoned as the company went commercial."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "The line reads differently now that the financial-return clause is gone."
+      },
+      "why_it_works": "Claiming humanity as the beneficiary recruited people who wouldn't join a company. It shows a cause line can bind you later if the business changes.",
+      "lesson": "A cause line is a promise; write one you can keep when money arrives.",
+      "strand": "startups"
+    },
+    {
+      "id": "paloaltodelivery-favourite-restaurants-delivered",
+      "company": "Palo Alto Delivery (DoorDash)",
+      "kind": "startup",
+      "year": 2013,
+      "stage": "pre-launch",
+      "line": "Your favorite Palo Alto restaurants delivered to you",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20130517054730/http://www.paloaltodelivery.com/",
+        "http://web.archive.org/web/20130816071348/https://www.doordash.com/"
+      ],
+      "context": "Stanford students ran a test site with a $6 fee, a few restaurants and customer quotes; by August 2013 it was DoorDash with \"Your favorite local restaurants delivered to you.\" Today DoorDash pitches itself as local commerce well beyond food.",
+      "moves": [
+        "sell-the-effect",
+        "immersion"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": true,
+        "picturable": true,
+        "note": "Dead simple and hyper local; anyone could say it, but nobody in Palo Alto was."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "The test proved demand and became DoorDash, now the largest US food delivery company."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "The line is generic; the win came from operations and the suburban wedge."
+      },
+      "why_it_works": "It names a place and a thing you already love, so there's nothing to explain. The town name in the line is the strategy: start where the big players weren't.",
+      "lesson": "Put the town in the line: specific beats grand at the start.",
+      "strand": "startups"
+    },
+    {
+      "id": "perplexity-unlocks-the-power-of-knowledge",
+      "company": "Perplexity",
+      "kind": "startup",
+      "year": 2023,
+      "stage": "early",
+      "line": "Perplexity AI unlocks the power of knowledge with information discovery and sharing.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20230301221601/https://www.perplexity.ai/",
+        "https://www.ivp.com/content/perplexity-where-knowledge-begins/"
+      ],
+      "context": "Three months after its December 2022 launch as a search answer tool, this was the site description. It later settled on \"Where knowledge begins\" and calls itself an answer engine.",
+      "moves": [
+        "high-ground"
+      ],
+      "craft": {
+        "score": 2,
+        "clear": false,
+        "true_to_insight": false,
+        "ownable": false,
+        "sayable": false,
+        "picturable": false,
+        "note": "Buzzwords any search or wiki product could use; \"answer engine\" was the better line all along."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "none",
+        "note": "Perplexity grew fast on the product and sharper later framing, not this description."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The line was simply weak and was replaced."
+      },
+      "why_it_works": "It fails because \"unlocks the power of knowledge\" says nothing a stranger can picture or repeat. The company found its line later by naming the category against search: an answer engine.",
+      "lesson": "If your line could be any company's meta description, keep looking.",
+      "strand": "startups"
+    },
+    {
+      "id": "slack-be-less-busy",
+      "company": "Slack",
+      "kind": "startup",
+      "year": 2013,
+      "stage": "pre-launch",
+      "line": "Be less busy.",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20131102021653/https://slack.com/"
+      ],
+      "context": "In November 2013 Slack was in limited preview after the failure of the game Glitch; underneath it explained \"real-time messaging, archiving and search for modern teams.\" Butterfield's \"We don't sell saddles here\" memo argued they were selling less stress, not chat.",
+      "moves": [
+        "sell-the-effect",
+        "irrefutable-truth"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Promises the feeling every office worker wants and nobody else in enterprise software was offering."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Slack became the fastest growing business app of its era and was bought by Salesforce."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The line matches the founder's own internal memo from the same time."
+      },
+      "why_it_works": "Enterprise software promised productivity; Slack promised relief, which nobody argues with. The features sit underneath for the buyer who needs them.",
+      "lesson": "Sell the feeling after the product works, not the features.",
+      "strand": "startups"
+    },
+    {
+      "id": "spacex-cost-of-space-access-factor-of-ten",
+      "company": "SpaceX",
+      "kind": "startup",
+      "year": 2007,
+      "stage": "early",
+      "line": "SpaceX aims to change this paradigm by developing a family of launch vehicles which will ultimately reduce the cost and increase the reliability of space access by a factor of ten.",
+      "line_type": "mission",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20070210095429/http://spacex.com:80/company.php"
+      ],
+      "context": "In early 2007, before Falcon 1 had reached orbit, the company page argued launch vehicles had barely changed in 40 years. Today SpaceX states its aim as making humanity multiplanetary.",
+      "moves": [
+        "reframe-the-category",
+        "business-first"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": false,
+        "picturable": false,
+        "note": "A hard number (ten times) buried in a long corporate sentence."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Reusable rockets cut launch costs dramatically and SpaceX came to dominate global launches."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "A specific, measurable claim made in public before the first success."
+      },
+      "why_it_works": "\"A factor of ten\" makes a vague ambition measurable and frames the problem as an industry that stopped improving. The Mars dream was kept off the investor page early on.",
+      "lesson": "Put a number on the change you'll make to the category.",
+      "strand": "startups"
+    },
+    {
+      "id": "stripe-payments-for-developers",
+      "company": "Stripe",
+      "kind": "startup",
+      "year": 2011,
+      "stage": "early",
+      "line": "Payments for developers",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20111007130738/https://stripe.com/",
+        "https://www.ycombinator.com/companies/stripe"
+      ],
+      "context": "At public launch in autumn 2011 the homepage led with this headline, backed by a promise to start accepting cards on the web today and a live code sample. Today Stripe calls itself \"Economic infrastructure for the internet\" on its YC page.",
+      "moves": [
+        "reframe-the-category",
+        "find-the-silence"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": false,
+        "note": "Three words that pick a buyer the banks ignored."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Developers became Stripe's distribution channel and it grew into one of the most valuable private companies."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The choice of buyer was deliberate and visible in the product from day one."
+      },
+      "why_it_works": "Payments was sold to finance teams; Stripe sold it to the person who writes the code, a gap nobody else was talking to. The small claim hid a big wedge.",
+      "lesson": "Name the overlooked buyer and the size can come later.",
+      "strand": "startups"
+    },
+    {
+      "id": "tesla-secret-master-plan",
+      "company": "Tesla Motors",
+      "kind": "startup",
+      "year": 2006,
+      "stage": "early",
+      "line": "Build sports car. Use that money to build an affordable car. Use that money to build an even more affordable car. While doing above, also provide zero emission electric power generation options. Don't tell anyone.",
+      "line_type": "north-star",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20100802142703/http://www.teslamotors.com:80/blog/secret-tesla-motors-master-plan-just-between-you-and-me",
+        "https://www.tesla.com/secret-master-plan"
+      ],
+      "context": "Musk's August 2006 blog post, published before the Roadster shipped, laid out the sequence as a bullet list (full stops added here) and named the purpose as moving from a mine-and-burn hydrocarbon economy to a solar electric one. Tesla has since written further master plans around energy and autonomy.",
+      "moves": [
+        "framework-not-ad",
+        "flip-the-weakness",
+        "brand-as-character"
+      ],
+      "craft": {
+        "score": 5,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Turns a toy for the rich into step one of a plan, with a wink at the end."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Tesla followed the sequence (Roadster, Model S, Model 3) and became the most valuable carmaker."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "Published in 2006 and checkable step by step."
+      },
+      "why_it_works": "It answers the obvious objection (a luxury sports car?) by making it the first rung of a ladder to the mass market. The plain verbs and the joke ending make an audacious plan feel sayable.",
+      "lesson": "If your first product looks small, show it as step one of a plan.",
+      "strand": "startups"
+    },
+    {
+      "id": "thefacebook-online-directory",
+      "company": "Thefacebook (Facebook)",
+      "kind": "startup",
+      "year": 2004,
+      "stage": "early",
+      "line": "Thefacebook is an online directory that connects people through social networks at colleges.",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20040212031928/http://www.thefacebook.com:80/"
+      ],
+      "context": "A week after launch in February 2004 it was open only at Harvard, with four uses listed beneath (search people, classes, friends' friends, see your network). Years later the mission became giving people the power to build community and bring the world closer together.",
+      "moves": [
+        "borrow-from-elsewhere",
+        "borrowed-company"
+      ],
+      "craft": {
+        "score": 3,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": false,
+        "sayable": false,
+        "picturable": true,
+        "note": "Borrows the printed college facebook everyone at Harvard knew; dry but exact."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "weak",
+        "note": "It spread college by college and became Facebook; the directory framing was soon outgrown."
+      },
+      "hindsight_risk": {
+        "level": "medium",
+        "reason": "Exclusivity and the Harvard name did more than the sentence."
+      },
+      "why_it_works": "It names a familiar object (the directory) and a closed world (colleges), so the first users knew exactly what it was. Small and specific was the point: the ambition was hidden.",
+      "lesson": "Start as a better version of something your first users already hold.",
+      "strand": "startups"
+    },
+    {
+      "id": "twitter-what-are-you-doing",
+      "company": "Twitter",
+      "kind": "startup",
+      "year": 2006,
+      "stage": "early",
+      "line": "A global community of friends and strangers answering one simple question: What are you doing?",
+      "line_type": "one-liner",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20061109073453/http://twitter.com:80/"
+      ],
+      "context": "In November 2006 Twitter was a side project of the podcast company Obvious (Odeo) and the page title was \"A Whole World in Your Hands\". The prompt later changed to \"What's happening?\" as it became a news network.",
+      "moves": [
+        "ideas-not-ads",
+        "change-the-product"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "The question is the product; you answer it to understand it."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "The question was the input box itself and defined early use until the 2009 change."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The line is verbatim from the live site at the time."
+      },
+      "why_it_works": "Instead of explaining a new category, it hands you one question you can answer right now. \"Friends and strangers\" quietly signals the public, global part.",
+      "lesson": "If the product is a habit, pitch the prompt.",
+      "strand": "startups"
+    },
+    {
+      "id": "ubercab-everyones-private-driver",
+      "company": "UberCab (Uber)",
+      "kind": "startup",
+      "year": 2010,
+      "stage": "early",
+      "line": "Everyone's Private Driver",
+      "line_type": "tagline",
+      "source_status": "confirmed",
+      "sources": [
+        "http://web.archive.org/web/20101017122646/http://www.ubercab.com/",
+        "https://www.uber.com/newsroom/take-ubers-new-logo-for-a-spin/"
+      ],
+      "context": "In October 2010 UberCab was a black car beta in San Francisco only, and the homepage title carried this line; Uber still used it in its December 2011 rebrand post. It was later reported dropped around 2014 as Uber moved from luxury cars to mass transport and logistics.",
+      "moves": [
+        "sell-the-effect",
+        "borrowed-company"
+      ],
+      "craft": {
+        "score": 4,
+        "clear": true,
+        "true_to_insight": true,
+        "ownable": true,
+        "sayable": true,
+        "picturable": true,
+        "note": "Takes a rich person's perk and hands it to everyone in three words."
+      },
+      "outcome": {
+        "result": "won",
+        "line_link": "strong",
+        "note": "Uber grew from one city to a global public company and kept the line through its early expansion."
+      },
+      "hindsight_risk": {
+        "level": "low",
+        "reason": "The line was on the live site at the time and repeated by the company a year later."
+      },
+      "why_it_works": "The tension between \"everyone\" and \"private\" is the whole pitch: luxury made democratic. You can picture the car pulling up.",
+      "lesson": "Take a status symbol and give it to everyone.",
+      "strand": "startups"
+    }
+  ]
+}
