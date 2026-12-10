@@ -194,7 +194,7 @@
       .msg .notes p { margin: 0; }
       .sources { margin-top: 10px; font-size: 0.82rem; color: var(--soft); }
       .sources .label { margin: 0 0 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
-      .sources ol { margin: 0; padding-left: 1.4em; }
+      .sources ol { margin: 0; padding-left: 0; list-style: none; }
       .why { margin: 8px 0 0; font-size: 0.82rem; color: var(--soft); font-style: italic; }
       .thinking { color: var(--soft); }
       .dots span { display: inline-block; animation: blink 1.2s infinite both; }
@@ -933,7 +933,7 @@
           var out = '# How to position this\n\n' + str(S.position.text).trim() + '\n';
           var f = arr(S.position.footnotes);
           if (f.length) {
-            out += '\n## Sources\n\n' + f.map(function (s, i) { return (i + 1) + '. ' + str(s); }).join('\n') + '\n';
+            out += '\n## Sources\n\n' + f.map(function (s, i) { return '- ' + str(s); }).join('\n') + '\n';
           }
           return out;
         }
