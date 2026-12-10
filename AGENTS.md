@@ -19,6 +19,7 @@ A pnpm workspace, so the day can add artifacts without restructuring.
 - `apps/storyteller`: reads an evidence pack and asks Claude for a Markdown pitch that cites each item's id. `src/index.ts` has no Node imports, so a Worker or WhatsApp agent can reuse it.
 - `data/`: raw inputs and outputs, gitignored apart from its README. Real WhatsApp exports and generated packs go here and never get committed.
 - `docs/criteria.md`: the afternoon's bar for big ideas, and the ranking table.
+- `.claude/skills/pitch-brain`: the pitch brain skill. It reads the evidence pack, founder profiles, the 40 apps and the North Star briefs, and writes ranked idea cards (one-liner, North Star brief, tagline, why us, evidence, the path to $25B or more) to `data/ideas/`. Founder profiles and the North Star briefs are private and live only in `data/`.
 - `workers/`: empty until the form factor is decided.
 
 Everything is TypeScript, run straight from source by Node (no build step), with one root `tsconfig.base.json`.
