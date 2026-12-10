@@ -69,13 +69,17 @@ const rl = createInterface({ input: process.stdin, output: process.stdout });
 console.log(`${OPENING}\n\n(/score, /file <path>, /position, /save <path>, /quit)\n`);
 if (seed) console.log(`Starting from ${seed.items.length} pieces of evidence about ${seed.subject}.\n`);
 
+let open = true;
+rl.on("close", () => (open = false));
+// Piped input can close before a slow turn comes back, and prompting a closed readline throws.
+const prompt = () => open && rl.prompt();
 rl.setPrompt("> ");
-rl.prompt();
+prompt();
 // Iterating the lines (not rl.question) keeps piped input working: nothing typed ahead gets lost.
 for await (const raw of rl) {
   const line = raw.trim();
   if (!line) {
-    rl.prompt();
+    prompt();
     continue;
   }
   const [command, ...rest] = line.split(" ");
@@ -101,6 +105,6 @@ for await (const raw of rl) {
   } catch (error) {
     console.error(`${error instanceof Error ? error.message : error}\n`);
   }
-  rl.prompt();
+  prompt();
 }
 rl.close();
