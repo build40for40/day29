@@ -90,6 +90,8 @@ export interface Asked {
 export interface ChatState {
   subject: string;
   businessType?: string;
+  /** Set when this is one idea from inside a bigger project, and the question is whether it could be the startup. */
+  partOf?: string;
   /** Until the founder says otherwise we assume an idea, so only the bet gets asked about. */
   stage: CompanyStage;
   stageKnown: boolean;
@@ -101,9 +103,10 @@ export interface ChatState {
   history: { role: "user" | "assistant"; content: string }[];
 }
 
-export function newChat(subject = "Your company", seed?: EvidencePack): ChatState {
+export function newChat(subject = "Your company", seed?: EvidencePack, partOf?: string): ChatState {
   return {
-    subject: seed?.subject ?? subject,
+    ...(partOf ? { partOf } : {}),
+    subject: partOf ? subject : (seed?.subject ?? subject),
     stage: "idea",
     stageKnown: false,
     items: seed?.items ?? [],
@@ -171,6 +174,33 @@ export function followUpRun(state: ChatState): number {
   return run;
 }
 
+export interface IdeaRow {
+  subject: string;
+  stage: string;
+  bet: Subtotal;
+  proof: Subtotal;
+  failureModes: number;
+  /** The dimension it would ask about next, if any. */
+  gap?: string;
+}
+
+/**
+ * Lines several ideas up side by side, strongest proof first, then strongest bet.
+ * Shares of what's been scored, with the "not yet" count beside them, since an idea nobody has asked much about isn't a weak one.
+ */
+export function compareIdeas(framework: Framework, states: ChatState[]): IdeaRow[] {
+  const share = (part: Subtotal) => (part.max ? part.score / part.max : 0);
+  return states
+    .map((state) => ({
+      subject: state.subject,
+      stage: state.stageKnown ? state.stage : "not yet",
+      ...board(framework, state),
+      failureModes: state.failureModes.length,
+      gap: openDimensions(framework, state)[0]?.name,
+    }))
+    .sort((a, b) => share(b.proof) - share(a.proof) || share(b.bet) - share(a.bet) || a.proof.notYet - b.proof.notYet);
+}
+
 export function packFrom(state: ChatState, at = new Date()): EvidencePack {
   return buildPack(state.subject, at, state.items);
 }
@@ -205,7 +235,8 @@ export function applyTurn(framework: Framework, state: ChatState, userText: stri
   }
   const screen = new Set(framework.failureModes.map((mode) => mode.sign));
   return {
-    subject: turn.subject?.trim() || state.subject,
+    ...(state.partOf ? { partOf: state.partOf } : {}),
+    subject: state.partOf ? state.subject : turn.subject?.trim() || state.subject,
     businessType: turn.businessType?.trim() || state.businessType,
     stage: turn.stage ?? state.stage,
     stageKnown: state.stageKnown || turn.stage !== null,
@@ -292,6 +323,8 @@ Paul Graham's method: tests and questions, founders first, belief before numbers
 
 Lenny Rachitsky's method: what users do beats what anyone says. He never gives a number until he knows the business type, the stage and how the metric is defined. He always gives two bars, good and great, with the date they come from. He places a company in a sequence (who it's for, the pitch, reach, retain, scale) and only talks about the step it's on and the next. He names the person who did it, says when the experts disagree, says when a number is soft, and ends on one thing to do next.
 
+One idea among many. If the state has "partOf", the subject is one idea from inside that bigger project, and the founders are working out whether this idea could be the startup. Evidence about the team and how fast they ship carries over from the project. Everything else has to come from this idea alone: who wants it, whether they come back, whether they pay, how they find it. Don't let the project's story stand in for the idea's own signal, and ask about this idea's own users.
+
 Each turn you get the founder's message and a <state> block. Do four things:
 
 1. Evidence. Pull every fact, number, quote or story out of their message as an evidence item, tagged with the dimensions it answers. Only what they said. Never invent a number.
@@ -343,6 +376,7 @@ function stateBlock(framework: Framework, state: ChatState): string {
   const open = openDimensions(framework, state).map(({ id, name, question, ask }) => ({ id, name, question, ask }));
   return `<state>${JSON.stringify({
     subject: state.subject,
+    partOf: state.partOf ?? null,
     businessType: state.businessType ?? null,
     stage: state.stageKnown ? state.stage : null,
     scores: state.scores,

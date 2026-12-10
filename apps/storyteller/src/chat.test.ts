@@ -1,7 +1,7 @@
 import { parseFramework } from "@day29/evidence";
 import startupSuccess from "@day29/evidence/frameworks/startup-success.json" with { type: "json" };
 import { describe, expect, it } from "vitest";
-import { board, cite, followUpRun, MAX_FOLLOW_UPS, newChat, openDimensions, packFrom, position, systemPrompt, takeTurn } from "./chat.ts";
+import { board, cite, compareIdeas, followUpRun, MAX_FOLLOW_UPS, newChat, openDimensions, packFrom, position, systemPrompt, takeTurn } from "./chat.ts";
 import { FAKE_TURNS, fakeClaude } from "./fake-claude.ts";
 import { createClient } from "./index.ts";
 
@@ -90,5 +90,18 @@ describe("precedents", () => {
     expect(fake.requests[0]?.system[0].text).toContain('"id": "teapot-co"');
     await position(client, MODEL, framework, state, [teapot]);
     expect(fake.requests[1]?.messages.at(-1).content).toContain("For the application");
+  });
+});
+
+describe("ideas inside a project", () => {
+  it("keeps the idea's name, tells Claude it's one idea among many and ranks ideas by proof", async () => {
+    const fake = fakeClaude(FAKE_TURNS);
+    const { state } = await takeTurn(createClient("fake", fake.fetch), MODEL, framework, newChat("Kettle (fake)", undefined, "Teapot Labs (fake)"), "It boils.");
+    expect(state.subject).toBe("Kettle (fake)");
+    expect(fake.requests[0]?.messages.at(-1).content).toContain('"partOf":"Teapot Labs (fake)"');
+
+    const proven = { ...newChat("Proven (fake)"), scores: { pull: { score: 3, why: "" } } };
+    const hunch = { ...newChat("Hunch (fake)"), scores: { "contrarian-belief": { score: 3, why: "" } } };
+    expect(compareIdeas(framework, [hunch, state, proven]).map((row) => row.subject)).toEqual(["Proven (fake)", "Hunch (fake)", "Kettle (fake)"]);
   });
 });
